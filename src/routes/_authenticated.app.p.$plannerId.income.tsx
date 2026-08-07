@@ -136,7 +136,7 @@ function IncomePage() {
         status: "received",
       }));
 
-      const { error } = await supabase.from("income_entries").insert(toInsert);
+      const { error } = await (supabase.from("income_entries") as any).insert(toInsert);
       if (error) throw error;
 
       toast.success(`Successfully imported ${toInsert.length} income entries from Monthly Tracking!`);

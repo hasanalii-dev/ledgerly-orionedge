@@ -123,43 +123,43 @@ function ContactPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-5 space-y-6"
           >
-            <Card className="bg-white/[0.03] border-white/10 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl">
+            <Card className="bg-[#050a0a]/60 border-white/10 hover:border-white/20 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-300 group">
               <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
-                  <Mail className="h-6 w-6" />
+                <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center shrink-0 transition-all duration-300">
+                  <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-white text-lg">Email Us</h3>
+                  <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Email Us</h3>
                   <p className="text-sm text-muted-foreground mt-1">Our support team responds within 24 hours.</p>
-                  <a href="mailto:info@capientpro.com" className="inline-block mt-3 text-emerald-400 hover:text-emerald-300 font-medium text-sm hover:underline">
+                  <a href="mailto:info@capientpro.com" className="inline-block mt-3 text-[#3DDC97] hover:text-[#3DDC97]/80 font-medium text-sm hover:underline">
                     info@capientpro.com &rarr;
                   </a>
                 </div>
               </div>
             </Card>
 
-            <Card className="bg-white/[0.03] border-white/10 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl">
+            <Card className="bg-[#050a0a]/60 border-white/10 hover:border-white/20 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-300 group">
               <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 shrink-0">
-                  <Clock className="h-6 w-6" />
+                <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center shrink-0 transition-all duration-300">
+                  <Clock className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-white text-lg">Support Hours</h3>
+                  <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Support Hours</h3>
                   <p className="text-sm text-muted-foreground mt-1">Monday &ndash; Friday: 9:00 AM &ndash; 6:00 PM EST</p>
-                  <p className="text-xs text-emerald-400 mt-2 font-medium">24/7 Automated System Monitoring</p>
+                  <p className="text-xs text-[#3DDC97] mt-2 font-medium">24/7 Automated System Monitoring</p>
                 </div>
               </div>
             </Card>
 
-            <Card className="bg-white/[0.03] border-white/10 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl">
+            <Card className="bg-[#050a0a]/60 border-white/10 hover:border-white/20 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-300 group">
               <div className="flex items-start gap-4">
-                <div className="h-12 w-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 shrink-0">
-                  <ShieldCheck className="h-6 w-6" />
+                <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center shrink-0 transition-all duration-300">
+                  <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-white text-lg">Help & Documentation</h3>
+                  <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Help & Documentation</h3>
                   <p className="text-sm text-muted-foreground mt-1">Explore our guides, tax rules, and user manuals.</p>
-                  <Link to="/docs" className="inline-block mt-3 text-purple-400 hover:text-purple-300 font-medium text-sm hover:underline">
+                  <Link to="/docs" className="inline-block mt-3 text-[#3DDC97] hover:text-[#3DDC97]/80 font-medium text-sm hover:underline">
                     Read Documentation &rarr;
                   </Link>
                 </div>

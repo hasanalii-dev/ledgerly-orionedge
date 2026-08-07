@@ -49,27 +49,41 @@ function OnboardingWizard() {
     }
   });
 
+  const { data: profile } = useQuery({
+    queryKey: ["onboarding_profile"],
+    queryFn: async () => {
+      const { data: user } = await supabase.auth.getUser();
+      if (!user.user) return null;
+      const { data } = await supabase.from("profiles").select("*").eq("id", user.user.id).maybeSingle();
+      return data;
+    }
+  });
+
   // Database-driven onboarding check: query user_onboarding to see if user already completed setup
   const { data: onboardingRecord, isLoading: onboardingCheckLoading } = useQuery({
     queryKey: ["onboarding_completed_check"],
     queryFn: async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return null;
-      const { data } = await supabase.from("user_onboarding").select("id").eq("id", user.id).maybeSingle();
+      const { data } = await (supabase as any).from("user_onboarding").select("id").eq("id", user.id).maybeSingle();
       return data;
     }
   });
 
   useEffect(() => {
-    // If user already has planners, redirect to dashboard (they've completed onboarding before)
+    // If user already has a last_planner_id or existing planners, redirect to dashboard
+    if (profile?.last_planner_id) {
+      router.navigate({ to: `/app/p/${profile.last_planner_id}/dashboard` as any, replace: true });
+      return;
+    }
     if (existingPlanners && existingPlanners.length > 0) {
       router.navigate({ to: `/app/p/${existingPlanners[0].id}/dashboard` as any, replace: true });
       return;
     }
-  }, [existingPlanners, router]);
+  }, [existingPlanners, profile, router]);
 
   const isCheckingAccount = plannersLoading || onboardingCheckLoading;
-  const hasExistingPlanners = existingPlanners && existingPlanners.length > 0;
+  const hasExistingPlanners = (existingPlanners && existingPlanners.length > 0) || !!profile?.last_planner_id;
 
   if (isCheckingAccount || hasExistingPlanners) {
     return (
@@ -106,16 +120,6 @@ function OnboardingWizard() {
   // Step 6: Planner Name
   const [plannerName, setPlannerName] = useState("");
 
-  const { data: profile } = useQuery({
-    queryKey: ["onboarding_profile"],
-    queryFn: async () => {
-      const { data: user } = await supabase.auth.getUser();
-      if (!user.user) return null;
-      const { data } = await supabase.from("profiles").select("*").eq("id", user.user.id).maybeSingle();
-      return data;
-    }
-  });
-
   useEffect(() => {
     if (profile) {
       if (profile.display_name && profile.display_name !== "User") setDisplayName(profile.display_name);
@@ -127,7 +131,8 @@ function OnboardingWizard() {
     // Auto populate default planner name when workspaceType changes
     const typeObj = WORKSPACE_TYPES.find(t => t.id === workspaceType);
     if (typeObj && !plannerName) {
-      setPlannerName(`${displayName ? displayName.split(" ")[0] + "'s" : "My"} ${typeObj.title}`);
+      const safeName = (typeof displayName === 'string' && displayName.trim().length > 0) ? displayName.trim().split(" ")[0] : "My";
+      setPlannerName(`${safeName}'s ${typeObj.title}`);
     }
   }, [workspaceType, displayName]);
 
@@ -153,10 +158,11 @@ function OnboardingWizard() {
       if (!user.user) throw new Error("Authentication session expired");
 
       // 1. Update Profile
-      await supabase.from("profiles").update({
+      await (supabase.from("profiles") as any).update({
         display_name: displayName.trim() || undefined,
         avatar_url: avatarUrl,
         default_currency: currency,
+        locale: country,
       }).eq("id", user.user.id);
 
       // 2. Store full onboarding responses in user_onboarding with fail-safe fallback
@@ -175,10 +181,10 @@ function OnboardingWizard() {
         company_name: businessName || displayName,
       };
 
-      const { error: onboardingErr } = await supabase.from("user_onboarding").upsert(onboardingPayload);
+      const { error: onboardingErr } = await (supabase as any).from("user_onboarding").upsert(onboardingPayload);
       if (onboardingErr && (onboardingErr.message?.includes("column") || onboardingErr.code === "PGRST204")) {
         // Fallback for minimal user_onboarding table
-        await supabase.from("user_onboarding").upsert({
+        await (supabase as any).from("user_onboarding").upsert({
           id: user.user.id,
           country,
           purpose: isBusinessOrAgency ? "business" : "personal",

@@ -110,12 +110,21 @@ const VARIANTS = {
     activeColor: '#FF3366',
     gap: 15,
     speed: 25,
-    colors: '#4c0519,#9f1239,#e11d48,#FF3366,#f43f5e',
     noFocus: false
   }
 };
 
-export default function PixelCard({ variant = 'default', gap, speed, colors, noFocus, className = '', children, ...props }) {
+export interface PixelCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: string;
+  gap?: any;
+  speed?: any;
+  colors?: any;
+  noFocus?: any;
+  className?: string;
+  children?: React.ReactNode;
+}
+
+export default function PixelCard({ variant = 'default', gap, speed, colors, noFocus, className = '', children, ...props }: PixelCardProps) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const pixelsRef = useRef([]);
@@ -144,7 +153,8 @@ export default function PixelCard({ variant = 'default', gap, speed, colors, noF
     canvasRef.current.style.width = `${width}px`;
     canvasRef.current.style.height = `${height}px`;
 
-    const colorsArray = finalColors.split(',');
+    const colorsStr = finalColors || variantCfg?.colors || '#f8fafc,#f1f5f9,#cbd5e1';
+    const colorsArray = (typeof colorsStr === 'string' ? colorsStr : '#f8fafc,#f1f5f9,#cbd5e1').split(',');
     const pxs = [];
     for (let x = 0; x < width; x += parseInt(finalGap, 10)) {
       for (let y = 0; y < height; y += parseInt(finalGap, 10)) {

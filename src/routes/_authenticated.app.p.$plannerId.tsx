@@ -36,14 +36,14 @@ function PlannerLayout() {
       if (error) throw error;
       if (!data) return null;
       const localConfigs = JSON.parse(localStorage.getItem("capient_planner_configs") || "{}");
-      const type = data.workspace_type || localConfigs[data.id]?.workspace_type || "personal";
-      if (!data.workspace_type && type) {
-        supabase.from("planners").update({ workspace_type: type }).eq("id", plannerId).then();
+      const type = (data as any).workspace_type || localConfigs[data.id]?.workspace_type || "personal";
+      if (!(data as any).workspace_type && type) {
+        (supabase.from("planners") as any).update({ workspace_type: type }).eq("id", plannerId).then();
       }
       return {
         ...data,
         workspace_type: type,
-        custom_config: data.custom_config || localConfigs[data.id]?.custom_config || {}
+        custom_config: (data as any).custom_config || localConfigs[data.id]?.custom_config || {}
       };
     },
   });
@@ -54,7 +54,7 @@ function PlannerLayout() {
       if (!planner) return [];
 
       try {
-        const { data, error } = await supabase.rpc("get_collaborator_details", { p_planner_id: plannerId });
+        const { data, error } = await (supabase as any).rpc("get_collaborator_details", { p_planner_id: plannerId });
         if (error) {
           console.error("RPC get_collaborator_details failed", error);
           throw error;
@@ -102,7 +102,7 @@ function PlannerLayout() {
 
   const handleRemoveCollaborator = async (userId: string) => {
     if (!planner) return;
-    const { data, error } = await supabase.from("planner_collaborators").delete().eq("planner_id", planner.id).eq("user_id", userId).select();
+    const { data, error } = await (supabase as any).from("planner_collaborators").delete().eq("planner_id", planner.id).eq("user_id", userId).select();
     if (error) {
       toast.error(error.message);
     } else if (!data || data.length === 0) {

@@ -218,16 +218,16 @@ function InvestmentsPage() {
   const handleExport = () => {
     const headers = ["Asset Name", "Category Kind", "Ticker / Symbol", "Quantity", "Purchase Price", "Current Value", "Unrealized PnL", "Return %", "Notes"];
     const exportRows = rows.map((r) => {
-      const cost = (r.quantity ?? 0) * (r.purchase_price ?? 0);
-      const val = (r.quantity ?? 0) * (r.current_value ?? 0);
+      const cost = ((r as any).quantity ?? 0) * ((r as any).purchase_price ?? 0);
+      const val = ((r as any).quantity ?? 0) * (r.current_value ?? 0);
       const pnl = val - cost;
       const pnlPct = cost > 0 ? (pnl / cost) * 100 : 0;
       return [
         r.name,
         r.kind.toUpperCase(),
         r.symbol || "",
-        r.quantity ?? 0,
-        r.purchase_price ?? 0,
+        (r as any).quantity ?? 0,
+        (r as any).purchase_price ?? 0,
         r.current_value ?? 0,
         pnl,
         pnlPct.toFixed(2) + "%",

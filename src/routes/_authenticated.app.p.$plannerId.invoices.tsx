@@ -82,7 +82,7 @@ function InvoicesPage() {
             width: "120px",
             render: (r) => (
               <div className="flex justify-center py-1">
-                <InvoicePdfGenerator invoice={r} clientName={clients.find((c) => c.id === r.client_id)?.name} projectName={projects.find((p) => p.id === r.project_id)?.name} />
+                <InvoicePdfGenerator invoice={r} clientName={clients.find((c) => c.id === r.client_id)?.name || ""} projectName={projects.find((p) => p.id === r.project_id)?.name} />
               </div>
             ),
           },

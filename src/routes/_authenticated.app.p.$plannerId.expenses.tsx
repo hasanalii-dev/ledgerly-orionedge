@@ -127,7 +127,7 @@ function ExpensesPage() {
         currency: currency,
       }));
 
-      const { error } = await supabase.from("expense_entries").insert(toInsert);
+      const { error } = await (supabase.from("expense_entries") as any).insert(toInsert);
       if (error) throw error;
 
       toast.success(`Successfully imported ${toInsert.length} expense entries from Monthly Tracking!`);

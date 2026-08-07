@@ -49,7 +49,7 @@ function PreferencesPage() {
     queryFn: async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) return null;
-      return (await supabase.from("user_onboarding").select("*").eq("id", user.id).maybeSingle()).data;
+      return (await (supabase as any).from("user_onboarding").select("*").eq("id", user.id).maybeSingle()).data;
     },
   });
 
@@ -69,17 +69,17 @@ function PreferencesPage() {
     if (profile) { 
       setCurrency(profile.default_currency ?? "USD"); 
       setDateFormat(profile.date_format ?? "yyyy-MM-dd");
-      setLocale(profile.locale ?? "en-US");
+      setLocale((profile as any)?.locale ?? "en-US");
     } 
   }, [profile]);
 
   useEffect(() => {
     if (onboarding) {
-      if (onboarding.workspace_type) setWorkspaceType(onboarding.workspace_type as WorkspaceType);
-      if (onboarding.business_name || onboarding.company_name) setBusinessName(onboarding.business_name || onboarding.company_name || "");
-      if (onboarding.industry) setIndustry(onboarding.industry);
-      if (onboarding.current_workflow) setCurrentWorkflow(onboarding.current_workflow);
-      if (Array.isArray(onboarding.primary_goals)) setPrimaryGoals(onboarding.primary_goals);
+      if ((onboarding as any).workspace_type) setWorkspaceType((onboarding as any).workspace_type as WorkspaceType);
+      if ((onboarding as any).business_name || (onboarding as any).company_name) setBusinessName((onboarding as any).business_name || (onboarding as any).company_name || "");
+      if ((onboarding as any).industry) setIndustry((onboarding as any).industry);
+      if ((onboarding as any).current_workflow) setCurrentWorkflow((onboarding as any).current_workflow);
+      if (Array.isArray((onboarding as any).primary_goals)) setPrimaryGoals((onboarding as any).primary_goals);
     }
   }, [onboarding]);
 
@@ -99,7 +99,7 @@ function PreferencesPage() {
     if (!user) return;
 
     // 1. Save profile display preferences
-    const { error: profileErr } = await supabase.from("profiles").upsert({ 
+    const { error: profileErr } = await (supabase.from("profiles") as any).upsert({ 
       id: user.id,
       default_currency: currency,
       date_format: dateFormat,
@@ -118,9 +118,9 @@ function PreferencesPage() {
       purpose: isBusinessOrAgency ? "business" : "personal",
     };
 
-    const { error: onboardingErr } = await supabase.from("user_onboarding").upsert(onboardingPayload);
+    const { error: onboardingErr } = await (supabase as any).from("user_onboarding").upsert(onboardingPayload);
     if (onboardingErr && (onboardingErr.message?.includes("column") || onboardingErr.code === "PGRST204")) {
-      await supabase.from("user_onboarding").upsert({
+      await (supabase as any).from("user_onboarding").upsert({
         id: user.id,
         purpose: isBusinessOrAgency ? "business" : "personal",
       });

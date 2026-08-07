@@ -133,7 +133,7 @@ function FinancialCalendarPage() {
 
       (invoices ?? []).forEach((inv: any) => {
         if (inv.due_date || inv.issue_date || inv.created_at) {
-          const dt = (inv.due_date || inv.issue_date || inv.created_at).split("T")[0];
+          const dt = String(inv.due_date || inv.issue_date || inv.created_at || new Date().toISOString()).split("T")[0];
           allEvents.push({
             id: `inv_${inv.id}`,
             rawId: inv.id,
@@ -162,7 +162,7 @@ function FinancialCalendarPage() {
 
       (activityEvents ?? []).forEach((a: any) => {
         if (a.kind === "tax" || a.kind === "subscription" || a.kind === "custom" || a.kind === "reminder") {
-          const dt = (a.created_at || new Date().toISOString()).split("T")[0];
+          const dt = String(a.created_at || new Date().toISOString()).split("T")[0];
           allEvents.push({
             id: `act_${a.id}`,
             rawId: a.id,

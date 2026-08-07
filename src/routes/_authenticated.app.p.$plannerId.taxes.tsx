@@ -10,9 +10,9 @@ import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePlannerCurrency } from "@/hooks/use-planner-currency";
-import { formatMoney } from "@/lib/format";
+import { formatMoney, COUNTRIES } from "@/lib/format";
 import { calculatePakistanTax, TaxProfile, TaxTransaction } from "@/lib/tax-engine-pk";
-import { Scale, CheckCircle2, AlertCircle, FileText, Briefcase, Landmark, Info } from "lucide-react";
+import { Scale, CheckCircle2, AlertCircle, FileText, Briefcase, Landmark, Info, Globe, Clock, Bell, ArrowRight, Receipt, FileSpreadsheet, Percent, Download } from "lucide-react";
 import { toast } from "sonner";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
@@ -29,7 +29,7 @@ function TaxesPage() {
       const localConfigs = JSON.parse(localStorage.getItem("capient_planner_configs") || "{}");
       return {
         ...data,
-        custom_config: localConfigs[data.id]?.custom_config || data.custom_config || {}
+        custom_config: localConfigs[(data as any).id]?.custom_config || (data as any).custom_config || {}
       };
     },
   });
@@ -46,7 +46,7 @@ function TaxesPage() {
       
       const txs: TaxTransaction[] = [];
       
-      incomeData?.forEach(inc => {
+      (incomeData || [])?.forEach((inc: any) => {
         const catName = inc.income_categories?.name || "";
         const isItExport = catName.toLowerCase().includes("it export");
         const isDividend = catName.toLowerCase().includes("dividend");
@@ -61,7 +61,7 @@ function TaxesPage() {
         });
       });
       
-      expenseData?.forEach(exp => {
+      (expenseData || [])?.forEach((exp: any) => {
         const catName = exp.expense_categories?.name || "";
         const isTax = catName.toLowerCase().includes("tax");
         
@@ -103,7 +103,7 @@ function TaxesPage() {
     }
   });
 
-  const workspaceType = planner?.workspace_type || "personal";
+  const workspaceType = (planner as any)?.workspace_type || "personal";
   
   let defaultEntity = "Salaried";
   if (workspaceType === "freelance" || workspaceType === "agency") {
@@ -160,7 +160,28 @@ function TaxesPage() {
     }
   });
 
-  if (isPlannerLoading || isTxLoading) {
+  // Query User Country from profiles or onboarding
+  const { data: userCountryData, isLoading: isCountryLoading } = useQuery({
+    queryKey: ["user_country_taxes"],
+    queryFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return "Pakistan";
+      
+      const [profileRes, onboardingRes] = await Promise.all([
+        (supabase.from("profiles") as any).select("locale").eq("id", user.id).maybeSingle(),
+        (supabase as any).from("user_onboarding").select("country").eq("id", user.id).maybeSingle(),
+      ]);
+
+      const c = (onboardingRes.data as any)?.country || (profileRes.data as any)?.locale;
+      return c || "Pakistan";
+    },
+  });
+
+  const [overrideCountry, setOverrideCountry] = useState<string | null>(null);
+  const currentCountry = overrideCountry || userCountryData || "Pakistan";
+  const isPakistan = currentCountry.trim().toLowerCase() === "pakistan";
+
+  if (isPlannerLoading || isTxLoading || isCountryLoading) {
     return (
       <div className="flex h-[calc(100vh-80px)] items-center justify-center">
         <LoadingSpinner />
@@ -168,9 +189,143 @@ function TaxesPage() {
     );
   }
 
+  if (!isPakistan) {
+    return (
+      <div className="flex-1 p-4 md:p-8 w-full pb-24 md:pb-8 overflow-x-hidden font-['Questrial',_sans-serif]">
+        <div className="max-w-4xl mx-auto space-y-8">
+          
+          {/* Header Bar with Country Switcher */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+            <div className="flex items-center gap-3">
+              <div className="h-12 w-12 rounded-2xl bg-[#3DDC97]/10 border border-[#3DDC97]/20 flex items-center justify-center text-[#3DDC97]">
+                <Globe className="h-6 w-6" />
+              </div>
+              <div>
+                <h1 className="text-2xl sm:text-3xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white tracking-tight">
+                  Tax Center — {currentCountry}
+                </h1>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Local tax calculation rules & statutory filing automation
+                </p>
+              </div>
+            </div>
+
+            {/* Country Selector */}
+            <div className="flex items-center gap-2">
+              <span className="text-xs text-muted-foreground whitespace-nowrap">Country:</span>
+              <Select value={currentCountry} onValueChange={(val) => setOverrideCountry(val)}>
+                <SelectTrigger className="h-9 w-[170px] bg-white/5 border-white/10 text-xs rounded-xl">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-[#0c100e] border-white/10 text-white max-h-56">
+                  {COUNTRIES.map(c => (
+                    <SelectItem key={c} value={c}>{c}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Main Hero Card styled like Auth Modal Card */}
+          <div className="relative w-full">
+
+            {/* Outer wrapper for the gradient border */}
+            <div className="relative w-full rounded-[32px] p-[1px] shadow-2xl">
+              {/* Gradient border */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/10 via-white/5 to-[#3DDC97]/40 rounded-[32px]" />
+              
+              {/* Inner dark container */}
+              <div className="relative w-full bg-[#050a0a]/90 backdrop-blur-2xl rounded-[31px] p-8 sm:p-12 flex flex-col items-center text-center space-y-6 shadow-[inset_0_1px_2px_rgba(255,255,255,0.05)]">
+                
+                {/* Badge */}
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-['Samsung_Sharp_Sans',_sans-serif] font-bold bg-[#3DDC97]/10 text-[#3DDC97] border border-[#3DDC97]/20">
+                  <Clock className="w-3.5 h-3.5" /> Coming Soon for {currentCountry}
+                </div>
+
+                {/* Header & Body Text */}
+                <div className="space-y-3 max-w-xl mx-auto">
+                  <h2 className="text-2xl md:text-3xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white tracking-tight">
+                    {currentCountry} Tax Engine Under Way
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed font-['Questrial',_sans-serif]">
+                    Automated tax brackets, deduction rules, and statutory return estimations for <strong className="text-white font-medium">{currentCountry}</strong> are currently under active development.
+                  </p>
+                  <p className="text-xs text-muted-foreground/60 font-['Questrial',_sans-serif]">
+                    Capient currently provides live localized tax calculations for Pakistan (FBR Income Tax Ordinance 2001, Finance Act 2026).
+                  </p>
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 w-full max-w-md">
+                  <Button 
+                    onClick={() => toast.success(`You've been added to the priority waitlist for ${currentCountry} tax calculations!`)}
+                    className="w-full sm:w-auto h-12 bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-['Samsung_Sharp_Sans',_sans-serif] font-bold rounded-2xl px-6 transition-all duration-300 hover:scale-[1.02]"
+                  >
+                    <Bell className="w-4 h-4 mr-2" /> Notify Me When Ready
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    onClick={() => setOverrideCountry("Pakistan")}
+                    className="w-full sm:w-auto h-12 bg-black/60 border-white/10 text-white font-['Samsung_Sharp_Sans',_sans-serif] font-bold rounded-2xl px-6 hover:bg-white/10 hover:border-white/20 transition-all duration-300"
+                  >
+                    <Scale className="w-4 h-4 mr-2 text-[#3DDC97]" /> Preview Pakistan Tax Calculator
+                  </Button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          {/* Planned Features Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+            <div className="p-5 rounded-2xl bg-[#050a0a]/60 border border-white/10 hover:border-white/20 transition-all duration-300 space-y-3 group">
+              <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center transition-all duration-300">
+                <Receipt className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white">Local Tax Slabs</h3>
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed font-['Questrial',_sans-serif]">Automated tax brackets, progressive rates, and statutory tax credits for {currentCountry}.</p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#050a0a]/60 border border-white/10 hover:border-white/20 transition-all duration-300 space-y-3 group">
+              <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center transition-all duration-300">
+                <FileSpreadsheet className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white">ITR Return Summaries</h3>
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed font-['Questrial',_sans-serif]">Instant breakdown of tax liabilities, withholdings, and deductible business expenses.</p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#050a0a]/60 border border-white/10 hover:border-white/20 transition-all duration-300 space-y-3 group">
+              <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center transition-all duration-300">
+                <Percent className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white">Tax Deductions</h3>
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed font-['Questrial',_sans-serif]">Deduction suggestions and statutory write-offs based on logged transactions and industry presets.</p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#050a0a]/60 border border-white/10 hover:border-white/20 transition-all duration-300 space-y-3 group">
+              <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center transition-all duration-300">
+                <Download className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white">Exportable Audit File</h3>
+                <p className="text-xs text-muted-foreground mt-1 leading-relaxed font-['Questrial',_sans-serif]">Download tax returns formatted for local tax advisors and accounting export.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    );
+  }
+
   // Calculate current wealth (simplified sum of account balances)
-  // For a real implementation, we'd query the accounts table.
-  const closingWealth = 0; // Placeholder for now, needs real account balances if doing full 116.
+  const closingWealth = 0;
 
   const result = calculatePakistanTax(taxProfile, transactions, closingWealth);
 

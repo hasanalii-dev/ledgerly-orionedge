@@ -9,7 +9,7 @@ import { VitePWA } from "vite-plugin-pwa";
 export default defineConfig({
   plugins: [
     tanstackStart(),
-    nitro({ preset: 'vercel' }),
+    nitro({ preset: 'node-server' }),
     react(),
     tailwindcss(),
     tsconfigPaths(),

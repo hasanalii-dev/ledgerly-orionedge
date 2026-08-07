@@ -371,7 +371,7 @@ function DashboardPage() {
         <div className="flex flex-col items-center text-center md:hidden px-4 pt-6 pb-4">
           <div className="relative mb-4">
             <Avatar className="h-24 w-24 border-2 border-white/10 ring-2 ring-[#101311] shadow-xl">
-              <AvatarImage src={profile?.avatar_url} />
+              <AvatarImage src={profile?.avatar_url || undefined} />
               <AvatarFallback className="bg-[#111312] text-white text-3xl font-medium border border-white/5">
                 {(profile?.display_name || "U").charAt(0).toUpperCase()}
               </AvatarFallback>
@@ -398,7 +398,7 @@ function DashboardPage() {
             </Button>
           </div>
           <h1 className="text-2xl sm:text-[28px] font-display font-bold tracking-tight text-white mb-1 truncate px-2 w-full max-w-[90vw]">
-            Welcome back, {profile?.display_name?.split(' ')[0] || "there"}
+              Welcome back, {(profile?.display_name && typeof profile.display_name === 'string') ? profile.display_name.split(' ')[0] : "there"}
           </h1>
           <p className="text-sm text-muted-foreground">Snapshot of {planner?.name ?? "your planner"}</p>
         </div>
@@ -407,24 +407,24 @@ function DashboardPage() {
         <div className="hidden md:flex md:items-center justify-between gap-4 md:gap-0 font-['Questrial',_sans-serif]">
           <div className="text-left">
             <h1 className="text-3xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold tracking-tight text-white">
-              Welcome back, {profile?.display_name?.split(' ')[0] || "there"}
+                Welcome back, {(profile?.display_name && typeof profile.display_name === 'string') ? profile.display_name.split(' ')[0] : "there"}
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
-              {workspaceType === "society" ? `Society Event Management & Treasury — ${planner?.name ?? "Planner"}`
-               : workspaceType === "freelancer" ? `Freelance Projects & Client Financials — ${planner?.name ?? "Planner"}`
-               : workspaceType === "agency" ? `Agency Retainers & Client Accounts — ${planner?.name ?? "Planner"}`
-               : workspaceType === "smb" ? `Small Business Financial Suite — ${planner?.name ?? "Planner"}`
-               : workspaceType === "startup" ? `Startup Runway & Burn Rate — ${planner?.name ?? "Planner"}`
-               : workspaceType === "creator" ? `Creator Monetization & Expenses — ${planner?.name ?? "Planner"}`
-               : workspaceType === "nonprofit" ? `Non-Profit Funds & Grants — ${planner?.name ?? "Planner"}`
-               : workspaceType === "student" ? `Student Budget & Campus Expenses — ${planner?.name ?? "Planner"}`
+              {workspaceType === ("society" as any) ? `Society Event Management & Treasury — ${planner?.name ?? "Planner"}`
+               : workspaceType === ("freelance" as any) || workspaceType === ("freelancer" as any) ? `Freelance Projects & Client Financials — ${planner?.name ?? "Planner"}`
+               : workspaceType === ("agency" as any) ? `Agency Retainers & Client Accounts — ${planner?.name ?? "Planner"}`
+               : workspaceType === ("smb" as any) || workspaceType === ("business" as any) ? `Small Business Financial Suite — ${planner?.name ?? "Planner"}`
+               : workspaceType === ("startup" as any) ? `Startup Runway & Burn Rate — ${planner?.name ?? "Planner"}`
+               : workspaceType === ("creator" as any) ? `Creator Monetization & Expenses — ${planner?.name ?? "Planner"}`
+               : workspaceType === ("nonprofit" as any) ? `Non-Profit Funds & Grants — ${planner?.name ?? "Planner"}`
+               : workspaceType === ("student" as any) ? `Student Budget & Campus Expenses — ${planner?.name ?? "Planner"}`
                : `Personal Household Budget — ${planner?.name ?? "Planner"}`}
             </p>
           </div>
           
           <div className="flex items-center relative">
             <Avatar className="h-20 w-20 border-2 border-white/10 ring-2 ring-primary/20 shadow-xl">
-              <AvatarImage src={profile?.avatar_url} />
+              <AvatarImage src={profile?.avatar_url || undefined} />
               <AvatarFallback className="bg-primary/20 text-primary text-3xl font-medium">
                 {(profile?.display_name || "U").charAt(0).toUpperCase()}
               </AvatarFallback>

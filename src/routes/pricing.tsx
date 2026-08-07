@@ -404,7 +404,7 @@ function PricingPage() {
                           </div>
                         </td>
                         <td className="py-5 px-6 text-center text-muted-foreground">
-                          {row.starter === true ? <Check className="w-4 h-4 mx-auto text-[#3DDC97] group-hover:scale-125 transition-transform duration-300" /> : <span className="text-white/20">—</span>}
+                          {(row.starter as any) === true ? <Check className="w-4 h-4 mx-auto text-[#3DDC97] group-hover:scale-125 transition-transform duration-300" /> : <span className="text-white/20">{row.starter || "—"}</span>}
                         </td>
                         <td className="py-5 px-6 text-center text-white font-medium bg-[#3DDC97]/[0.02] transition-colors duration-300 group-hover:bg-[#3DDC97]/[0.08]">
                           {row.pro === true ? <Check className="w-4 h-4 mx-auto text-[#3DDC97] group-hover:scale-125 transition-transform duration-300" /> : <span className="group-hover:scale-110 inline-block transition-transform duration-300">{row.pro}</span>}

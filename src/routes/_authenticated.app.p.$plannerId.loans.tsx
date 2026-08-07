@@ -63,7 +63,7 @@ function LoansPage() {
           .order("created_at", { ascending: false });
         if (error) throw error;
         localStorage.setItem(`capient_loans_${plannerId}`, JSON.stringify(data));
-        return (data || []) as Loan[];
+        return (data || []) as unknown as Loan[];
       } catch (e) {
         const local = localStorage.getItem(`capient_loans_${plannerId}`);
         return local ? (JSON.parse(local) as Loan[]) : [];

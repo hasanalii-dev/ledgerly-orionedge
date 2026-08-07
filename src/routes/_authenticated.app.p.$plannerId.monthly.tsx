@@ -682,23 +682,26 @@ function MonthlyTracking() {
             <div className="space-y-2">
               <label className="text-sm font-medium">Destination Account (Add to)</label>
               <Select value={assignTargetAcc} onValueChange={setAssignTargetAcc}>
-                <SelectTrigger><SelectValue placeholder="Choose destination account" /></SelectTrigger>
-                <SelectContent>
-                  {accounts.map(acc => {
-                    const live = Number(acc.opening_balance || 0) + (balMap.get(acc.id) ?? 0);
-                    return <SelectItem key={acc.id} value={acc.id} disabled={acc.id === assignSourceAcc}>{acc.name} (Bal: {formatMoney(live, currency)})</SelectItem>
-                  })}
+                <SelectTrigger className="h-10 bg-white/5 border-white/10 text-xs rounded-xl mt-1.5">
+                  <SelectValue placeholder="Select Target Account" />
+                </SelectTrigger>
+                <SelectContent className="bg-[#0c100e] border-white/10 text-white">
+                  {accounts.map((acc: any) => (
+                    <SelectItem key={acc.id} value={acc.id}>
+                      {acc.name} ({formatMoney(acc.balance || acc.opening_balance || 0, currency)})
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
           </div>
+
           <DialogFooter className="flex flex-col-reverse sm:flex-row sm:justify-between gap-3 mt-4 border-t border-white/5 pt-4">
             <Button variant="ghost" onClick={() => setAssignOpen(false)} className="w-full sm:w-auto">Cancel</Button>
             <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
-              <Button variant="outline" onClick={() => assignMutation.mutate("overwrite")} disabled={!assignTargetAcc || (assignType !== "earning" && !assignSourceAcc) || assignMutation.isPending} className="w-full sm:w-auto">
+              <Button variant="outline" onClick={() => assignMutation.mutate("overwrite" as any)} disabled={!assignTargetAcc || (assignType !== "earning" && !assignSourceAcc) || assignMutation.isPending} className="w-full sm:w-auto">
                 Overwrite
-              </Button>
-              <Button onClick={() => assignMutation.mutate("add")} disabled={!assignTargetAcc || (assignType !== "earning" && !assignSourceAcc) || assignMutation.isPending} className="glow-emerald w-full sm:w-auto">
+              </Button>              <Button onClick={() => assignMutation.mutate("add" as any)} disabled={!assignTargetAcc || (assignType !== "earning" && !assignSourceAcc) || assignMutation.isPending} className="glow-emerald w-full sm:w-auto">
                 {assignType === "earning" ? "Assign (Add)" : "Transfer (Add)"}
               </Button>
             </div>

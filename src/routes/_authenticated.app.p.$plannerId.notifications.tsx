@@ -156,7 +156,7 @@ function NotificationsPage() {
       // Invoices Due / Overdue
       (invoices ?? []).forEach((inv: any) => {
         if (inv.status !== "paid" && (inv.due_date || inv.issue_date)) {
-          const dt = (inv.due_date || inv.issue_date).split("T")[0];
+          const dt = String(inv.due_date || inv.issue_date || new Date().toISOString()).split("T")[0];
           const { urgency, daysDiff } = calculateUrgency(dt);
           items.push({
             id: `inv_${inv.id}`,
@@ -211,7 +211,7 @@ function NotificationsPage() {
       // Custom Calendar Activity Events (Tax, Subscriptions, Deadlines)
       (activityEvents ?? []).forEach((a: any) => {
         if (a.kind === "tax" || a.kind === "subscription" || a.kind === "custom" || a.kind === "reminder") {
-          const dt = (a.created_at || new Date().toISOString()).split("T")[0];
+          const dt = String(a.created_at || new Date().toISOString()).split("T")[0];
           const { urgency, daysDiff } = calculateUrgency(dt);
           items.push({
             id: `act_${a.id}`,
@@ -420,7 +420,7 @@ function NotificationsPage() {
   });
 
   const handleInviteAction = async (inviteId: string, action: 'accepted' | 'declined') => {
-    const { error } = await supabase.from("planner_invites").update({ status: action }).eq("id", inviteId);
+    const { error } = await (supabase as any).from("planner_invites").update({ status: action }).eq("id", inviteId);
     if (error) {
       toast.error(error.message);
       return;
