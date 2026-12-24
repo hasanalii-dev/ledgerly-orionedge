@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { usePlannerCurrency } from "@/hooks/use-planner-currency";
 import { Checkbox } from "@/components/ui/checkbox";
+import { PiggyBank } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/p/$plannerId/budget")({
   component: BudgetPage,
@@ -79,8 +80,13 @@ function BudgetPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl">Budget</h1>
-        <p className="text-sm text-muted-foreground">Set monthly caps by category. Live spend tracked.</p>
+        <h1 className="font-display text-3xl flex items-center gap-2.5">
+          <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+            <PiggyBank className="h-4.5 w-4.5 text-[#3DDC97]" />
+          </span>
+          Budget
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1">Set monthly caps by category. Live spend tracked.</p>
       </div>
       <div className="rounded-2xl border border-hairline bg-card overflow-x-auto">
         <div className="min-w-[600px]">

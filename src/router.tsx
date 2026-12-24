@@ -9,6 +9,8 @@ export const getRouter = () => {
       queries: {
         gcTime: 1000 * 60 * 60 * 24, // 24 hours
         staleTime: 1000 * 60 * 5, // 5 minutes
+        refetchOnWindowFocus: false,
+        retry: 1,
       },
     },
   });
@@ -17,7 +19,10 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
-    defaultPreloadStaleTime: 0,
+    defaultPreload: 'intent',
+    defaultPreloadDelay: 20,
+    defaultPreloadStaleTime: 1000 * 60 * 5,
+    defaultPendingMs: 600,
     defaultPendingComponent: LoadingSpinner,
   });
 

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, LineChart, Wallet, Users, FileText, LayoutGrid, Receipt, Target, User, Briefcase, Building2, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, LineChart, Wallet, Users, FileText, LayoutGrid, Receipt, Target, User, Briefcase, Building2, Sparkles, Zap, ShieldCheck, Flame, Layers } from "lucide-react";
 import { lazy, Suspense } from "react";
 const LazyLightRays = lazy(() => import("@/components/magic/LightRays"));
 const LazySideRays = lazy(() => import("@/components/magic/SideRays"));
@@ -71,11 +71,9 @@ function Landing() {
             transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
             className="mb-8 inline-flex"
           >
-            <div className="p-[1px] rounded-full bg-[linear-gradient(to_bottom,rgba(61,220,151,0.65)_0%,rgba(16,185,129,0.25)_30%,transparent_75%)] inline-flex shadow-[0_0_20px_rgba(61,220,151,0.15)]">
-              <div className="inline-flex items-center gap-2.5 rounded-full bg-[#050e0c]/90 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-white/80 cursor-default">
-                <Zap className="h-3.5 w-3.5 text-[#3DDC97]" />
-                <span>Now with multi-planner workspaces</span>
-              </div>
+            <div className="liquid-glass press inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-medium text-white/85 cursor-default">
+              <Zap className="h-3.5 w-3.5 text-[#3DDC97]" />
+              <span>Now with multi-planner workspaces</span>
             </div>
           </motion.div>
           <motion.h1
@@ -141,53 +139,61 @@ function Landing() {
           >
             <Link to="/auth">
               <div className="p-[1px] rounded-full bg-[linear-gradient(to_top,rgba(167,243,208,0.9)_0%,rgba(61,220,151,0.6)_35%,transparent_80%)] inline-flex shadow-[0_4px_20px_rgba(61,220,151,0.25)]">
-                <Button size="lg" className="h-12 px-8 rounded-full bg-[#3DDC97] text-black font-['Samsung_Sharp_Sans',_sans-serif] font-bold hover:bg-[#3DDC97]/90 hover:scale-[1.02] transition-all duration-300">
+                <Button size="lg" className="press h-12 px-8 rounded-full bg-[#3DDC97] text-black font-['Samsung_Sharp_Sans',_sans-serif] font-bold hover:bg-[#3DDC97]/90 hover:scale-[1.02] transition-all duration-300">
                   Enroll Beta <ArrowRight className="ml-2 h-4 w-4 stroke-[2.5]" />
                 </Button>
               </div>
             </Link>
             <a href="#features">
-              <div className="p-[1px] rounded-full bg-[linear-gradient(to_top,rgba(61,220,151,0.65)_0%,rgba(16,185,129,0.25)_30%,transparent_75%)] inline-flex">
-                <Button size="lg" variant="outline" className="h-12 px-8 rounded-full border-0 bg-white/[0.04] text-white font-['Samsung_Sharp_Sans',_sans-serif] font-semibold hover:bg-white/[0.08] hover:scale-[1.02] transition-all duration-300 backdrop-blur-sm">
-                  Learn More
-                </Button>
-              </div>
+              <Button size="lg" variant="ghost" className="liquid-glass press h-12 px-8 rounded-full text-white font-['Samsung_Sharp_Sans',_sans-serif] font-semibold hover:text-white">
+                Learn More
+              </Button>
             </a>
           </motion.div>
 
-          {/* Mock dashboard - Real Glassmorphism */}
+          {/* Dashboard Preview - Liquid Glass Architecture */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.4, ease: "easeOut" }}
             className="mt-20 relative group max-w-5xl mx-auto"
           >
-            {/* Soft glow behind the glass */}
-            <div className="absolute -inset-4 rounded-3xl bg-primary/10 blur-[80px] -z-10 group-hover:bg-primary/20 transition-all duration-700" />
+            {/* Subtle ambient emerald glow behind the glass */}
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-96 h-80 rounded-full bg-[#3DDC97]/15 blur-[100px] pointer-events-none -z-10" />
             
-            {/* The Glass Container */}
-            <div className="rounded-2xl border border-white/10 bg-background/20 backdrop-blur-2xl p-5 shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-500 will-change-transform">
-              {/* Glass edge highlight */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-              <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-white/10 to-transparent" />
+            {/* Liquid Glass Container */}
+            <div className="liquid-glass-panel rounded-[36px] p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.75)] relative overflow-hidden group-hover:scale-[1.01] transition-transform duration-500 will-change-transform">
+              <div
+                aria-hidden
+                className="glass-border-fade"
+                style={{
+                  background: "linear-gradient(145deg, rgba(255,255,255,0.44) 0%, rgba(61,220,151,0.24) 36%, rgba(255,255,255,0.06) 88%)",
+                }}
+              />
               
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 relative z-10">
+              {/* Specular Curved Sheen across upper glass surface */}
+              <div className="absolute top-0 inset-x-0 h-2/5 rounded-t-[36px] bg-gradient-to-b from-white/[0.12] via-white/[0.03] to-transparent pointer-events-none z-10" />
+              
+              {/* Row 1: 4 Liquid Glass KPI Squircles */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5 relative z-10">
                 {[
-                  { label: "Total Income", value: "$48,240", tone: "text-primary" },
-                  { label: "Total Expenses", value: "$12,910", tone: "text-foreground" },
-                  { label: "Net Cash Flow", value: "$35,330", tone: "text-primary" },
-                  { label: "Balance", value: "$81,450", tone: "text-foreground" },
+                  { label: "Total Income", value: "$48,240", tone: "text-[#3DDC97]" },
+                  { label: "Total Expenses", value: "$12,910", tone: "text-white/90" },
+                  { label: "Net Cash Flow", value: "$35,330", tone: "text-[#3DDC97]" },
+                  { label: "Liquid Balance", value: "$81,450", tone: "text-white" },
                 ].map((k) => (
-                  <div key={k.label} className="rounded-xl bg-card/40 border border-white/5 p-4 text-left hover:bg-card/60 transition-colors">
-                    <div className="text-xs text-muted-foreground uppercase tracking-wider">{k.label}</div>
-                    <div className={`mt-2 text-2xl font-display font-medium ${k.tone}`}>{k.value}</div>
+                  <div key={k.label} className="liquid-glass rounded-[22px] p-4 text-left transition-transform duration-300 hover:-translate-y-0.5">
+                    <span className="text-[10px] font-semibold text-white/55 uppercase tracking-wider block mb-1.5">{k.label}</span>
+                    <div className={`text-2xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold tabular-nums ${k.tone}`}>{k.value}</div>
                   </div>
                 ))}
               </div>
-              <div className="rounded-xl bg-card/30 border border-white/5 h-64 flex items-end justify-between px-6 pb-6 gap-2 relative overflow-hidden z-10">
-                {/* Subtle grid lines */}
+
+              {/* Row 2: Cashflow Bar Graph in Dark Liquid Glass Container */}
+              <div className="liquid-glass-dark rounded-[24px] h-64 flex items-end justify-between px-6 pb-6 gap-2.5 relative overflow-hidden z-10">
+                {/* Grid lines */}
                 <div className="absolute inset-0 flex flex-col justify-between py-6 px-6 pointer-events-none">
-                  {[0,1,2,3].map(i => <div key={i} className="border-b border-white/5" />)}
+                  {[0, 1, 2, 3].map(i => <div key={i} className="border-b border-white/[0.06]" />)}
                 </div>
                 {[35, 55, 42, 68, 51, 78, 65, 90, 72, 85, 92, 78].map((h, i) => (
                   <motion.div
@@ -195,21 +201,26 @@ function Landing() {
                     initial={{ height: 0 }}
                     animate={{ height: `${h}%` }}
                     transition={{ duration: 0.8, delay: 0.5 + i * 0.05, ease: "easeOut" }}
-                    className="flex-1 rounded-t-lg relative overflow-hidden group-hover:bg-primary/90 bg-primary/70 transition-colors duration-500"
+                    style={{
+                      background: "linear-gradient(180deg, #4ADE80 0%, rgba(61,220,151,0.58) 55%, rgba(6,78,59,0.22) 100%)",
+                    }}
+                    className="flex-1 rounded-t-xl relative overflow-hidden shadow-[0_0_16px_rgba(61,220,151,0.25)]"
                   >
-                    <div className="absolute inset-x-0 top-0 h-1 bg-white/40 rounded-t-lg" />
+                    <div className="absolute inset-x-0 top-0 h-1.5 bg-[#A7F3D0]/85 rounded-t-xl" />
                   </motion.div>
                 ))}
               </div>
+
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* Sections below hero get #050c0d background */}
-      <div className="bg-[#050c0d] relative">
+      <div className="bg-[#050c0d] relative overflow-hidden">
+
         {/* Features */}
-        <section id="features" className="py-28 relative">
+        <section id="features" className="py-28 relative z-10">
           <div className="max-w-7xl mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -219,11 +230,9 @@ function Landing() {
               className="text-center max-w-3xl mx-auto mb-16"
             >
               <div className="flex justify-center mb-6">
-                <div className="p-[1px] rounded-full bg-[linear-gradient(to_top,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0.12)_25%,transparent_60%)] inline-flex">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#121417] px-4 py-1.5 text-xs font-semibold text-white">
-                    <LayoutGrid className="h-3.5 w-3.5 text-[#3DDC97]" />
-                    <span>Features</span>
-                  </div>
+                <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white">
+                  <LayoutGrid className="h-3.5 w-3.5 text-[#3DDC97]" />
+                  <span>Features</span>
                 </div>
               </div>
               <h2 className="text-4xl md:text-5xl font-display tracking-tight leading-tight text-white">
@@ -231,7 +240,9 @@ function Landing() {
               </h2>
               <p className="mt-6 text-muted-foreground text-sm md:text-base leading-relaxed max-w-2xl mx-auto">Manage every aspect of your financial life from one unified platform. Whether you're budgeting your personal finances, running a freelance business, managing client projects, or operating an entire company, Capient keeps everything connected, organized, and always within reach.</p>
             </motion.div>
-            <div className="grid md:grid-cols-3 relative">
+
+            {/* Liquid Glass Feature Cards */}
+            <div className="grid md:grid-cols-3 gap-5 lg:gap-6 relative">
               {[
                 { icon: LayoutGrid, title: "Multi-planner workspace", desc: "Separate books for personal, agency, side project. Zero data crossover." },
                 { icon: LineChart, title: "Live cash flow", desc: "Daily, weekly, monthly, yearly cuts of income vs expenses." },
@@ -248,23 +259,18 @@ function Landing() {
                   transition={{ duration: 0.5, delay: i * 0.08, ease: "easeOut" }}
                   className="h-full"
                 >
-                  <PixelCard
-                    variant="green"
-                    className={cn(
-                      "p-8 bg-card/5 transition-all duration-300 group relative overflow-hidden h-full rounded-none border-0",
-                      i % 3 !== 2 && "md:border-r md:border-white/10",
-                      i < 3 && "border-b border-white/10",
-                      i >= 3 && "border-t border-white/10"
-                    )}
-                  >
+                  <div className="oneui-liquid-card rounded-[28px] p-7 h-full flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+                    {/* Upper curved specular glare */}
+                    <div className="absolute top-0 inset-x-0 h-1/2 rounded-t-[28px] bg-gradient-to-b from-white/[0.08] to-transparent pointer-events-none z-10" />
+
                     <div className="relative z-10">
-                      <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-5 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                        <f.icon className="h-5 w-5" />
+                      <div className="liquid-glass h-12 w-12 rounded-2xl text-[#3DDC97] flex items-center justify-center mb-5 group-hover:scale-110 group-hover:text-white transition-all duration-300">
+                        <f.icon className="h-6 w-6 stroke-[1.8]" />
                       </div>
-                      <h3 className="font-display text-lg font-medium text-foreground/90 group-hover:text-foreground transition-colors">{f.title}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{f.desc}</p>
+                      <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-lg font-bold text-white group-hover:text-[#3DDC97] transition-colors tracking-tight">{f.title}</h3>
+                      <p className="mt-2 text-sm text-white/60 leading-relaxed font-light">{f.desc}</p>
                     </div>
-                  </PixelCard>
+                  </div>
                 </motion.div>
               ))}
             </div>
@@ -282,11 +288,9 @@ function Landing() {
                 transition={{ duration: 0.7, ease: "easeOut" }}
               >
                 <div className="mb-6 inline-flex">
-                  <div className="p-[1px] rounded-full bg-[linear-gradient(to_top,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0.12)_25%,transparent_60%)] inline-flex">
-                    <div className="inline-flex items-center gap-2 rounded-full bg-[#121417] px-4 py-1.5 text-xs font-semibold text-white">
-                      <Briefcase className="h-3.5 w-3.5 text-[#3DDC97]" />
-                      <span>Modules</span>
-                    </div>
+                  <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white">
+                    <Briefcase className="h-3.5 w-3.5 text-[#3DDC97]" />
+                    <span>Modules</span>
                   </div>
                 </div>
                 <h2 className="text-4xl md:text-5xl font-display tracking-tight leading-tight text-white">
@@ -307,13 +311,25 @@ function Landing() {
                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.7, ease: "easeOut" }}
-                className="rounded-2xl border border-hairline bg-card/20 backdrop-blur-md overflow-hidden shadow-2xl group hover:border-primary/15 hover:shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] hover:-translate-y-1 transition-all duration-500"
+                className="oneui-liquid-card rounded-[32px] overflow-hidden shadow-2xl group hover:-translate-y-1 transition-all duration-500 relative"
               >
-                <div className="border-b border-hairline px-4 py-3 flex items-center gap-2 text-xs text-muted-foreground bg-card/40 backdrop-blur-sm">
-                  <FileText className="h-3.5 w-3.5 text-primary/70" /> income.planner
+                {/* Upper specular glare */}
+                <div className="absolute top-0 inset-x-0 h-2/5 rounded-t-[32px] bg-gradient-to-b from-white/[0.12] to-transparent pointer-events-none z-10" />
+
+                <div className="border-b border-white/10 px-5 py-3.5 flex items-center justify-between text-xs text-white/70 bg-white/[0.04] backdrop-blur-md relative z-10">
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 mr-2">
+                      <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                    </div>
+                    <FileText className="h-3.5 w-3.5 text-[#3DDC97]" />
+                    <span className="font-mono text-[11px] text-white/90">income.planner</span>
+                  </div>
+                  <span className="oneui-liquid-pill px-2.5 py-0.5 text-[10px] font-semibold text-[#3DDC97]">Live Ledger</span>
                 </div>
-                <div className="text-xs">
-                  <div className="grid grid-cols-5 border-b border-hairline text-muted-foreground py-2.5 px-4 uppercase tracking-wider text-[10px] font-medium bg-background/20">
+                <div className="text-xs relative z-10">
+                  <div className="grid grid-cols-5 border-b border-white/10 text-white/50 py-3 px-5 uppercase tracking-wider text-[10px] font-bold bg-black/20">
                     <div>Date</div><div>Client</div><div>Description</div><div>Amount</div><div>Status</div>
                   </div>
                   {[
@@ -322,10 +338,16 @@ function Landing() {
                     ["Nov 03", "Kite & Co", "Landing page", "$2,200", "Partial"],
                     ["Oct 28", "Meridian", "Brand system", "$6,900", "Paid"],
                   ].map((r, i) => (
-                    <div key={i} className="grid grid-cols-5 border-b border-hairline py-3 px-4 hover:bg-white/5 transition-colors cursor-pointer">
-                      <div className="text-muted-foreground">{r[0]}</div><div className="text-foreground/90">{r[1]}</div><div className="text-muted-foreground">{r[2]}</div>
-                      <div className="font-medium text-primary">{r[3]}</div>
-                      <div><span className="rounded-md bg-primary/15 text-primary px-2 py-0.5 text-[10px] font-medium">{r[4]}</span></div>
+                    <div key={i} className="grid grid-cols-5 border-b border-white/5 py-3.5 px-5 hover:bg-white/[0.06] transition-colors cursor-pointer items-center">
+                      <div className="text-white/50 font-mono text-[11px]">{r[0]}</div>
+                      <div className="text-white font-medium">{r[1]}</div>
+                      <div className="text-white/60 truncate">{r[2]}</div>
+                      <div className="font-bold text-[#3DDC97] font-mono">{r[3]}</div>
+                      <div>
+                        <span className="oneui-liquid-pill px-2.5 py-0.5 text-[#3DDC97] text-[10px] font-bold">
+                          {r[4]}
+                        </span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -337,6 +359,29 @@ function Landing() {
 
         {/* Built for Every Stage */}
         <section className="py-28 relative bg-[#050c0d]">
+          <style>{`
+            @keyframes uc-sway-1 {
+              0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+              50% { transform: translate3d(-25px, 12px, 0) scale(1.05, 0.95); }
+            }
+            @keyframes uc-sway-2 {
+              0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+              50% { transform: translate3d(30px, -15px, 0) scale(0.95, 1.06); }
+            }
+            @keyframes uc-sway-3 {
+              0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+              50% { transform: translate3d(-18px, -12px, 0) scale(1.04, 0.96); }
+            }
+            @keyframes uc-sway-4 {
+              0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+              50% { transform: translate3d(20px, 8px, 0) scale(0.96, 1.04); }
+            }
+            .uc-wave-1 { animation: uc-sway-1 9s ease-in-out infinite; transform-origin: center bottom; }
+            .uc-wave-2 { animation: uc-sway-2 12s ease-in-out infinite 0.5s; transform-origin: center bottom; }
+            .uc-wave-3 { animation: uc-sway-3 10s ease-in-out infinite 1s; transform-origin: center bottom; }
+            .uc-wave-4 { animation: uc-sway-4 8s ease-in-out infinite 1.5s; transform-origin: center bottom; }
+          `}</style>
+          
           <div className="max-w-7xl mx-auto px-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -346,11 +391,9 @@ function Landing() {
               className="text-center max-w-3xl mx-auto mb-16"
             >
               <div className="flex justify-center mb-6">
-                <div className="p-[1px] rounded-full bg-[linear-gradient(to_top,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0.12)_25%,transparent_60%)] inline-flex">
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#121417] px-4 py-1.5 text-xs font-semibold text-white">
-                    <Users className="h-3.5 w-3.5 text-[#3DDC97]" />
-                    <span>Use Cases</span>
-                  </div>
+                <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white">
+                  <Users className="h-3.5 w-3.5 text-[#3DDC97]" />
+                  <span>Use Cases</span>
                 </div>
               </div>
               <h2 className="text-4xl md:text-5xl font-display tracking-tight leading-tight text-white">
@@ -358,11 +401,105 @@ function Landing() {
               </h2>
               <p className="mt-6 text-muted-foreground text-lg leading-relaxed">Designed to scale with you, from solo endeavors to growing companies.</p>
             </motion.div>
-            <div className="grid md:grid-cols-3 gap-6">
+            
+            <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
               {[
-                { icon: User, title: "Personal Finance", desc: "Stay on top of your spending, savings, goals, and everyday finances.", accent: "from-emerald-500/20 to-transparent" },
-                { icon: Briefcase, title: "Freelancers", desc: "Manage clients, invoices, expenses, and project profitability in one place.", accent: "from-emerald-400/25 to-transparent" },
-                { icon: Building2, title: "Businesses", desc: "Collaborate with your team, monitor financial performance, and make informed decisions with confidence.", accent: "from-emerald-300/20 to-transparent" },
+                {
+                  icon: User,
+                  title: "Personal Finance",
+                  desc: "Stay on top of your spending, savings, goals, and everyday finances.",
+                  waves: (
+                    <>
+                      <defs>
+                        <linearGradient id="pf-grad-1" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#10B981" stopOpacity="0.4" />
+                          <stop offset="100%" stopColor="#047857" stopOpacity="0.9" />
+                        </linearGradient>
+                        <linearGradient id="pf-grad-2" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#3DDC97" stopOpacity="0.65" />
+                          <stop offset="100%" stopColor="#059669" stopOpacity="0.95" />
+                        </linearGradient>
+                        <linearGradient id="pf-grad-3" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.55" />
+                          <stop offset="100%" stopColor="#3DDC97" stopOpacity="0.85" />
+                        </linearGradient>
+                        <linearGradient id="pf-white-glow" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.65" />
+                          <stop offset="45%" stopColor="#ffffff" stopOpacity="0.92" />
+                          <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M 0,90 Q 150,40 300,95 T 500,75 L 500,300 L 0,300 Z" fill="url(#pf-grad-1)" />
+                      <path d="M 0,130 Q 180,80 340,135 T 500,115 L 500,300 L 0,300 Z" fill="url(#pf-grad-2)" />
+                      <path d="M 0,170 Q 160,128 320,170 T 500,158 L 500,300 L 0,300 Z" fill="url(#pf-grad-3)" />
+                      <path d="M 0,218 Q 140,185 280,218 T 500,212 L 500,300 L 0,300 Z" fill="url(#pf-white-glow)" />
+                    </>
+                  )
+                },
+                {
+                  icon: Briefcase,
+                  title: "Freelancers",
+                  desc: "Manage clients, invoices, expenses, and project profitability in one place.",
+                  waves: (
+                    <>
+                      <defs>
+                        <linearGradient id="fl-grad-1" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#10B981" stopOpacity="0.45" />
+                          <stop offset="100%" stopColor="#047857" stopOpacity="0.9" />
+                        </linearGradient>
+                        <linearGradient id="fl-grad-2" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#3DDC97" stopOpacity="0.65" />
+                          <stop offset="100%" stopColor="#059669" stopOpacity="0.95" />
+                        </linearGradient>
+                        <linearGradient id="fl-grad-3" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.5" />
+                          <stop offset="100%" stopColor="#3DDC97" stopOpacity="0.8" />
+                        </linearGradient>
+                        <linearGradient id="fl-white-glow" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.65" />
+                          <stop offset="45%" stopColor="#ffffff" stopOpacity="0.92" />
+                          <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M 0,70 Q 120,120 250,65 T 500,75 L 500,300 L 0,300 Z" fill="url(#fl-grad-1)" />
+                      <path d="M 0,115 Q 140,155 280,105 T 500,115 L 500,300 L 0,300 Z" fill="url(#fl-grad-2)" />
+                      <path d="M 0,162 Q 150,198 290,152 T 500,162 L 500,300 L 0,300 Z" fill="url(#fl-grad-3)" />
+                      <path d="M 0,214 Q 180,245 340,208 T 500,218 L 500,300 L 0,300 Z" fill="url(#fl-white-glow)" />
+                    </>
+                  )
+                },
+                {
+                  icon: Building2,
+                  title: "Businesses",
+                  desc: "Collaborate with your team, monitor financial performance, and make informed decisions with confidence.",
+                  waves: (
+                    <>
+                      <defs>
+                        <linearGradient id="biz-grad-1" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#10B981" stopOpacity="0.4" />
+                          <stop offset="100%" stopColor="#047857" stopOpacity="0.9" />
+                        </linearGradient>
+                        <linearGradient id="biz-grad-2" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#3DDC97" stopOpacity="0.65" />
+                          <stop offset="100%" stopColor="#059669" stopOpacity="0.95" />
+                        </linearGradient>
+                        <linearGradient id="biz-grad-3" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.5" />
+                          <stop offset="100%" stopColor="#3DDC97" stopOpacity="0.8" />
+                        </linearGradient>
+                        <linearGradient id="biz-white-glow" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#a7f3d0" stopOpacity="0.65" />
+                          <stop offset="45%" stopColor="#ffffff" stopOpacity="0.92" />
+                          <stop offset="100%" stopColor="#ffffff" stopOpacity="1" />
+                        </linearGradient>
+                      </defs>
+                      <path d="M 0,110 Q 140,90 280,75 T 500,70 L 500,300 L 0,300 Z" fill="url(#biz-grad-1)" />
+                      <path d="M 0,150 Q 160,130 300,95 T 500,90 L 500,300 L 0,300 Z" fill="url(#biz-grad-2)" />
+                      <path d="M 0,188 Q 180,168 320,140 T 500,135 L 500,300 L 0,300 Z" fill="url(#biz-grad-3)" />
+                      <path d="M 0,232 Q 200,218 350,192 T 500,190 L 500,300 L 0,300 Z" fill="url(#biz-white-glow)" />
+                    </>
+                  )
+                },
               ].map((card, i) => (
                 <motion.div
                   key={card.title}
@@ -370,17 +507,45 @@ function Landing() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-50px" }}
                   transition={{ duration: 0.6, delay: i * 0.15, ease: "easeOut" }}
-                  className="relative group rounded-2xl border border-hairline bg-card/10 p-8 hover:bg-card/30 hover:border-primary/15 hover:-translate-y-1 transition-all duration-500 overflow-hidden"
+                  className="oneui-liquid-card rounded-[34px] overflow-hidden hover:-translate-y-2 transition-all duration-500 relative group p-8 sm:p-9 flex flex-col justify-between min-h-[360px] shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1.5px_1px_rgba(255,255,255,0.25)] border border-white/15 border-t-white/30"
                 >
-                  {/* Subtle gradient glow at top */}
-                  <div className={`absolute inset-x-0 top-0 h-32 bg-gradient-to-b ${card.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none`} />
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  <div className="relative z-10">
-                    <div className="h-12 w-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:bg-primary/20 group-hover:scale-110 transition-all duration-300">
-                      <card.icon className="h-6 w-6" />
+                  {/* Top Specular Rim Line */}
+                  <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none z-30" />
+
+                  {/* Ambient Halo Glow Underneath */}
+                  <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-4/5 h-36 bg-[#3DDC97]/25 blur-[40px] rounded-full pointer-events-none -z-10 group-hover:opacity-100 opacity-80 transition-opacity duration-500" />
+
+                  {/* Fluid Wave Gradients - Seamless upward alpha dissolve, zero hard clipping lines */}
+                  <div
+                    className="absolute inset-x-0 bottom-0 h-72 pointer-events-none overflow-hidden rounded-b-[34px] z-0"
+                    style={{
+                      maskImage: "linear-gradient(to top, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%)",
+                      WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%)"
+                    }}
+                  >
+                    <div className="absolute -bottom-8 -inset-x-6 top-0 filter blur-[16px] opacity-95 group-hover:scale-105 transition-all duration-700">
+                      <svg viewBox="0 0 500 300" className="w-full h-full" preserveAspectRatio="none">
+                        {card.waves}
+                      </svg>
                     </div>
-                    <h3 className="font-display text-xl font-medium text-foreground/90 group-hover:text-foreground transition-colors mb-3">{card.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{card.desc}</p>
+                  </div>
+
+                  {/* Visible Watermark Background SVG Icon */}
+                  <card.icon className="absolute -bottom-6 -right-6 w-36 h-36 text-white/[0.18] pointer-events-none group-hover:scale-110 group-hover:rotate-3 transition-transform duration-700 z-10 stroke-[1.2]" />
+
+                  {/* Card Content */}
+                  <div className="relative z-20">
+                    <div className="liquid-glass w-13 h-13 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                      <card.icon className="w-6 h-6 text-white group-hover:text-[#3DDC97] transition-colors" />
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white mb-2.5 tracking-tight">
+                      {card.title}
+                    </h3>
+
+                    <p className="text-white/65 text-xs sm:text-[13px] leading-relaxed font-light max-w-sm">
+                      {card.desc}
+                    </p>
                   </div>
                 </motion.div>
               ))}
@@ -390,22 +555,13 @@ function Landing() {
 
         {/* CTA Section */}
         <section id="pricing" className="relative z-20 min-h-[70vh] py-24 px-6 flex flex-col justify-center items-center overflow-hidden bg-[#050c0d]">
-          {/* Full-bleed seamless bottom radial glow without hard box boundaries */}
-          <div 
-            className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[140vw] md:w-[120vw] h-[380px] pointer-events-none z-0 opacity-35 blur-[70px]"
-            style={{
-              background: "radial-gradient(ellipse 65% 100% at 50% 100%, #3DDC97 0%, #10B981 40%, transparent 75%)"
-            }}
-          />
 
           <div className="max-w-4xl mx-auto text-center relative z-10 my-auto">
             {/* Badge */}
             <div className="flex justify-center mb-6">
-              <div className="p-[1px] rounded-full bg-[linear-gradient(to_top,rgba(255,255,255,0.35)_0%,rgba(255,255,255,0.12)_25%,transparent_60%)] inline-flex">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#121417] px-4 py-1.5 text-xs font-semibold text-white">
-                  <Target className="h-3.5 w-3.5 text-[#3DDC97]" />
-                  <span>Get Started</span>
-                </div>
+              <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white">
+                <Target className="h-3.5 w-3.5 text-[#3DDC97]" />
+                <span>Get Started</span>
               </div>
             </div>
 

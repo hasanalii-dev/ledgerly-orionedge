@@ -13,7 +13,7 @@ import {
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { Trash2, Plus, PieChart as PieChartIcon, Check, X, Pencil, Wallet, Download } from "lucide-react";
+import { Trash2, Plus, PieChart as PieChartIcon, Check, X, Pencil, Wallet, Download, CalendarDays } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { toast } from "sonner";
 import { exportToExcel } from "@/lib/export-excel";
@@ -86,7 +86,7 @@ function AllocationTable({
     },
     onSuccess: () => {
       toast.success("Deleted");
-      qc.invalidateQueries({ queryKey: ["monthly_allocations", plannerId, monthYear] });
+      qc.invalidateQueries({ queryKey: ["monthly_allocations"] });
     },
     onError: (e) => toast.error(e.message),
   });
@@ -110,7 +110,7 @@ function AllocationTable({
     onSuccess: () => {
       toast.success("Updated");
       setEditingId(null);
-      qc.invalidateQueries({ queryKey: ["monthly_allocations", plannerId, monthYear] });
+      qc.invalidateQueries({ queryKey: ["monthly_allocations"] });
     },
     onError: (e) => toast.error(e.message),
   });
@@ -149,7 +149,7 @@ function AllocationTable({
       toast.success("Added");
       setIsAdding(false);
       setAddCat(""); setAddDesc(""); setAddAmt("");
-      qc.invalidateQueries({ queryKey: ["monthly_allocations", plannerId, monthYear] });
+      qc.invalidateQueries({ queryKey: ["monthly_allocations"] });
     },
     onError: (e) => toast.error(e.message),
   });
@@ -375,7 +375,7 @@ function MonthlyTracking() {
       toast.success("Entry added");
       setAddOpen(false);
       setAddCat(""); setAddDesc(""); setAddAmt("");
-      qc.invalidateQueries({ queryKey: ["monthly_allocations", plannerId, monthYear] });
+      qc.invalidateQueries({ queryKey: ["monthly_allocations"] });
     },
     onError: (e) => toast.error(e.message),
   });
@@ -488,7 +488,12 @@ function MonthlyTracking() {
       
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 px-4 md:px-0 mt-4 md:mt-0 font-sans">
         <div>
-          <h1 className="text-[28px] md:text-3xl font-display font-bold tracking-tight text-white">Monthly Tracking</h1>
+          <h1 className="text-[28px] md:text-3xl font-display font-bold tracking-tight text-white flex items-center gap-2.5">
+            <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+              <CalendarDays className="h-4.5 w-4.5 text-[#3DDC97]" />
+            </span>
+            Monthly Tracking
+          </h1>
           <p className="text-sm text-muted-foreground mt-1 font-sans">Allocate and track your earnings month over month.</p>
         </div>
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto font-sans">
@@ -501,7 +506,7 @@ function MonthlyTracking() {
           <Button
             variant="outline"
             onClick={handleExport}
-            className="bg-white/5 border-white/10 hover:bg-white/10 text-white font-sans text-xs gap-2 h-11 md:h-10 w-full sm:w-auto"
+            className="liquid-glass press text-white hover:text-white font-sans text-xs gap-2 rounded-full px-4 h-11 md:h-10 w-full sm:w-auto"
           >
             <Download className="h-4 w-4 text-[#3DDC97]" /> Export Excel
           </Button>

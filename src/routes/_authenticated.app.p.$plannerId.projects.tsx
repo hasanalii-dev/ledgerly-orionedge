@@ -4,6 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { EditableTable, CellInput, CellSelect } from "@/components/editable-table";
 import { PROJECT_STATUSES } from "@/lib/format";
 import { useEffect, useState } from "react";
+import { FolderKanban } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/p/$plannerId/projects")({
   component: ProjectsPage,
@@ -28,8 +29,13 @@ function ProjectsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl">Projects</h1>
-        <p className="text-sm text-muted-foreground">Scope, value and status per engagement.</p>
+        <h1 className="font-display text-3xl flex items-center gap-2.5">
+          <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+            <FolderKanban className="h-4.5 w-4.5 text-[#3DDC97]" />
+          </span>
+          Projects
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1">Scope, value and status per engagement.</p>
       </div>
       <EditableTable<Row>
         table="projects"

@@ -1,18 +1,31 @@
 import { defineConfig } from "vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsconfigPaths from "vite-tsconfig-paths";
-import { nitro } from "nitro/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+const BUILD_ID = Date.now().toString();
+
 export default defineConfig({
+  define: {
+    __APP_BUILD_ID__: JSON.stringify(BUILD_ID),
+  },
   plugins: [
-    tanstackStart(),
-    nitro({ preset: 'node-server' }),
+    TanStackRouterVite(),
     react(),
     tailwindcss(),
     tsconfigPaths(),
+    {
+      name: "capient-version-json",
+      generateBundle() {
+        this.emitFile({
+          type: "asset",
+          fileName: "version.json",
+          source: JSON.stringify({ buildId: BUILD_ID }),
+        });
+      },
+    },
     VitePWA({
       registerType: 'autoUpdate',
       devOptions: {
@@ -40,7 +53,14 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}']
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        runtimeCaching: [
+          {
+            urlPattern: /\/version\.json$/,
+            handler: 'NetworkOnly',
+          },
+        ],
       }
     }),
   ],

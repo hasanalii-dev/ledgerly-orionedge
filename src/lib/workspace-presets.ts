@@ -321,6 +321,7 @@ export function getWorkspaceNavigation(workspaceType: WorkspaceType = "personal"
     return {
       workspace: [
         { id: "dashboard", title: "Dashboard", routeKey: "dashboard", group: "workspace" },
+        { id: "lumen", title: "Lumen", routeKey: "lumen", group: "workspace" },
         { id: "monthly", title: "Monthly", routeKey: "monthly", group: "workspace" },
         { id: "calendar", title: "Calendar", routeKey: "calendar", group: "workspace" },
         { id: "income", title: "Income", routeKey: "income", group: "workspace" },
@@ -349,6 +350,7 @@ export function getWorkspaceNavigation(workspaceType: WorkspaceType = "personal"
     return {
       workspace: [
         { id: "dashboard", title: "Dashboard", routeKey: "dashboard", group: "workspace" },
+        { id: "lumen", title: "Lumen", routeKey: "lumen", group: "workspace" },
         { id: "monthly", title: "Monthly", routeKey: "monthly", group: "workspace" },
         { id: "calendar", title: "Calendar", routeKey: "calendar", group: "workspace" },
         { id: "income", title: "Sponsorships", routeKey: "income", group: "workspace" },
@@ -378,6 +380,7 @@ export function getWorkspaceNavigation(workspaceType: WorkspaceType = "personal"
     return {
       workspace: [
         { id: "dashboard", title: "Dashboard", routeKey: "dashboard", group: "workspace" },
+        { id: "lumen", title: "Lumen", routeKey: "lumen", group: "workspace" },
         { id: "monthly", title: "Monthly", routeKey: "monthly", group: "workspace" },
         { id: "calendar", title: "Calendar", routeKey: "calendar", group: "workspace" },
         { id: "income", title: "Income", routeKey: "income", group: "workspace" },
@@ -405,6 +408,7 @@ export function getWorkspaceNavigation(workspaceType: WorkspaceType = "personal"
   return {
     workspace: [
       { id: "dashboard", title: "Dashboard", routeKey: "dashboard", group: "workspace" },
+      { id: "lumen", title: "Lumen", routeKey: "lumen", group: "workspace" },
       { id: "monthly", title: "Monthly", routeKey: "monthly", group: "workspace" },
       { id: "calendar", title: "Calendar", routeKey: "calendar", group: "workspace" },
       { id: "income", title: isNonProfit ? "Donations" : "Income", routeKey: "income", group: "workspace" },

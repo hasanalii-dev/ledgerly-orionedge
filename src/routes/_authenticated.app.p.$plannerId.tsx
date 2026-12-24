@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, useNavigate, Link } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -7,16 +7,15 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { DEFAULT_EXPENSE_CATEGORIES, DEFAULT_FOLDERS, CURRENCIES } from "@/lib/format";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
-import { PageTransition, LoadingSpinner } from "@/components/ui/loading-spinner";
+import { LoadingSpinner, PageTransition } from "@/components/ui/loading-spinner";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { InviteDialog } from "@/components/invite-dialog";
-import { Plus, UserMinus, ShieldAlert, Key, Bug, Bell } from "lucide-react";
+import { Plus, UserMinus, ShieldAlert, Key, Bug } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { motion } from "framer-motion";
 
 export const Route = createFileRoute("/_authenticated/app/p/$plannerId")({
   component: PlannerLayout,
@@ -25,8 +24,12 @@ export const Route = createFileRoute("/_authenticated/app/p/$plannerId")({
 function PlannerLayout() {
   const { plannerId } = Route.useParams();
   const navigate = useNavigate();
+  const resolvedPathname = useRouterState({
+    select: (s) => s.resolvedLocation?.pathname ?? s.location.pathname,
+  });
   const qc = useQueryClient();
   const [openDialogs, setOpenDialogs] = useState<Record<string, boolean>>({});
+  const [inviteOpen, setInviteOpen] = useState(false);
 
   // Validate planner exists and is owned by user
   const { data: planner, isError, isLoading } = useQuery({
@@ -124,7 +127,7 @@ function PlannerLayout() {
 
   return (
     <SidebarProvider defaultOpen>
-      <div className="min-h-screen flex w-full bg-transparent pb-[80px] md:pb-0 relative">
+      <div className={`min-h-screen flex w-full bg-transparent relative ${resolvedPathname.endsWith("/lumen") ? "pb-0" : "pb-[80px] md:pb-0"}`}>
 
         <div className="hidden md:flex relative z-10">
           <AppSidebar currentPlannerId={plannerId} />
@@ -213,11 +216,14 @@ function PlannerLayout() {
                     )}
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <div>
-                          <InviteDialog plannerId={planner.id} trigger={<button className="h-8 w-8 rounded-full border-2 border-[#0b0e0c] bg-white/5 backdrop-blur-md hover:bg-white/15 flex items-center justify-center text-white/80 hover:text-white shadow-md z-10 relative transition-colors"><Plus className="h-3.5 w-3.5" /></button>} />
-                        </div>
+                        <button 
+                          onClick={() => setInviteOpen(true)}
+                          className="liquid-glass press h-8 w-8 rounded-full flex items-center justify-center text-white/85 hover:text-white z-10 relative transition-colors cursor-pointer"
+                        >
+                          <Plus className="h-3.5 w-3.5" />
+                        </button>
                       </TooltipTrigger>
-                      <TooltipContent side="bottom" className="text-xs">Invite</TooltipContent>
+                      <TooltipContent side="bottom" className="text-xs">Invite Collaborators</TooltipContent>
                     </Tooltip>
                   </div>
                 </TooltipProvider>
@@ -233,12 +239,12 @@ function PlannerLayout() {
                       toast.success(`Currency set to ${v}`);
                     }}
                   >
-                    <SelectTrigger className="h-8 w-[90px] bg-[#111313] hover:bg-[#151818] border-transparent rounded-lg text-xs transition-colors">
+                    <SelectTrigger className="liquid-glass press h-8 w-[90px] rounded-full text-xs transition-colors">
                       <SelectValue />
                     </SelectTrigger>
-                    <SelectContent position="popper" sideOffset={8} align="end" className="bg-[#0a1010]/95 backdrop-blur-3xl border border-white/10 !rounded-2xl shadow-2xl p-1.5 relative !overflow-hidden">
+                    <SelectContent position="popper" sideOffset={8} align="end" className="liquid-glass-panel !rounded-2xl p-1.5 relative !overflow-hidden">
                       {CURRENCIES.map((c) => (
-                        <SelectItem key={c} value={c} className="text-xs cursor-pointer rounded-lg my-0.5 focus:bg-white/5 focus:text-foreground relative z-10">{c}</SelectItem>
+                        <SelectItem key={c} value={c} className="text-xs cursor-pointer rounded-xl my-0.5 focus:bg-white/10 focus:text-white relative z-10">{c}</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -261,25 +267,44 @@ function PlannerLayout() {
                     </AvatarFallback>
                   </Avatar>
                 ))}
-                <InviteDialog 
-                  plannerId={planner?.id || ""} 
-                  trigger={
-                    <button className="h-8 w-8 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white/60 z-20 backdrop-blur-sm relative transition-colors hover:bg-white/10 shadow-sm">
-                      <Plus className="h-4 w-4" />
-                    </button>
-                  } 
-                />
+                <button 
+                  onClick={() => setInviteOpen(true)}
+                  className="liquid-glass press h-8 w-8 rounded-full flex items-center justify-center text-white/75 hover:text-white z-20 relative transition-colors cursor-pointer"
+                >
+                  <Plus className="h-4 w-4" />
+                </button>
               </div>
             </div>
           </header>
 
-          <main className="p-4 md:p-6 overflow-y-auto min-w-0 max-w-full overflow-x-hidden">
-            <PageTransition>
+          <main
+            className={
+              resolvedPathname.endsWith("/lumen")
+                ? "p-0 overflow-hidden min-w-0 max-w-full flex-1 flex flex-col relative h-[calc(100dvh-64px)] md:h-[calc(100dvh-56px)]"
+                : "p-4 md:p-6 overflow-y-auto min-w-0 max-w-full overflow-x-hidden relative"
+            }
+          >
+            <div
+              key={resolvedPathname}
+              className={
+                resolvedPathname.endsWith("/lumen")
+                  ? "w-full h-full flex-1 flex flex-col min-h-0"
+                  : "tab-stagger w-full min-h-full"
+              }
+            >
               <Outlet />
-            </PageTransition>
+            </div>
           </main>
         </SidebarInset>
         <MobileBottomNav />
+
+        {planner && (
+          <InviteDialog 
+            plannerId={planner.id} 
+            open={inviteOpen} 
+            onOpenChange={setInviteOpen} 
+          />
+        )}
       </div>
     </SidebarProvider>
   );

@@ -446,8 +446,8 @@ function AuthBetaPage() {
 
                 {mode === "signup" && step === 3 && (
                   <motion.div key="signup-3" variants={containerVariants} initial="hidden" animate="visible" exit="exit" className="space-y-4 text-center py-4">
-                    <div className="mx-auto w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mb-6 border border-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.15)] relative overflow-hidden">
-                      <div className="absolute inset-0 bg-emerald-500/10 animate-pulse" />
+                    <div className="relative mx-auto w-20 h-20 mb-6 rounded-3xl bg-[#030606] shadow-xl flex items-center justify-center border border-white/5">
+                      <div className="absolute inset-0 rounded-3xl border border-transparent [background:linear-gradient(225deg,rgba(52,211,153,0.2)_0%,transparent_50%)_border-box] [mask:linear-gradient(#fff_0_0)_padding-box,linear-gradient(#fff_0_0)] mask-composite-exclude pointer-events-none" style={{ WebkitMaskComposite: "xor", maskComposite: "exclude" }} />
                       <Mail className="h-8 w-8 text-emerald-400 relative z-10" />
                     </div>
                     <p className="text-sm text-white/80 mb-6 leading-relaxed">We sent an 8-digit verification code to <br/><strong className="text-emerald-400">{email}</strong>.</p>

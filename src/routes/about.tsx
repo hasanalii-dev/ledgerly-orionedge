@@ -69,7 +69,7 @@ function AboutPage() {
       <MarketingNavbar />
 
       {/* Hero with ColorBends */}
-      <section className="relative min-h-[70vh] flex flex-col justify-center overflow-hidden">
+      <section className="relative min-h-screen flex flex-col justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
           <Suspense fallback={<div className="w-full h-full bg-[#020505]" />}>
             <LazyColorBends
@@ -127,11 +127,13 @@ function AboutPage() {
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
           <div>
             <SectionBlock>
-              <div className="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
-                <Link2 className="h-5 w-5 text-primary" />
+              <div className="flex justify-start mb-6">
+                <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white uppercase tracking-wider">
+                  <Link2 className="w-3.5 h-3.5 text-[#3DDC97]" /> Our Story
+                </div>
               </div>
               <h2 className="text-4xl md:text-5xl font-display tracking-tight mb-8">
-                Our Story.
+                It started with a simple frustration.
               </h2>
             </SectionBlock>
 
@@ -151,18 +153,22 @@ function AboutPage() {
             </SectionBlock>
           </div>
 
-          <SectionBlock delay={0.2}>
-            <div className="rounded-2xl border border-hairline bg-card/10 p-8 space-y-8">
+          <SectionBlock delay={0.2} className="relative mt-8 lg:mt-0">
+            <div className="absolute inset-0 bg-[#3DDC97]/5 blur-[100px] rounded-[40px] pointer-events-none" />
+            <div className="oneui-liquid-card rounded-[32px] p-8 lg:p-10 space-y-10 shadow-[0_24px_60px_rgba(0,0,0,0.7),inset_0_1.5px_1px_rgba(255,255,255,0.2)] border border-white/10 border-t-white/25 overflow-hidden relative group">
+              <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
               {[
                 { title: "The Problem", desc: "Financial tools are fragmented, outdated, and built for specialists." },
                 { title: "The Insight", desc: "Modern professionals need a single, connected workspace that just works." },
                 { title: "The Solution", desc: "Capient — one beautiful platform for budgeting, invoicing, forecasting, and growth." },
               ].map((item, i) => (
-                <div key={item.title} className="flex gap-4 items-start">
-                  <span className="h-2.5 w-2.5 rounded-full bg-primary shrink-0 mt-2" />
-                  <div>
-                    <h3 className="font-display font-medium text-foreground mb-1">{item.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                <div key={item.title} className="flex gap-5 items-start group/item">
+                  <div className="liquid-glass h-10 w-10 shrink-0 rounded-2xl flex items-center justify-center group-hover/item:scale-110 transition-all duration-500">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#3DDC97] shadow-[0_0_10px_rgba(61,220,151,0.5)]" />
+                  </div>
+                  <div className="pt-1.5">
+                    <h3 className="font-display font-bold text-white text-lg mb-2 group-hover/item:text-[#3DDC97] transition-colors">{item.title}</h3>
+                    <p className="text-[15px] text-white/60 leading-relaxed font-light">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -196,16 +202,18 @@ function AboutPage() {
               },
             ].map((card, i) => (
               <SectionBlock key={card.title} delay={i * 0.1}>
-                <div className="relative overflow-hidden rounded-2xl border border-hairline bg-card/10 p-8 h-full transition-all duration-500 group hover:-translate-y-1">
+                <div className="oneui-liquid-card rounded-[30px] p-8 h-full transition-all duration-300 group hover:-translate-y-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.7),inset_0_1.5px_1px_rgba(255,255,255,0.18)] border border-white/10 border-t-white/25 overflow-hidden relative flex flex-col justify-between">
+                  <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
                   <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/0 to-transparent group-hover:via-emerald-400/50 transition-all duration-700 pointer-events-none" />
                   
-                  <div className="relative z-10 h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors">
-                    <card.icon className="h-5 w-5 text-primary" />
+                  <div>
+                    <div className="liquid-glass relative z-10 h-11 w-11 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-105">
+                      <card.icon className="h-5 w-5 text-white group-hover:text-[#3DDC97] transition-colors" />
+                    </div>
+                    <h3 className="relative z-10 font-display text-xl font-bold text-white mb-1.5">{card.title}</h3>
+                    <p className="relative z-10 text-[#3DDC97] text-xs font-semibold uppercase tracking-wider mb-4">{card.subtitle}</p>
+                    <p className="relative z-10 text-sm text-white/65 leading-relaxed font-light">{card.desc}</p>
                   </div>
-                  <h3 className="relative z-10 font-display text-xl font-medium text-foreground mb-1">{card.title}</h3>
-                  <p className="relative z-10 text-primary text-sm font-medium mb-4">{card.subtitle}</p>
-                  <p className="relative z-10 text-sm text-muted-foreground leading-relaxed">{card.desc}</p>
                 </div>
               </SectionBlock>
             ))}
@@ -218,8 +226,10 @@ function AboutPage() {
         <div className="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
           <div>
             <SectionBlock>
-              <div className="h-10 w-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center mb-6">
-                <Layers className="h-5 w-5 text-primary" />
+              <div className="flex justify-start mb-6">
+                <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white uppercase tracking-wider">
+                  <Layers className="w-3.5 h-3.5 text-[#3DDC97]" /> Features & Ecosystem
+                </div>
               </div>
               <h2 className="text-4xl md:text-5xl font-display tracking-tight mb-8">
                 What We Build.
@@ -237,7 +247,7 @@ function AboutPage() {
 
             <SectionBlock delay={0.2} className="mt-8">
               <Link to="/auth">
-                <Button size="lg" className="glow-emerald hover:scale-105 transition-all duration-300">
+                <Button size="lg" className="press glow-emerald hover:scale-105 transition-all duration-300">
                   Start your workspace <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
@@ -289,7 +299,7 @@ function AboutPage() {
 
           <SectionBlock className="mt-12" delay={0.2}>
             <Link to="/auth">
-              <Button size="lg" className="h-12 px-8 glow-emerald hover:scale-105 transition-all duration-300">
+              <Button size="lg" className="press h-12 px-8 glow-emerald hover:scale-105 transition-all duration-300">
                 Get Started with Capient
               </Button>
             </Link>

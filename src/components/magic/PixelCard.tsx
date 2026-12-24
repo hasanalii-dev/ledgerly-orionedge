@@ -110,6 +110,7 @@ const VARIANTS = {
     activeColor: '#FF3366',
     gap: 15,
     speed: 25,
+    colors: '#4c0519,#881337,#be123c,#e11d48,#f43f5e,#FF3366',
     noFocus: false
   }
 };

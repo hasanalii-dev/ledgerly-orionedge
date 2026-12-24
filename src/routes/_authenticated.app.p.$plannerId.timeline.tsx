@@ -1,13 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { Activity, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, FileText, StickyNote, Plus, Search } from "lucide-react";
+import { Activity, ArrowDownLeft, ArrowUpRight, ArrowLeftRight, FileText, StickyNote, Plus, Search, Loader2 } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate, formatMoney } from "@/lib/format";
 import { usePlannerCurrency } from "@/hooks/use-planner-currency";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { LiquidGlassSegmented } from "@/components/ui/liquid-glass-pills";
 import { toast } from "sonner";
 
 type TimelineItem = {
@@ -42,7 +44,7 @@ function TimelinePage() {
   const [postSubtitle, setPostSubtitle] = useState("");
 
   // Fetch all planner data in parallel for a rich, comprehensive timeline
-  const { data: rawData = [] } = useQuery({
+  const { data: rawData = [], isLoading } = useQuery({
     queryKey: ["timeline_all", plannerId],
     queryFn: async () => {
       const [
@@ -197,78 +199,96 @@ function TimelinePage() {
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <Activity className="h-7 w-7 text-[#3DDC97]" /> Planner Activity Timeline
+          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+              <Activity className="h-4.5 w-4.5 text-[#3DDC97]" />
+            </span>
+            Planner Activity Timeline
           </h1>
           <p className="text-sm text-muted-foreground mt-1 font-sans">
             Real-time audit log of all financial transactions, invoices, transfers, and notes.
           </p>
         </div>
-        <Button onClick={() => setPostOpen(true)} className="glow-emerald bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-semibold gap-2 self-start sm:self-auto font-sans">
+        <Button onClick={() => setPostOpen(true)} className="press bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-['Samsung_Sharp_Sans'] font-bold text-xs gap-2 self-start sm:self-auto rounded-full px-4 h-9">
           <Plus className="h-4 w-4" /> Post Activity Event
         </Button>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 bg-[#0c100e] p-3 rounded-2xl border border-white/10 shadow-xl font-sans">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-3 bg-[#0c100e] p-3 rounded-[24px] border border-white/10 shadow-xl font-sans">
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-muted-foreground" />
           <Input
             placeholder="Search timeline..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="pl-9 bg-white/5 border-white/10 h-9 text-xs font-sans"
+            className="pl-10 rounded-full bg-white/[0.04] border-white/10 h-9 text-xs font-sans focus-visible:ring-[#3DDC97]/40"
           />
         </div>
 
         {/* Category Pills */}
-        <div className="flex overflow-x-auto gap-1.5 w-full md:w-auto pb-1 md:pb-0 custom-scrollbar">
-          {[
+        <LiquidGlassSegmented
+          layoutId="timelineFilterPill"
+          value={filterType}
+          onChange={setFilterType}
+          scrollable
+          className="w-full md:w-auto font-sans"
+          options={[
             { id: "all", label: "All Events" },
             { id: "income", label: "Income" },
             { id: "expense", label: "Expenses" },
             { id: "transfer", label: "Transfers" },
             { id: "invoice", label: "Invoices" },
             { id: "note", label: "Notes" },
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setFilterType(cat.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap font-sans ${
-                filterType === cat.id
-                  ? "bg-[#3DDC97] text-black font-semibold shadow-md"
-                  : "bg-white/5 text-muted-foreground hover:text-white hover:bg-white/10"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+            { id: "activity", label: "Activity" },
+          ]}
+        />
       </div>
 
       {/* Timeline Stream */}
-      <div className="rounded-2xl border border-white/10 bg-[#0c100e] p-6 shadow-xl min-h-[400px] font-sans">
-        {filtered.length === 0 ? (
+      <div className="rounded-[26px] border border-white/10 bg-[#0c100e] p-5 sm:p-6 shadow-xl min-h-[400px] font-sans">
+        {isLoading ? (
+          <div className="relative border-l-2 border-white/10 ml-5 pl-7 space-y-5 py-2">
+            {Array.from({ length: 4 }).map((_, idx) => (
+              <div key={idx} className="relative">
+                <Skeleton className="absolute -left-[43px] top-3.5 h-8 w-8 rounded-full" />
+                <div className="p-4 rounded-[20px] bg-white/[0.025] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="space-y-2 flex-1">
+                    <div className="flex items-center gap-2">
+                      <Skeleton className="h-4 w-40 rounded-md" />
+                      <Skeleton className="h-4 w-16 rounded-full" />
+                    </div>
+                    <Skeleton className="h-3 w-56 rounded-md" />
+                    <Skeleton className="h-2.5 w-24 rounded-md" />
+                  </div>
+                  <Skeleton className="h-5 w-20 rounded-md shrink-0" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filtered.length === 0 ? (
           <div className="py-20 text-center text-sm text-muted-foreground font-sans">
-            <Activity className="h-10 w-10 mx-auto mb-3 opacity-30 text-white" />
+            <div className="liquid-glass h-14 w-14 rounded-2xl mx-auto mb-4 flex items-center justify-center">
+              <Activity className="h-6 w-6 text-white/45" />
+            </div>
             <h3 className="text-base font-semibold text-foreground font-display">No matching timeline events</h3>
             <p className="text-xs text-muted-foreground mt-1 font-sans">Try clearing filters or adding new transactions.</p>
           </div>
         ) : (
-          <div className="relative border-l-2 border-white/10 ml-5 pl-7 space-y-6">
+          <div className="relative border-l-2 border-white/10 ml-5 pl-7 space-y-5">
             {filtered.map((item) => (
               <div key={item.id} className="relative group transition-all font-sans">
                 {/* Timeline Dot (Center perfectly on border-l-2 line) */}
-                <div className={`absolute -left-[43px] top-3 h-7 w-7 rounded-full border flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 ${item.color}`}>
+                <div className={`absolute -left-[43px] top-3.5 h-8 w-8 rounded-full liquid-glass flex items-center justify-center transition-transform group-hover:scale-110 ${item.color.split(" ")[0]}`}>
                   {renderTypeIcon(item.type)}
                 </div>
 
                 {/* Card Content */}
-                <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 group-hover:border-white/15 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div className="flex items-center gap-2">
+                <div className="p-4 rounded-[20px] bg-white/[0.025] border border-white/10 group-hover:border-white/20 group-hover:bg-white/[0.04] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-semibold text-foreground tracking-wide font-sans">{item.title}</span>
-                      <span className="text-[10px] uppercase font-sans px-2 py-0.5 rounded-md bg-white/5 text-muted-foreground border border-white/10">
+                      <span className="liquid-glass text-[10px] uppercase font-sans px-2.5 py-0.5 rounded-full text-white/75 tracking-wider">
                         {item.type}
                       </span>
                     </div>
@@ -295,36 +315,44 @@ function TimelinePage() {
 
       {/* Post Activity Dialog */}
       <Dialog open={postOpen} onOpenChange={setPostOpen}>
-        <DialogContent className="sm:max-w-md bg-[#0c100e] border-white/10 text-white font-sans">
+        <DialogContent className="sm:max-w-md liquid-glass-dropdown text-white !rounded-[26px] border-white/10 font-sans">
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2 font-display text-xl">
-              <Activity className="h-5 w-5 text-[#3DDC97]" /> Log Custom Timeline Activity
+            <DialogTitle className="flex items-center gap-2.5 font-display text-xl">
+              <span className="liquid-glass h-8 w-8 rounded-xl inline-flex items-center justify-center shrink-0">
+                <Activity className="h-4 w-4 text-[#3DDC97]" />
+              </span>
+              Log Custom Timeline Activity
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-3 font-sans">
             <div className="space-y-1.5">
-              <label className="text-xs text-muted-foreground font-medium font-sans">Activity Title</label>
+              <label className="text-xs text-white/70 font-medium font-sans px-1">Activity Title</label>
               <Input
                 placeholder="e.g. Closed major partnership, Reached $50K MRR"
                 value={postTitle}
                 onChange={(e) => setPostTitle(e.target.value)}
-                className="bg-white/5 border-white/10 font-sans"
+                className="rounded-full bg-white/[0.05] border-white/10 h-10 px-4 font-sans focus-visible:ring-[#3DDC97]/40"
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs text-muted-foreground font-medium font-sans">Details / Notes (Optional)</label>
+              <label className="text-xs text-white/70 font-medium font-sans px-1">Details / Notes (Optional)</label>
               <Input
                 placeholder="e.g. Signed contract with OrionEdge Agency"
                 value={postSubtitle}
                 onChange={(e) => setPostSubtitle(e.target.value)}
-                className="bg-white/5 border-white/10 font-sans"
+                className="rounded-full bg-white/[0.05] border-white/10 h-10 px-4 font-sans focus-visible:ring-[#3DDC97]/40"
               />
             </div>
           </div>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setPostOpen(false)} className="font-sans">Cancel</Button>
-            <Button onClick={() => postActivityMutation.mutate()} className="glow-emerald bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-semibold font-sans">
-              Post to Timeline
+          <DialogFooter className="gap-2 sm:gap-2">
+            <Button variant="ghost" onClick={() => setPostOpen(false)} className="liquid-glass press rounded-full px-4 h-9 text-xs text-white/80 hover:text-white font-sans">Cancel</Button>
+            <Button
+              disabled={postActivityMutation.isPending || !postTitle.trim()}
+              onClick={() => postActivityMutation.mutate()}
+              className="press bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-['Samsung_Sharp_Sans'] font-bold rounded-full px-5 h-9 text-xs gap-1.5"
+            >
+              {postActivityMutation.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+              {postActivityMutation.isPending ? "Posting..." : "Post to Timeline"}
             </Button>
           </DialogFooter>
         </DialogContent>

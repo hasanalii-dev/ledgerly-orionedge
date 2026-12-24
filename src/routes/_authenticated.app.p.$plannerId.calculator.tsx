@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { formatMoney, formatCompact } from "@/lib/format";
 import { usePlannerCurrency } from "@/hooks/use-planner-currency";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
+import { LiquidGlassSegmented, LiquidGlassPillBean } from "@/components/ui/liquid-glass-pills";
 import {
   Calculator as CalcIcon, Download, History, TrendingUp, TrendingDown,
   Wallet, Calendar, Sparkles, Percent, RotateCcw, Delete, Copy, Check,
@@ -13,6 +14,7 @@ import {
   PieChart as PieIcon, Coins, RefreshCw, BarChart2
 } from "lucide-react";
 import { toast } from "sonner";
+import { haptics } from "@/lib/haptics";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -355,12 +357,7 @@ function CalculatorPage() {
     setDisplay(valStr);
 
     toast.success(`Imported ${formatMoney(val, currency)} (${label})`, {
-      icon: "✨",
-      style: {
-        background: "#0c1410",
-        border: "1px solid rgba(61, 220, 151, 0.3)",
-        color: "#fff",
-      },
+      icon: <Sparkles className="h-3.5 w-3.5 text-[#3DDC97]" />,
     });
 
     if (isImportOpen) setIsImportOpen(false);
@@ -424,9 +421,14 @@ function CalculatorPage() {
       {/* ── Page Header & Controls ────────────────────────────── */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 w-full overflow-hidden">
         <div className="min-w-0 flex-1">
-          <h1 className="font-['Samsung_Sharp_Sans',_sans-serif] text-xl sm:text-2xl md:text-3xl font-bold tracking-tight bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent break-words">
-            Financial Command & Calculator Suite
-          </h1>
+          <div className="flex items-center gap-2.5">
+            <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+              <CalcIcon className="h-4.5 w-4.5 text-[#3DDC97]" />
+            </span>
+            <h1 className="font-['Samsung_Sharp_Sans',_sans-serif] text-xl sm:text-2xl md:text-3xl font-bold tracking-tight bg-gradient-to-b from-white to-white/60 bg-clip-text text-transparent break-words">
+              Financial Command & Calculator Suite
+            </h1>
+          </div>
           <p className="text-xs md:text-sm text-muted-foreground mt-1 font-['Questrial',_sans-serif]">
             Precision financial modeling & live data import from Monthly Tracking and Accounts.
           </p>
@@ -464,132 +466,242 @@ function CalculatorPage() {
           </div>
 
           {/* Mode Switcher Tabs */}
-          <div className="bg-[#0f1412] p-1.5 rounded-2xl border border-white/10 flex items-center shrink-0 shadow-lg w-full sm:w-auto justify-between sm:justify-start">
-            <button
-              onClick={() => setActiveTab("standard")}
-              className={`flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-['Samsung_Sharp_Sans',_sans-serif] font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 ${
-                activeTab === "standard"
-                  ? "bg-[#3DDC97] text-black shadow-lg shadow-[#3DDC97]/25"
-                  : "text-muted-foreground hover:text-white"
-              }`}
-            >
-              <CalcIcon className="h-3.5 w-3.5 shrink-0" /> Interactive Calculator
-            </button>
-            <button
-              onClick={() => setActiveTab("presets")}
-              className={`flex-1 sm:flex-initial px-3 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-['Samsung_Sharp_Sans',_sans-serif] font-bold transition-all flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap shrink-0 ${
-                activeTab === "presets"
-                  ? "bg-[#3DDC97] text-black shadow-lg shadow-[#3DDC97]/25"
-                  : "text-muted-foreground hover:text-white"
-              }`}
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" /> Financial Models
-            </button>
-          </div>
+          <LiquidGlassSegmented
+            layoutId="calcModeActivePill"
+            value={activeTab}
+            onChange={setActiveTab}
+            className="shrink-0 w-full sm:w-auto justify-between sm:justify-start"
+            buttonClassName="flex-1 sm:flex-initial px-4 py-2 font-['Samsung_Sharp_Sans',_sans-serif] font-bold"
+            options={[
+              {
+                id: "standard",
+                label: "Interactive Calculator",
+                icon: <CalcIcon className="h-3.5 w-3.5" />,
+              },
+              {
+                id: "presets",
+                label: "Financial Models",
+                icon: <SlidersHorizontal className="h-3.5 w-3.5" />,
+              },
+            ]}
+          />
         </div>
       </div>
 
       {/* ── Main Layout: Calculator / Presets + Desktop Data Importer Panel ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
         {/* Left / Main Workspace Area */}
         <div className="lg:col-span-7 xl:col-span-8 space-y-6">
 
           {activeTab === "standard" ? (
-            /* ─────────────────────────────────────────────────────────────
-               INTERACTIVE APP CALCULATOR
-            ───────────────────────────────────────────────────────────── */
-            <div className="rounded-[32px] border border-white/10 bg-[#0c100e]/95 backdrop-blur-2xl p-6 md:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden group">
-              {/* Top Ambient Green Glow */}
-              <div className="absolute -top-36 left-1/2 -translate-x-1/2 w-[420px] h-36 bg-[#3DDC97]/15 blur-[90px] rounded-full pointer-events-none" />
-              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#3DDC97]/30 to-transparent" />
+            <div className="grid grid-cols-1 xl:grid-cols-[390px_1fr] gap-5 items-start">
+              {/* ─────────────────────────────────────────────────────────────
+                 PRECISION INSTRUMENT CALCULATOR
+              ───────────────────────────────────────────────────────────── */}
+              <div className="liquid-glass-panel relative rounded-[34px] p-5 sm:p-6 overflow-hidden w-full max-w-[410px] mx-auto xl:mx-0 shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+                <div
+                  aria-hidden
+                  className="glass-border-fade"
+                  style={{
+                    background: "linear-gradient(155deg, rgba(255,255,255,0.32) 0%, rgba(61,220,151,0.22) 34%, rgba(255,255,255,0.05) 85%, transparent 100%)",
+                  }}
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 rounded-[34px] z-0"
+                  style={{
+                    background: "radial-gradient(ellipse 80% 55% at 85% 0%, rgba(61,220,151,0.12) 0%, transparent 70%)",
+                  }}
+                />
 
-              {/* Calculator Header & Memory Bar */}
-              <div className="flex items-center justify-between mb-5 text-xs">
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-[#3DDC97] animate-pulse" />
-                  <span className="text-muted-foreground uppercase tracking-widest text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold">
-                    {currency} Operational Mode
+                {/* Top Status & Memory Bar */}
+                <div className="flex items-center justify-between gap-2 mb-4 relative z-10">
+                  <span className="liquid-glass inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold uppercase tracking-wider text-white/80">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#3DDC97]" />
+                    {currency}
                   </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={handleMemoryStore}
-                    className="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white/70 transition-colors"
-                    title="Memory Store"
-                  >
-                    MS
-                  </button>
-                  <button
-                    onClick={handleMemoryRecall}
-                    className={`px-2.5 py-1.5 rounded-lg text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold transition-colors ${
-                      memory !== null ? "bg-[#3DDC97]/20 text-[#3DDC97]" : "bg-white/5 text-white/30 cursor-not-allowed"
-                    }`}
-                    title="Memory Recall"
-                  >
-                    MR {memory !== null && `(${formatCompact(memory)})`}
-                  </button>
-                  {memory !== null && (
+                  <div className="flex items-center gap-1.5">
                     <button
-                      onClick={handleMemoryClear}
-                      className="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-rose-400 transition-colors"
-                      title="Clear Memory"
+                      type="button"
+                      onClick={() => { haptics.light(); handleMemoryStore(); }}
+                      className="liquid-glass press px-2.5 h-7 rounded-full text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white/75 hover:text-white transition-colors cursor-pointer"
+                      title="Memory Store"
                     >
-                      MC
+                      MS
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { if (memory !== null) { haptics.light(); handleMemoryRecall(); } }}
+                      className={`liquid-glass press px-2.5 h-7 rounded-full text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold transition-colors ${
+                        memory !== null ? "text-[#3DDC97] cursor-pointer" : "text-white/25 cursor-not-allowed"
+                      }`}
+                      title="Memory Recall"
+                    >
+                      MR{memory !== null ? ` · ${formatCompact(memory)}` : ""}
+                    </button>
+                    {memory !== null && (
+                      <button
+                        type="button"
+                        onClick={() => { haptics.light(); handleMemoryClear(); }}
+                        className="liquid-glass press px-2.5 h-7 rounded-full text-[10px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-rose-400 hover:text-rose-300 transition-colors cursor-pointer"
+                        title="Clear Memory"
+                      >
+                        MC
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Recessed Matte Display */}
+                <div className="relative z-10 rounded-[24px] bg-[#070908] border border-white/[0.08] shadow-[inset_0_2px_14px_rgba(0,0,0,0.9)] px-5 py-4 mb-5 text-right flex flex-col justify-between min-h-[136px]">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(display);
+                        setCopiedId("display");
+                        haptics.light();
+                        setTimeout(() => setCopiedId(null), 1400);
+                      }}
+                      className="liquid-glass press h-7 w-7 rounded-full inline-flex items-center justify-center text-white/55 hover:text-white transition-colors cursor-pointer shrink-0"
+                      title="Copy result"
+                    >
+                      {copiedId === "display" ? (
+                        <Check className="h-3.5 w-3.5 text-[#3DDC97]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+
+                    <div className="text-xs sm:text-[13px] text-white/45 font-mono tracking-wide truncate min-h-[18px]">
+                      {expression || "\u00A0"}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div
+                      className={`font-['Samsung_Sharp_Sans',_sans-serif] font-bold tracking-tight tabular-nums leading-none truncate bg-clip-text text-transparent ${
+                        display.length > 11 ? "text-3xl sm:text-[34px]" : "text-4xl sm:text-[44px]"
+                      }`}
+                      style={{ backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%)" }}
+                    >
+                      {display}
+                    </div>
+
+                    {!isNaN(parseFloat(display)) && (
+                      <div className="text-[11px] text-[#3DDC97]/85 font-['Questrial',_sans-serif] font-medium mt-2 tabular-nums truncate">
+                        ≈ {formatMoney(parseFloat(display), currency)}
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Tactile Hardware-Inspired Keypad */}
+                <div className="grid grid-cols-4 gap-2.5 relative z-10">
+                  {/* Row 1 */}
+                  <CalcButton onClick={() => { haptics.selection(); handleClear(); }} variant="danger" label="AC" />
+                  <CalcButton onClick={() => { haptics.selection(); handleBackspace(); }} variant="secondary" icon={Delete} />
+                  <CalcButton onClick={() => { haptics.selection(); handlePercentage(); }} variant="secondary" icon={Percent} />
+                  <CalcButton onClick={() => { haptics.selection(); handleOperator("÷"); }} variant="operator" active={expression.trim().endsWith("÷")} label="÷" />
+
+                  {/* Row 2 */}
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("7"); }} label="7" />
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("8"); }} label="8" />
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("9"); }} label="9" />
+                  <CalcButton onClick={() => { haptics.selection(); handleOperator("×"); }} variant="operator" active={expression.trim().endsWith("×")} label="×" />
+
+                  {/* Row 3 */}
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("4"); }} label="4" />
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("5"); }} label="5" />
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("6"); }} label="6" />
+                  <CalcButton onClick={() => { haptics.selection(); handleOperator("-"); }} variant="operator" active={expression.trim().endsWith("-")} label="−" />
+
+                  {/* Row 4 */}
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("1"); }} label="1" />
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("2"); }} label="2" />
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("3"); }} label="3" />
+                  <CalcButton onClick={() => { haptics.selection(); handleOperator("+"); }} variant="operator" active={expression.trim().endsWith("+")} label="+" />
+
+                  {/* Row 5 */}
+                  <CalcButton onClick={() => { haptics.selection(); handleToggleSign(); }} variant="secondary" label="±" />
+                  <CalcButton onClick={() => { haptics.light(); handleDigit("0"); }} label="0" />
+                  <CalcButton onClick={() => { haptics.light(); handleDecimal(); }} variant="secondary" label="." />
+                  <CalcButton onClick={() => { haptics.medium(); handleEquals(); }} variant="equals" label="=" />
+                </div>
+              </div>
+
+              {/* History Log Section (Side-by-side on XL, stacked below on smaller screens) */}
+              <div className="rounded-[28px] border border-white/10 bg-[#0c100e] p-5 sm:p-6 space-y-4 shadow-xl">
+                <div className="flex items-center justify-between border-b border-white/5 pb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="liquid-glass h-8 w-8 rounded-full inline-flex items-center justify-center text-[#3DDC97]">
+                      <History className="h-4 w-4" />
+                    </span>
+                    <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-sm font-bold text-white">
+                      Tape & History
+                    </h3>
+                  </div>
+                  {history.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setHistory([]);
+                        toast.info("History cleared");
+                      }}
+                      className="liquid-glass press px-3 py-1 rounded-full text-[11px] font-['Questrial',_sans-serif] text-rose-400 hover:text-rose-300 cursor-pointer"
+                    >
+                      Clear
                     </button>
                   )}
                 </div>
-              </div>
 
-              {/* ── App Display Screen ────────────────────────────── */}
-              <div className="bg-[#050807] border border-white/10 rounded-2xl p-5 md:p-6 mb-6 text-right relative overflow-hidden shadow-inner flex flex-col justify-end min-h-[130px] md:min-h-[150px]">
-                {/* Expression Trace */}
-                <div className="text-xs md:text-sm text-muted-foreground/80 font-['Samsung_Sharp_Sans',_sans-serif] font-medium tracking-wider truncate mb-1.5 h-6">
-                  {expression || "\u00A0"}
-                </div>
-                {/* Main Number Display */}
-                <div className="text-3xl sm:text-4xl md:text-5xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white tracking-tight truncate drop-shadow-[0_2px_12px_rgba(255,255,255,0.1)]">
-                  {display}
-                </div>
-                {/* Live Currency Formatted Preview */}
-                {!isNaN(parseFloat(display)) && (
-                  <div className="text-xs text-[#3DDC97] font-['Questrial',_sans-serif] font-medium mt-1.5 tracking-wide">
-                    ≈ {formatMoney(parseFloat(display), currency)}
+                {history.length === 0 ? (
+                  <div className="py-12 text-center text-xs font-['Questrial',_sans-serif] text-white/45">
+                    Evaluated expressions appear here as a running tape.
+                  </div>
+                ) : (
+                  <div className="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                    {history.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between p-3 rounded-2xl bg-white/[0.025] border border-white/[0.06] hover:bg-white/[0.05] transition-colors group"
+                      >
+                        <div className="min-w-0 pr-2">
+                          <div className="text-[11px] font-mono text-white/45 truncate">{item.expression} =</div>
+                          <div className="text-sm font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white tabular-nums truncate">{item.result}</div>
+                        </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="text-[10px] font-['Questrial',_sans-serif] text-white/35 mr-1 hidden sm:inline">{item.timestamp}</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDisplay(item.result);
+                              toast.success("Loaded result into display");
+                            }}
+                            className="liquid-glass press h-7 w-7 rounded-full inline-flex items-center justify-center text-white/70 hover:text-white cursor-pointer"
+                            title="Load into Calculator"
+                          >
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              navigator.clipboard.writeText(item.result);
+                              setCopiedId(item.id);
+                              toast.success("Copied to clipboard");
+                              setTimeout(() => setCopiedId(null), 1500);
+                            }}
+                            className="liquid-glass press h-7 w-7 rounded-full inline-flex items-center justify-center text-white/70 hover:text-white cursor-pointer"
+                            title="Copy Result"
+                          >
+                            {copiedId === item.id ? <Check className="h-3.5 w-3.5 text-[#3DDC97]" /> : <Copy className="h-3.5 w-3.5" />}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
-              </div>
-
-              {/* ── App Keypad Grid ──────────────────────────────── */}
-              <div className="grid grid-cols-4 gap-3 md:gap-4">
-                {/* Row 1 */}
-                <CalcButton onClick={handleClear} variant="danger" label="AC" />
-                <CalcButton onClick={handleBackspace} variant="secondary" icon={Delete} />
-                <CalcButton onClick={handlePercentage} variant="secondary" icon={Percent} />
-                <CalcButton onClick={() => handleOperator("÷")} variant="operator" label="÷" />
-
-                {/* Row 2 */}
-                <CalcButton onClick={() => handleDigit("7")} label="7" />
-                <CalcButton onClick={() => handleDigit("8")} label="8" />
-                <CalcButton onClick={() => handleDigit("9")} label="9" />
-                <CalcButton onClick={() => handleOperator("×")} variant="operator" label="×" />
-
-                {/* Row 3 */}
-                <CalcButton onClick={() => handleDigit("4")} label="4" />
-                <CalcButton onClick={() => handleDigit("5")} label="5" />
-                <CalcButton onClick={() => handleDigit("6")} label="6" />
-                <CalcButton onClick={() => handleOperator("-")} variant="operator" label="−" />
-
-                {/* Row 4 */}
-                <CalcButton onClick={() => handleDigit("1")} label="1" />
-                <CalcButton onClick={() => handleDigit("2")} label="2" />
-                <CalcButton onClick={() => handleDigit("3")} label="3" />
-                <CalcButton onClick={() => handleOperator("+")} variant="operator" label="+" />
-
-                {/* Row 5 */}
-                <CalcButton onClick={handleToggleSign} variant="secondary" label="±" />
-                <CalcButton onClick={() => handleDigit("0")} label="0" />
-                <CalcButton onClick={handleDecimal} variant="secondary" label="." />
-                <CalcButton onClick={handleEquals} variant="equals" label="=" />
               </div>
             </div>
           ) : (
@@ -599,34 +711,31 @@ function CalculatorPage() {
             <div className="space-y-6">
 
               {/* 1. ROI & PROFIT MARGIN MODEL CARD */}
-              <div className="rounded-[32px] border border-white/10 bg-[#0c100e]/95 backdrop-blur-2xl p-6 md:p-8 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-[#3DDC97]/10 blur-[100px] rounded-full pointer-events-none" />
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#3DDC97]/40 to-transparent" />
+              <div className="oneui-liquid-card rounded-[32px] p-6 md:p-8 space-y-6 relative overflow-hidden group">
+                {/* Top specular reflection line */}
+                <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
 
                 {/* Card Header */}
                 <div className="flex items-center justify-between border-b border-white/5 pb-4 relative z-10">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-[#3DDC97]/10 border border-[#3DDC97]/20 text-[#3DDC97] shadow-lg">
+                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-[#3DDC97]">
                       <TrendingUp className="h-5 w-5" />
                     </div>
                     <div>
                       <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-base md:text-lg font-bold text-white tracking-wide">
                         ROI & Profit Margin Model
                       </h3>
-                      <p className="font-['Questrial',_sans-serif] text-xs text-muted-foreground mt-0.5">
+                      <p className="font-['Questrial',_sans-serif] text-xs text-white/50 mt-0.5">
                         Calculate net yield, profit margins, and return on investment capital.
                       </p>
                     </div>
                   </div>
-                  <span className="hidden sm:inline-flex bg-white/5 text-white/70 font-['Samsung_Sharp_Sans',_sans-serif] text-[10px] font-bold px-3 py-1 rounded-full border border-white/10">
-                    Profit Metrics
-                  </span>
                 </div>
 
                 {/* Inputs */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
                   <div className="space-y-1.5">
-                    <label className="font-['Questrial',_sans-serif] text-xs text-muted-foreground uppercase tracking-widest font-semibold block">
+                    <label className="font-['Questrial',_sans-serif] text-xs text-white/60 uppercase tracking-widest font-semibold block">
                       Total Revenue ({currency})
                     </label>
                     <Input
@@ -637,7 +746,7 @@ function CalculatorPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="font-['Questrial',_sans-serif] text-xs text-muted-foreground uppercase tracking-widest font-semibold block">
+                    <label className="font-['Questrial',_sans-serif] text-xs text-white/60 uppercase tracking-widest font-semibold block">
                       Total Operating Costs ({currency})
                     </label>
                     <Input
@@ -652,44 +761,44 @@ function CalculatorPage() {
                 {/* Visual Split Bar */}
                 <div className="space-y-2 relative z-10 pt-1">
                   <div className="flex justify-between text-xs font-['Questrial',_sans-serif]">
-                    <span className="text-muted-foreground">Costs Ratio: {Math.max(0, 100 - roiMargin).toFixed(1)}%</span>
+                    <span className="text-white/60">Costs Ratio: {Math.max(0, 100 - roiMargin).toFixed(1)}%</span>
                     <span className="text-[#3DDC97] font-semibold">Net Profit Margin: {roiMargin.toFixed(1)}%</span>
                   </div>
-                  <div className="w-full h-3 bg-black/60 rounded-full border border-white/5 overflow-hidden flex p-0.5">
+                  <div className="w-full h-2.5 bg-black/60 rounded-full border border-white/10 overflow-hidden flex p-0.5">
                     <div
                       style={{ width: `${Math.min(100, Math.max(0, 100 - roiMargin))}%` }}
                       className="h-full bg-white/20 rounded-l-full transition-all duration-500"
                     />
                     <div
                       style={{ width: `${Math.min(100, Math.max(0, roiMargin))}%` }}
-                      className="h-full bg-[#3DDC97] rounded-r-full shadow-[0_0_12px_#3DDC97] transition-all duration-500"
+                      className="h-full bg-[#3DDC97] rounded-r-full transition-all duration-500"
                     />
                   </div>
                 </div>
 
                 {/* Metric Summary Stat Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10 pt-2">
-                  <div className="bg-[#121815] rounded-2xl p-4 border border-white/5 space-y-1 shadow-md">
-                    <span className="font-['Questrial',_sans-serif] text-[11px] text-muted-foreground uppercase font-bold block">
+                  <div className="bg-white/[0.04] rounded-2xl p-4 border border-white/10 space-y-1">
+                    <span className="font-['Questrial',_sans-serif] text-[11px] text-white/50 uppercase font-bold block">
                       Net Profit
                     </span>
                     <span className={`font-['Samsung_Sharp_Sans',_sans-serif] text-xl font-bold block ${roiProfit >= 0 ? "text-[#3DDC97]" : "text-rose-400"}`}>
                       {formatMoney(roiProfit, currency)}
                     </span>
                   </div>
-                  <div className="bg-[#121815] rounded-2xl p-4 border border-white/5 space-y-1 shadow-md">
-                    <span className="font-['Questrial',_sans-serif] text-[11px] text-muted-foreground uppercase font-bold block">
+                  <div className="bg-white/[0.04] rounded-2xl p-4 border border-white/10 space-y-1">
+                    <span className="font-['Questrial',_sans-serif] text-[11px] text-white/50 uppercase font-bold block">
                       Profit Margin
                     </span>
-                    <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-xl font-bold text-cyan-400 block">
+                    <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-xl font-bold text-white block">
                       {roiMargin.toFixed(1)}%
                     </span>
                   </div>
-                  <div className="bg-[#121815] rounded-2xl p-4 border border-white/5 space-y-1 shadow-md">
-                    <span className="font-['Questrial',_sans-serif] text-[11px] text-muted-foreground uppercase font-bold block">
+                  <div className="bg-white/[0.04] rounded-2xl p-4 border border-white/10 space-y-1">
+                    <span className="font-['Questrial',_sans-serif] text-[11px] text-white/50 uppercase font-bold block">
                       ROI Ratio
                     </span>
-                    <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-xl font-bold text-purple-400 block">
+                    <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-xl font-bold text-white block">
                       {roiPercentage.toFixed(1)}%
                     </span>
                   </div>
@@ -697,21 +806,21 @@ function CalculatorPage() {
               </div>
 
               {/* 2. TAX & RESERVE ESTIMATOR MODEL CARD */}
-              <div className="rounded-[32px] border border-white/10 bg-[#0c100e]/95 backdrop-blur-2xl p-6 md:p-8 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500/10 blur-[100px] rounded-full pointer-events-none" />
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-purple-500/40 to-transparent" />
+              <div className="oneui-liquid-card rounded-[32px] p-6 md:p-8 space-y-6 relative overflow-hidden group">
+                {/* Top specular reflection line */}
+                <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
 
                 {/* Card Header */}
                 <div className="flex items-center justify-between border-b border-white/5 pb-4 relative z-10">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/20 text-purple-400 shadow-lg">
+                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-white/80">
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
                       <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-base md:text-lg font-bold text-white tracking-wide">
                         Tax & Reserve Withholding Estimator
                       </h3>
-                      <p className="font-['Questrial',_sans-serif] text-xs text-muted-foreground mt-0.5">
+                      <p className="font-['Questrial',_sans-serif] text-xs text-white/50 mt-0.5">
                         Estimate required tax reserves and calculate true take-home earnings.
                       </p>
                     </div>
@@ -721,22 +830,22 @@ function CalculatorPage() {
                 {/* Inputs & Slider */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 relative z-10">
                   <div className="space-y-1.5">
-                    <label className="font-['Questrial',_sans-serif] text-xs text-muted-foreground uppercase tracking-widest font-semibold block">
+                    <label className="font-['Questrial',_sans-serif] text-xs text-white/60 uppercase tracking-widest font-semibold block">
                       Gross Income ({currency})
                     </label>
                     <Input
                       type="number"
                       value={taxIncome}
                       onChange={(e) => setTaxIncome(e.target.value)}
-                      className="bg-black/50 border-white/10 text-white font-['Samsung_Sharp_Sans',_sans-serif] font-bold rounded-2xl h-12 text-sm px-4 focus:border-purple-500/50"
+                      className="bg-black/50 border-white/10 text-white font-['Samsung_Sharp_Sans',_sans-serif] font-bold rounded-2xl h-12 text-sm px-4 focus:border-white/30"
                     />
                   </div>
                   <div className="space-y-1.5">
                     <div className="flex justify-between items-center">
-                      <label className="font-['Questrial',_sans-serif] text-xs text-muted-foreground uppercase tracking-widest font-semibold block">
+                      <label className="font-['Questrial',_sans-serif] text-xs text-white/60 uppercase tracking-widest font-semibold block">
                         Tax Withholding Rate
                       </label>
-                      <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-xs font-bold text-purple-400">
+                      <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-xs font-bold text-white">
                         {taxRate}%
                       </span>
                     </div>
@@ -747,21 +856,21 @@ function CalculatorPage() {
                       step="1"
                       value={taxRate}
                       onChange={(e) => setTaxRate(e.target.value)}
-                      className="w-full accent-purple-400 h-2 bg-black/60 rounded-lg cursor-pointer mt-3"
+                      className="w-full accent-white h-2 bg-black/60 rounded-lg cursor-pointer mt-3"
                     />
                   </div>
                 </div>
 
                 {/* Dual Breakdown Cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10 pt-2">
-                  <div className="bg-rose-500/10 rounded-2xl p-5 border border-rose-500/20 space-y-1 shadow-lg">
+                  <div className="bg-rose-500/10 rounded-2xl p-5 border border-rose-500/20 space-y-1">
                     <span className="font-['Questrial',_sans-serif] text-[11px] text-rose-300 uppercase font-bold tracking-wider block">
                       Estimated Tax Reserve
                     </span>
                     <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-2xl font-bold text-rose-400 block">
                       {formatMoney(taxEstimatedAmount, currency)}
                     </span>
-                    <span className="font-['Questrial',_sans-serif] text-[10px] text-muted-foreground block mt-1">
+                    <span className="font-['Questrial',_sans-serif] text-[10px] text-white/50 block mt-1">
                       Set aside into tax vault account
                     </span>
                   </div>
@@ -780,21 +889,21 @@ function CalculatorPage() {
               </div>
 
               {/* 3. COMPOUND WEALTH PROJECTOR MODEL CARD */}
-              <div className="rounded-[32px] border border-white/10 bg-[#0c100e]/95 backdrop-blur-2xl p-6 md:p-8 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none" />
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent" />
+              <div className="oneui-liquid-card rounded-[32px] p-6 md:p-8 space-y-6 relative overflow-hidden group">
+                {/* Top specular reflection line */}
+                <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
 
                 {/* Card Header */}
                 <div className="flex items-center justify-between border-b border-white/5 pb-4 relative z-10">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 shadow-lg">
+                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-white/80">
                       <Sparkles className="h-5 w-5" />
                     </div>
                     <div>
                       <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-base md:text-lg font-bold text-white tracking-wide">
                         Compound Growth & Wealth Projection
                       </h3>
-                      <p className="font-['Questrial',_sans-serif] text-xs text-muted-foreground mt-0.5">
+                      <p className="font-['Questrial',_sans-serif] text-xs text-white/50 mt-0.5">
                         Project long-term asset accumulation with recurring monthly contributions.
                       </p>
                     </div>
@@ -804,7 +913,7 @@ function CalculatorPage() {
                 {/* Inputs Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 relative z-10">
                   <div className="space-y-1.5">
-                    <label className="font-['Questrial',_sans-serif] text-[11px] text-muted-foreground uppercase font-semibold block">
+                    <label className="font-['Questrial',_sans-serif] text-[11px] text-white/60 uppercase font-semibold block">
                       Initial ({currency})
                     </label>
                     <Input
@@ -815,7 +924,7 @@ function CalculatorPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="font-['Questrial',_sans-serif] text-[11px] text-muted-foreground uppercase font-semibold block">
+                    <label className="font-['Questrial',_sans-serif] text-[11px] text-white/60 uppercase font-semibold block">
                       Monthly ({currency})
                     </label>
                     <Input
@@ -826,7 +935,7 @@ function CalculatorPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="font-['Questrial',_sans-serif] text-[11px] text-muted-foreground uppercase font-semibold block">
+                    <label className="font-['Questrial',_sans-serif] text-[11px] text-white/60 uppercase font-semibold block">
                       Return (%)
                     </label>
                     <Input
@@ -837,7 +946,7 @@ function CalculatorPage() {
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="font-['Questrial',_sans-serif] text-[11px] text-muted-foreground uppercase font-semibold block">
+                    <label className="font-['Questrial',_sans-serif] text-[11px] text-white/60 uppercase font-semibold block">
                       Horizon (Years)
                     </label>
                     <Input
@@ -850,9 +959,9 @@ function CalculatorPage() {
                 </div>
 
                 {/* Main Hero Result Box */}
-                <div className="bg-gradient-to-r from-cyan-500/15 via-[#3DDC97]/15 to-transparent p-5 rounded-2xl border border-cyan-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10 shadow-lg">
+                <div className="bg-white/[0.04] p-5 rounded-2xl border border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
                   <div>
-                    <span className="font-['Questrial',_sans-serif] text-xs uppercase font-bold tracking-widest text-cyan-400 block">
+                    <span className="font-['Questrial',_sans-serif] text-xs uppercase font-bold tracking-widest text-white/70 block">
                       Projected Portfolio Value
                     </span>
                     <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-2xl md:text-3xl font-bold text-white mt-1 block">
@@ -860,10 +969,10 @@ function CalculatorPage() {
                     </span>
                   </div>
                   <div className="text-left sm:text-right font-['Questrial',_sans-serif] text-xs space-y-1 border-t sm:border-t-0 border-white/10 pt-2 sm:pt-0 w-full sm:w-auto">
-                    <div className="text-muted-foreground">
+                    <div className="text-white/60">
                       Principal Invested: <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-white font-bold">{formatMoney(compoundResult.contributions, currency)}</span>
                     </div>
-                    <div className="text-muted-foreground">
+                    <div className="text-white/60">
                       Compound Interest: <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-[#3DDC97] font-bold">{formatMoney(compoundResult.interest, currency)}</span>
                     </div>
                   </div>
@@ -872,21 +981,21 @@ function CalculatorPage() {
 
               {/* 4. BREAK-EVEN TARGET MODEL CARD */}
               {!isPersonalOrStudent && (
-                <div className="rounded-[32px] border border-white/10 bg-[#0c100e]/95 backdrop-blur-2xl p-6 md:p-8 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)] relative overflow-hidden group">
-                  <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 blur-[100px] rounded-full pointer-events-none" />
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-amber-500/40 to-transparent" />
+                <div className="oneui-liquid-card rounded-[32px] p-6 md:p-8 space-y-6 relative overflow-hidden group">
+                  {/* Top specular reflection line */}
+                  <div className="absolute top-0 inset-x-8 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent pointer-events-none" />
 
                   {/* Card Header */}
                   <div className="flex items-center justify-between border-b border-white/5 pb-4 relative z-10">
                     <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 shadow-lg">
+                      <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-white/80">
                         <Target className="h-5 w-5" />
                       </div>
                       <div>
                         <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-base md:text-lg font-bold text-white tracking-wide">
                           Break-Even Units Target Model
                         </h3>
-                        <p className="font-['Questrial',_sans-serif] text-xs text-muted-foreground mt-0.5">
+                        <p className="font-['Questrial',_sans-serif] text-xs text-white/50 mt-0.5">
                           Calculate sales volume required to cover fixed overhead expenses.
                         </p>
                       </div>
@@ -895,7 +1004,7 @@ function CalculatorPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 relative z-10">
                     <div className="space-y-1.5">
-                      <label className="font-['Questrial',_sans-serif] text-xs text-muted-foreground uppercase font-semibold block">
+                      <label className="font-['Questrial',_sans-serif] text-xs text-white/60 uppercase font-semibold block">
                         Fixed Overhead ({currency})
                       </label>
                       <Input
@@ -906,7 +1015,7 @@ function CalculatorPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="font-['Questrial',_sans-serif] text-xs text-muted-foreground uppercase font-semibold block">
+                      <label className="font-['Questrial',_sans-serif] text-xs text-white/60 uppercase font-semibold block">
                         Unit Sale Price ({currency})
                       </label>
                       <Input
@@ -917,7 +1026,7 @@ function CalculatorPage() {
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <label className="font-['Questrial',_sans-serif] text-xs text-muted-foreground uppercase font-semibold block">
+                      <label className="font-['Questrial',_sans-serif] text-xs text-white/60 uppercase font-semibold block">
                         Unit Variable Cost ({currency})
                       </label>
                       <Input
@@ -929,16 +1038,16 @@ function CalculatorPage() {
                     </div>
                   </div>
 
-                  <div className="bg-[#151a17] p-5 rounded-2xl border border-white/5 flex items-center justify-between relative z-10 shadow-md">
+                  <div className="bg-white/[0.04] p-5 rounded-2xl border border-white/10 flex items-center justify-between relative z-10">
                     <div>
-                      <span className="font-['Questrial',_sans-serif] text-xs uppercase font-bold tracking-widest text-amber-400 block">
+                      <span className="font-['Questrial',_sans-serif] text-xs uppercase font-bold tracking-widest text-white/70 block">
                         Break-Even Point
                       </span>
                       <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-2xl font-bold text-white mt-1 block">
                         {beUnitsNeeded} Units Needed
                       </span>
                     </div>
-                    <div className="text-right font-['Questrial',_sans-serif] text-xs text-muted-foreground">
+                    <div className="text-right font-['Questrial',_sans-serif] text-xs text-white/60">
                       Contribution Margin: <span className="font-['Samsung_Sharp_Sans',_sans-serif] text-white font-bold">{formatMoney(beMarginPerUnit, currency)} / unit</span>
                     </div>
                   </div>
@@ -948,82 +1057,17 @@ function CalculatorPage() {
             </div>
           )}
 
-          {/* History Log Section */}
-          <div className="rounded-[32px] border border-white/10 bg-[#0c100e]/95 backdrop-blur-2xl p-6 md:p-8 space-y-4 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-            <div className="flex items-center justify-between border-b border-white/5 pb-4">
-              <div className="flex items-center gap-2.5">
-                <History className="h-4 w-4 text-[#3DDC97]" />
-                <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-sm md:text-base font-bold text-white">
-                  Calculation History Log
-                </h3>
-              </div>
-              {history.length > 0 && (
-                <button
-                  onClick={() => {
-                    setHistory([]);
-                    toast.info("History cleared");
-                  }}
-                  className="text-xs font-['Questrial',_sans-serif] text-rose-400 hover:underline"
-                >
-                  Clear History
-                </button>
-              )}
-            </div>
-
-            {history.length === 0 ? (
-              <div className="py-8 text-center text-xs font-['Questrial',_sans-serif] text-muted-foreground">
-                No previous calculations saved.
-              </div>
-            ) : (
-              <div className="space-y-2.5 max-h-[260px] overflow-y-auto pr-1">
-                {history.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors group"
-                  >
-                    <div>
-                      <div className="text-xs font-['Samsung_Sharp_Sans',_sans-serif] text-muted-foreground">{item.expression} =</div>
-                      <div className="text-sm font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white">{item.result}</div>
-                    </div>
-                    <div className="flex items-center gap-2 opacity-80 group-hover:opacity-100 transition-opacity">
-                      <span className="text-[10px] font-['Questrial',_sans-serif] text-muted-foreground/60 mr-2">{item.timestamp}</span>
-                      <button
-                        onClick={() => {
-                          setDisplay(item.result);
-                          toast.success("Loaded result into display");
-                        }}
-                        className="p-2 rounded-xl bg-white/5 hover:bg-[#3DDC97]/20 hover:text-[#3DDC97] text-white/70 transition-colors"
-                        title="Load into Calculator"
-                      >
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </button>
-                      <button
-                        onClick={() => {
-                          navigator.clipboard.writeText(item.result);
-                          setCopiedId(item.id);
-                          toast.success("Copied to clipboard");
-                          setTimeout(() => setCopiedId(null), 1500);
-                        }}
-                        className="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-white/70 transition-colors"
-                        title="Copy Result"
-                      >
-                        {copiedId === item.id ? <Check className="h-3.5 w-3.5 text-[#3DDC97]" /> : <Copy className="h-3.5 w-3.5" />}
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
         </div>
 
         {/* Right Desktop Data Importer Panel */}
         <div className="hidden lg:block lg:col-span-5 xl:col-span-4">
-          <div className="sticky top-24 rounded-[32px] border border-white/10 bg-[#0c100e]/95 backdrop-blur-2xl p-6 md:p-7 space-y-6 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-            <div className="flex items-center justify-between border-b border-white/5 pb-4">
+          <div className="sticky top-24 rounded-[28px] border border-white/10 bg-[#0c100e] p-6 space-y-5 shadow-xl">
+            <div className="flex items-center justify-between border-b border-white/5 pb-3.5">
               <div className="flex items-center gap-2.5">
-                <Download className="h-4 w-4 text-[#3DDC97]" />
-                <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-sm md:text-base font-bold text-white">
+                <span className="liquid-glass h-8 w-8 rounded-full inline-flex items-center justify-center text-[#3DDC97]">
+                  <Download className="h-4 w-4" />
+                </span>
+                <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] text-sm font-bold text-white">
                   Import Live Financial Data
                 </h3>
               </div>
@@ -1057,31 +1101,41 @@ function CalcButton({
   icon: Icon,
   onClick,
   variant = "default",
+  active = false,
 }: {
   label?: string;
   icon?: React.ElementType;
   onClick: () => void;
   variant?: "default" | "operator" | "secondary" | "equals" | "danger";
+  active?: boolean;
 }) {
-  let styleClasses = "bg-[#161c19] text-white hover:bg-[#202824] border-white/5 shadow-md";
+  let styleClasses =
+    "bg-[#151817] hover:bg-[#1e2321] text-white border border-white/[0.06] shadow-[inset_0_1px_1px_rgba(255,255,255,0.11),0_4px_10px_rgba(0,0,0,0.4)] font-semibold";
 
   if (variant === "operator") {
-    styleClasses = "bg-[#3DDC97]/15 text-[#3DDC97] hover:bg-[#3DDC97]/25 border-[#3DDC97]/30 font-bold shadow-[0_0_15px_rgba(61,220,151,0.1)]";
+    styleClasses = active
+      ? "bg-[#3DDC97] text-[#04140c] border border-[#3DDC97] shadow-[0_4px_16px_rgba(61,220,151,0.35),inset_0_1px_1px_rgba(255,255,255,0.5)] text-xl font-bold"
+      : "bg-[#3DDC97]/[0.14] hover:bg-[#3DDC97]/[0.22] text-[#3DDC97] border border-[#3DDC97]/25 shadow-[inset_0_1px_1px_rgba(61,220,151,0.20),0_4px_10px_rgba(0,0,0,0.35)] text-xl font-bold";
   } else if (variant === "secondary") {
-    styleClasses = "bg-white/5 text-white/80 hover:bg-white/10 border-white/5 font-semibold";
+    styleClasses =
+      "bg-[#222725] hover:bg-[#2b312e] text-white/90 hover:text-white border border-white/[0.08] shadow-[inset_0_1px_1px_rgba(255,255,255,0.15),0_4px_10px_rgba(0,0,0,0.4)] font-medium";
   } else if (variant === "equals") {
-    styleClasses = "bg-gradient-to-tr from-[#3DDC97] to-emerald-400 text-black font-bold hover:opacity-90 shadow-lg shadow-[#3DDC97]/25 border-none";
+    styleClasses =
+      "bg-gradient-to-b from-[#4BE7A3] to-[#27C47D] hover:brightness-105 text-[#04140c] border border-[#56F0AD]/60 shadow-[0_6px_18px_rgba(61,220,151,0.32),inset_0_1px_1px_rgba(255,255,255,0.55)] font-bold text-xl";
   } else if (variant === "danger") {
-    styleClasses = "bg-rose-500/15 text-rose-400 hover:bg-rose-500/25 border-rose-500/25 font-bold";
+    styleClasses =
+      "bg-rose-500/[0.13] hover:bg-rose-500/[0.22] text-rose-400 border border-rose-500/25 shadow-[inset_0_1px_1px_rgba(255,255,255,0.12),0_4px_10px_rgba(0,0,0,0.35)] font-bold text-base";
   }
 
   return (
     <motion.button
-      whileTap={{ scale: 0.94 }}
+      type="button"
+      whileTap={{ scale: 0.93 }}
+      transition={{ type: "spring", stiffness: 520, damping: 32 }}
       onClick={onClick}
-      className={`h-12 sm:h-14 md:h-16 rounded-2xl border text-base md:text-xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold flex items-center justify-center transition-all select-none ${styleClasses}`}
+      className={`h-14 sm:h-[60px] rounded-full text-lg sm:text-xl font-['Samsung_Sharp_Sans',_sans-serif] flex items-center justify-center transition-all select-none cursor-pointer ${styleClasses}`}
     >
-      {Icon ? <Icon className="h-5 w-5 md:h-6 md:w-6" /> : label}
+      {Icon ? <Icon className="h-5 w-5" /> : label}
     </motion.button>
   );
 }
@@ -1112,6 +1166,7 @@ function ImporterPanel({
   currency: string;
   onImport: (val: number, label: string) => void;
 }) {
+  const [importTab, setImportTab] = useState("monthly");
   return (
     <div className="space-y-5 text-xs font-['Questrial',_sans-serif]">
       {/* Month Selector */}
@@ -1127,18 +1182,34 @@ function ImporterPanel({
         />
       </div>
 
-      <Tabs defaultValue="monthly" className="w-full">
-        <TabsList className="w-full bg-black/50 border border-white/5 p-1.5 rounded-2xl grid grid-cols-3 h-10">
-          <TabsTrigger value="monthly" className="text-[11px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold rounded-xl">Monthly</TabsTrigger>
-          <TabsTrigger value="accounts" className="text-[11px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold rounded-xl">Accounts</TabsTrigger>
-          <TabsTrigger value="goals" className="text-[11px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold rounded-xl">Goals</TabsTrigger>
-        </TabsList>
+      <Tabs value={importTab} onValueChange={setImportTab} className="w-full">
+        <LayoutGroup id="calc-import-tabs">
+          <TabsList className="liquid-glass-dark w-full p-1 !rounded-full grid grid-cols-3 h-auto border-0 relative">
+            {[
+              { id: "monthly", label: "Monthly" },
+              { id: "accounts", label: "Accounts" },
+              { id: "goals", label: "Goals" },
+            ].map((t) => {
+              const isActive = importTab === t.id;
+              return (
+                <TabsTrigger
+                  key={t.id}
+                  value={t.id}
+                  className="press relative z-10 text-[11px] font-['Samsung_Sharp_Sans',_sans-serif] font-bold !rounded-full !bg-transparent data-[state=active]:!bg-transparent data-[state=active]:!shadow-none data-[state=active]:text-[#3DDC97] text-white/60 hover:text-white py-1.5"
+                >
+                  {isActive && <LiquidGlassPillBean layoutId="calcImportTabPill" className="-z-10" />}
+                  <span className="relative z-10">{t.label}</span>
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+        </LayoutGroup>
 
         {/* Tab 1: Monthly Tracking */}
         <TabsContent value="monthly" className="space-y-3 mt-4">
           <div className="space-y-2">
             <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">Month Summary ({selectedMonth})</p>
-            
+
             <button
               onClick={() => onImport(monthlySummary?.net || 0, `Net Cashflow (${selectedMonth})`)}
               className="w-full flex items-center justify-between p-3 rounded-2xl bg-white/[0.03] hover:bg-[#3DDC97]/15 border border-white/5 hover:border-[#3DDC97]/30 transition-all text-left group"

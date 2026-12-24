@@ -4,6 +4,8 @@ import { Check, CheckCircle2, Sparkles, ArrowRight, Plus, Minus, Info, Zap, Doll
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { motion, AnimatePresence, LayoutGroup } from "framer-motion";
+import { LiquidGlassPillBean } from "@/components/ui/liquid-glass-pills";
 import MagicRings from "@/components/magic/MagicRings";
 import LightRays from "@/components/magic/LightRays";
 import PixelCard from "@/components/magic/PixelCard";
@@ -17,21 +19,33 @@ function FaqItem({ question, answer }: { question: string, answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
   
   return (
-    <div className="border border-white/5 rounded-2xl bg-[#111312] overflow-hidden transition-all duration-300 mb-4">
+    <div className="border border-white/5 rounded-2xl bg-[#111312] overflow-hidden transition-colors duration-300 mb-4">
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center justify-between w-full p-5 md:p-6 text-left focus:outline-none"
+        className="press flex items-center justify-between w-full p-5 md:p-6 text-left focus:outline-none cursor-pointer"
       >
         <span className="font-display font-medium text-white text-lg tracking-tight">{question}</span>
-        <div className="w-6 h-6 rounded-full border border-white/10 flex items-center justify-center shrink-0 ml-4 bg-white/[0.02]">
-          {isOpen ? <Minus className="w-3.5 h-3.5 text-muted-foreground" /> : <Plus className="w-3.5 h-3.5 text-muted-foreground" />}
-        </div>
+        <motion.div
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ type: "spring", stiffness: 420, damping: 30 }}
+          className="liquid-glass w-7 h-7 rounded-full flex items-center justify-center shrink-0 ml-4"
+        >
+          {isOpen ? <Minus className="w-3.5 h-3.5 text-[#3DDC97]" /> : <Plus className="w-3.5 h-3.5 text-white/70" />}
+        </motion.div>
       </button>
-      <div 
-        className={`px-5 md:px-6 overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? "max-h-96 pb-6 opacity-100" : "max-h-0 opacity-0"}`}
-      >
-        <p className="text-muted-foreground text-sm md:text-base">{answer}</p>
-      </div>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ type: "spring", stiffness: 380, damping: 32 }}
+            className="overflow-hidden"
+          >
+            <p className="px-5 md:px-6 pb-6 text-muted-foreground text-sm md:text-base">{answer}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -84,11 +98,9 @@ function PricingPage() {
         
         {/* HERO SECTION */}
         <div className="relative text-center mb-16 max-w-4xl flex flex-col items-center w-full">
-          <div className="p-[1px] rounded-full bg-[linear-gradient(to_top,rgba(61,220,151,0.65)_0%,rgba(16,185,129,0.25)_30%,transparent_75%)] inline-flex shadow-[0_0_20px_rgba(61,220,151,0.15)] mb-8 relative z-10">
-            <div className="inline-flex items-center gap-2.5 rounded-full bg-[#050e0c]/90 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-white/80 cursor-default">
-              <DollarSign className="h-3.5 w-3.5 text-[#3DDC97]" />
-              <span>Pricing</span>
-            </div>
+          <div className="liquid-glass press inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-medium text-white/85 cursor-default mb-8 relative z-10">
+            <DollarSign className="h-3.5 w-3.5 text-[#3DDC97]" />
+            <span>Pricing</span>
           </div>
 
           <h1 className="text-5xl md:text-6xl lg:text-[72px] leading-[1.1] font-display font-bold tracking-tighter text-white mb-6 relative z-10 drop-shadow-2xl">
@@ -100,28 +112,29 @@ function PricingPage() {
           </p>
 
           {/* TOGGLE */}
-          <div className="inline-flex items-center p-1 rounded-full bg-[#111312] border border-white/5 shadow-xl relative">
-            <button 
-              onClick={() => setIsYearly(false)}
-              className={`w-[130px] py-2.5 rounded-full text-[15px] font-medium transition-all duration-300 flex items-center justify-center relative z-10 ${!isYearly ? 'text-white' : 'text-muted-foreground hover:text-white'}`}
-            >
-              Monthly
-            </button>
-            <button 
-              onClick={() => setIsYearly(true)}
-              className={`w-[130px] py-2.5 rounded-full text-[15px] font-medium transition-all duration-300 flex items-center justify-center gap-2 relative z-10 ${isYearly ? 'text-black' : 'text-[#3DDC97] hover:bg-white/5'}`}
-            >
-              Yearly
-              <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${isYearly ? 'bg-black/15 text-black' : 'bg-[#3DDC97]/20 text-[#3DDC97]'}`}>
-                -25%
-              </span>
-            </button>
-            
-            {/* Sliding Pill Background */}
-            <div 
-              className={`absolute top-1 bottom-1 w-[130px] rounded-full transition-all duration-300 ease-out z-0 ${isYearly ? 'bg-[#3DDC97] left-[134px] shadow-[0_12px_25px_-8px_rgba(61,220,151,0.6)]' : 'bg-white/5 left-1'}`}
-            />
-          </div>
+          <LayoutGroup id="pricing-toggle-pill">
+            <div className="liquid-glass-dark inline-flex items-center p-1 rounded-full relative">
+              <button 
+                type="button"
+                onClick={() => setIsYearly(false)}
+                className={`press w-[130px] py-2.5 rounded-full text-[15px] font-medium transition-colors duration-200 flex items-center justify-center relative z-10 cursor-pointer ${!isYearly ? 'text-[#3DDC97] font-semibold' : 'text-white/60 hover:text-white'}`}
+              >
+                {!isYearly && <LiquidGlassPillBean layoutId="pricingTogglePill" />}
+                <span className="relative z-10">Monthly</span>
+              </button>
+              <button 
+                type="button"
+                onClick={() => setIsYearly(true)}
+                className={`press w-[130px] py-2.5 rounded-full text-[15px] font-medium transition-colors duration-200 flex items-center justify-center gap-2 relative z-10 cursor-pointer ${isYearly ? 'text-[#3DDC97] font-semibold' : 'text-white/65 hover:text-white'}`}
+              >
+                {isYearly && <LiquidGlassPillBean layoutId="pricingTogglePill" />}
+                <span className="relative z-10">Yearly</span>
+                <span className="relative z-10 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#3DDC97]/15 text-[#3DDC97]">
+                  -25%
+                </span>
+              </button>
+            </div>
+          </LayoutGroup>
         </div>
 
         {/* PRICING CARDS */}
@@ -206,17 +219,38 @@ function PricingPage() {
             
             <div className="flex items-center justify-between mb-4 relative z-10">
               <h3 className="text-[17px] font-medium bg-gradient-to-b from-[#3DDC97] to-white bg-clip-text text-transparent">Professional</h3>
-              <span className="bg-gradient-to-b from-[#3DDC97]/30 to-white/5 text-white/90 border border-[#3DDC97]/40 text-[10px] px-2.5 py-1 rounded-full font-medium shadow-[0_2px_10px_rgba(0,0,0,0.2)]">Most Popular</span>
+              <span className="liquid-glass text-white/95 text-[10px] px-2.5 py-1 rounded-full font-medium">Most Popular</span>
             </div>
             
-            <div className="mb-4 relative z-10">
+            <div className="mb-4 relative z-10 min-h-[76px]">
               <div className="flex items-baseline">
-                <span className="text-[40px] font-medium bg-gradient-to-b from-[#3DDC97] to-white bg-clip-text text-transparent">
-                  ${isYearly ? "22" : "29"}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={isYearly ? "yr" : "mo"}
+                    initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
+                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, y: -6, filter: "blur(4px)" }}
+                    transition={{ type: "spring", stiffness: 460, damping: 32 }}
+                    className="text-[40px] font-medium bg-gradient-to-b from-[#3DDC97] to-white bg-clip-text text-transparent inline-block"
+                  >
+                    ${isYearly ? "22" : "29"}
+                  </motion.span>
+                </AnimatePresence>
                 <span className="text-white/40 text-[13px] ml-1">/month</span>
               </div>
-              {isYearly && <p className="text-[11px] text-[#3DDC97] mt-1">Billed $264 annually</p>}
+              <AnimatePresence>
+                {isYearly && (
+                  <motion.p
+                    initial={{ opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    transition={{ duration: 0.18 }}
+                    className="text-[11px] text-[#3DDC97] mt-1"
+                  >
+                    Billed $264 annually
+                  </motion.p>
+                )}
+              </AnimatePresence>
             </div>
 
             <p className="text-white/50 text-[13px] leading-relaxed mb-6 relative z-10 pr-4">Best for growing startups and growth companies seeking enhanced insights.</p>
@@ -490,27 +524,81 @@ function PricingPage() {
           </div>
         </div>
 
-        {/* BOTTOM CTA */}
-        <div className="w-full max-w-5xl">
-          <div className="relative overflow-hidden rounded-[32px] p-10 md:p-16 lg:p-20 text-center border border-white/5 bg-[#0b120f]">
-            {/* Ambient Background Glows */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(61,220,151,0.15)_0%,transparent_70%)] pointer-events-none" />
-            
-            <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white mb-6 leading-tight">
-                Ready to run your finances like a studio?
-              </h2>
-              <p className="text-muted-foreground text-lg mb-10 max-w-lg mx-auto">
-                Join thousands of freelancers and small teams using Capient to plan, track, and grow.
-              </p>
+        {/* BOTTOM CTA with Animated Aurora Wave Gradient */}
+        <div className="relative w-full max-w-5xl group transition-all duration-700">
+          {/* Ambient Emerald Halo Glow */}
+          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[90%] h-40 bg-[#3DDC97]/25 blur-[60px] rounded-full pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+
+          {/* Outer Card Shell with Deep Curvature */}
+          <div className="relative w-full rounded-[38px] md:rounded-[40px] p-[1px] overflow-hidden shadow-2xl bg-gradient-to-b from-white/15 via-white/5 to-transparent">
+            {/* Inner Card Surface */}
+            <div className="relative overflow-hidden rounded-[37px] md:rounded-[39px] p-10 md:p-16 lg:p-20 text-center bg-[#080b09] shadow-[inset_0_1px_2px_rgba(255,255,255,0.08)]">
               
-              <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-                <Button className="w-full sm:w-auto px-8 h-14 rounded-2xl bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-semibold text-base transition-all shadow-[0_0_20px_rgba(61,220,151,0.3)]">
-                  Start free <ArrowRight className="w-4 h-4 ml-2" />
-                </Button>
-                <Button className="w-full sm:w-auto px-8 h-14 rounded-2xl bg-white/5 hover:bg-white/10 text-white font-medium text-base border border-white/10 transition-all">
-                  Talk to sales
-                </Button>
+              {/* Animated Solid Emerald Aurora Waves */}
+              <div className="absolute bottom-0 inset-x-0 h-[70%] pointer-events-none overflow-hidden rounded-b-[37px] md:rounded-b-[39px] z-0">
+                <style>{`
+                  @keyframes pricing-wave-1 {
+                    0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                    50% { transform: translate3d(-30px, 15px, 0) scale(1.05, 0.95); }
+                  }
+                  @keyframes pricing-wave-2 {
+                    0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                    50% { transform: translate3d(35px, -18px, 0) scale(0.95, 1.06); }
+                  }
+                  @keyframes pricing-wave-3 {
+                    0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                    50% { transform: translate3d(-20px, -12px, 0) scale(1.04, 0.96); }
+                  }
+                  @keyframes pricing-wave-4 {
+                    0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                    50% { transform: translate3d(25px, 10px, 0) scale(0.96, 1.04); }
+                  }
+                  .p-wave-1 { animation: pricing-wave-1 9s ease-in-out infinite; transform-origin: center bottom; }
+                  .p-wave-2 { animation: pricing-wave-2 12s ease-in-out infinite 0.5s; transform-origin: center bottom; }
+                  .p-wave-3 { animation: pricing-wave-3 10s ease-in-out infinite 1s; transform-origin: center bottom; }
+                  .p-wave-4 { animation: pricing-wave-4 8s ease-in-out infinite 1.5s; transform-origin: center bottom; }
+                `}</style>
+                
+                <div className="absolute -bottom-8 inset-x-[-15%] h-[110%] opacity-95 filter blur-[45px] transition-all duration-700">
+                  <svg viewBox="0 0 600 320" className="w-full h-full" preserveAspectRatio="none">
+                    <g className="p-wave-1">
+                      <path d="M 0,80 Q 150,20 300,95 T 600,60 L 600,320 L 0,320 Z" fill="#047857" />
+                    </g>
+                    <g className="p-wave-2">
+                      <path d="M 0,135 Q 160,60 320,135 T 600,105 L 600,320 L 0,320 Z" fill="#3DDC97" />
+                    </g>
+                    <g className="p-wave-3">
+                      <path d="M 0,175 Q 150,100 300,170 T 600,150 L 600,320 L 0,320 Z" fill="#6ee7b7" />
+                    </g>
+                    <g className="p-wave-4">
+                      <path d="M 0,215 Q 140,145 280,215 T 500,220 L 500,320 L 0,320 Z" fill="#ffffff" />
+                    </g>
+                  </svg>
+                </div>
+
+                {/* Dark top fade mask to blend seamlessly */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#080b09] via-[#080b09]/50 to-transparent z-0" />
+              </div>
+              
+              <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+                <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-white/85 mb-6">
+                  <Sparkles className="w-3.5 h-3.5 text-[#3DDC97]" /> Start in 30 Seconds
+                </div>
+                <h2 className="text-3xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white mb-5 leading-tight">
+                  Ready to run your finances like a studio?
+                </h2>
+                <p className="text-white/60 text-sm md:text-base mb-8 max-w-lg mx-auto font-light leading-relaxed">
+                  Join thousands of freelancers and small teams using Capient to plan, track, and grow.
+                </p>
+                
+                <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+                  <Button className="press w-full sm:w-auto px-8 h-12 md:h-13 rounded-full bg-white hover:bg-[#3DDC97] text-black font-semibold text-sm transition-all duration-300 shadow-xl hover:scale-105 inline-flex items-center justify-center gap-2 cursor-pointer">
+                    Start free <ArrowRight className="w-4 h-4 ml-1" />
+                  </Button>
+                  <Button variant="ghost" className="liquid-glass press w-full sm:w-auto px-8 h-12 md:h-13 rounded-full text-white font-medium text-sm cursor-pointer">
+                    Talk to sales
+                  </Button>
+                </div>
               </div>
             </div>
           </div>

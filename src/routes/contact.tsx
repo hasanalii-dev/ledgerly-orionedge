@@ -101,7 +101,7 @@ function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium uppercase tracking-wider mb-4">
+            <span className="liquid-glass press inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-emerald-400 text-xs font-medium uppercase tracking-wider mb-4">
               <MessageSquare className="h-3.5 w-3.5" /> Support & Inquiries
             </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-['Samsung_Sharp_Sans',_sans-serif] font-bold tracking-tight text-white mb-4">
@@ -123,48 +123,57 @@ function ContactPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-5 space-y-6"
           >
-            <Card className="bg-[#050a0a]/60 border-white/10 hover:border-white/20 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-300 group">
-              <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center shrink-0 transition-all duration-300">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Email Us</h3>
-                  <p className="text-sm text-muted-foreground mt-1">Our support team responds within 24 hours.</p>
-                  <a href="mailto:info@capientpro.com" className="inline-block mt-3 text-[#3DDC97] hover:text-[#3DDC97]/80 font-medium text-sm hover:underline">
-                    info@capientpro.com &rarr;
-                  </a>
+            <div className="relative w-full rounded-[24px] p-[1px] overflow-hidden shadow-2xl group transition-transform duration-500 hover:-translate-y-1">
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/5 via-white/5 to-emerald-400/40 opacity-30 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="relative w-full h-full bg-[#050a0a]/90 backdrop-blur-2xl rounded-[23px] p-6 flex flex-col shadow-[inset_0_1px_2px_rgba(255,255,255,0.05)]">
+                <div className="flex items-start gap-4">
+                  <div className="liquid-glass h-10 w-10 rounded-[14px] text-zinc-200 group-hover:text-[#3DDC97] flex items-center justify-center shrink-0 transition-all duration-300">
+                    <Mail className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Email Us</h3>
+                    <p className="text-sm text-muted-foreground mt-1">Our support team responds within 24 hours.</p>
+                    <a href="mailto:info@capientpro.com" className="inline-block mt-3 text-[#3DDC97] hover:text-[#3DDC97]/80 font-medium text-sm hover:underline">
+                      info@capientpro.com &rarr;
+                    </a>
+                  </div>
                 </div>
               </div>
-            </Card>
+            </div>
 
-            <Card className="bg-[#050a0a]/60 border-white/10 hover:border-white/20 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-300 group">
-              <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center shrink-0 transition-all duration-300">
-                  <Clock className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Support Hours</h3>
-                  <p className="text-sm text-muted-foreground mt-1">Monday &ndash; Friday: 9:00 AM &ndash; 6:00 PM EST</p>
-                  <p className="text-xs text-[#3DDC97] mt-2 font-medium">24/7 Automated System Monitoring</p>
+            <div className="relative w-full rounded-[24px] p-[1px] overflow-hidden shadow-2xl group transition-transform duration-500 hover:-translate-y-1">
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/5 via-white/5 to-emerald-400/40 opacity-30 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="relative w-full h-full bg-[#050a0a]/90 backdrop-blur-2xl rounded-[23px] p-6 flex flex-col shadow-[inset_0_1px_2px_rgba(255,255,255,0.05)]">
+                <div className="flex items-start gap-4">
+                  <div className="liquid-glass h-10 w-10 rounded-[14px] text-zinc-200 group-hover:text-[#3DDC97] flex items-center justify-center shrink-0 transition-all duration-300">
+                    <Clock className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Support Hours</h3>
+                    <p className="text-sm text-muted-foreground mt-1">Monday &ndash; Friday: 9:00 AM &ndash; 6:00 PM EST</p>
+                    <p className="text-xs text-[#3DDC97] mt-2 font-medium">24/7 Automated System Monitoring</p>
+                  </div>
                 </div>
               </div>
-            </Card>
+            </div>
 
-            <Card className="bg-[#050a0a]/60 border-white/10 hover:border-white/20 backdrop-blur-xl rounded-2xl p-6 relative overflow-hidden shadow-2xl transition-all duration-300 group">
-              <div className="flex items-start gap-4">
-                <div className="h-10 w-10 rounded-xl bg-white/5 border border-white/10 text-zinc-300 group-hover:text-[#3DDC97] group-hover:border-[#3DDC97]/30 group-hover:bg-[#3DDC97]/10 flex items-center justify-center shrink-0 transition-all duration-300">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Help & Documentation</h3>
-                  <p className="text-sm text-muted-foreground mt-1">Explore our guides, tax rules, and user manuals.</p>
-                  <Link to="/docs" className="inline-block mt-3 text-[#3DDC97] hover:text-[#3DDC97]/80 font-medium text-sm hover:underline">
-                    Read Documentation &rarr;
-                  </Link>
+            <div className="relative w-full rounded-[24px] p-[1px] overflow-hidden shadow-2xl group transition-transform duration-500 hover:-translate-y-1">
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/5 via-white/5 to-emerald-400/40 opacity-30 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="relative w-full h-full bg-[#050a0a]/90 backdrop-blur-2xl rounded-[23px] p-6 flex flex-col shadow-[inset_0_1px_2px_rgba(255,255,255,0.05)]">
+                <div className="flex items-start gap-4">
+                  <div className="liquid-glass h-10 w-10 rounded-[14px] text-zinc-200 group-hover:text-[#3DDC97] flex items-center justify-center shrink-0 transition-all duration-300">
+                    <ShieldCheck className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h3 className="font-['Samsung_Sharp_Sans',_sans-serif] font-bold text-white text-lg">Help & Documentation</h3>
+                    <p className="text-sm text-muted-foreground mt-1">Explore our guides, tax rules, and user manuals.</p>
+                    <Link to="/docs" className="inline-block mt-3 text-[#3DDC97] hover:text-[#3DDC97]/80 font-medium text-sm hover:underline">
+                      Read Documentation &rarr;
+                    </Link>
+                  </div>
                 </div>
               </div>
-            </Card>
+            </div>
           </motion.div>
 
           {/* Right Column: Contact Form */}
@@ -174,7 +183,9 @@ function ContactPage() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="lg:col-span-7"
           >
-            <Card className="bg-[#0b0e0d]/90 border-white/10 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+            <div className="relative w-full rounded-[32px] p-[1px] overflow-hidden shadow-2xl group transition-transform duration-500">
+              <div className="absolute inset-0 bg-gradient-to-tr from-white/5 via-white/5 to-emerald-400/40 opacity-30 group-hover:opacity-60 transition-opacity duration-500" />
+              <div className="relative w-full h-full bg-[#050a0a]/90 backdrop-blur-2xl rounded-[31px] p-6 sm:p-8 flex flex-col shadow-[inset_0_1px_2px_rgba(255,255,255,0.05)]">
               {isSubmitted ? (
                 <div className="py-12 text-center space-y-4">
                   <div className="h-16 w-16 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(16,185,129,0.4)]">
@@ -276,7 +287,8 @@ function ContactPage() {
                   </Button>
                 </form>
               )}
-            </Card>
+              </div>
+            </div>
           </motion.div>
 
         </div>

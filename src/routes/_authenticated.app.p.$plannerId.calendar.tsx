@@ -19,6 +19,11 @@ import {
   startOfWeek, endOfWeek, isSameMonth, isSameDay, addDays, parseISO
 } from "date-fns";
 import { exportToExcel } from "@/lib/export-excel";
+import {
+  extractScheduledActivityDate,
+  formatCalendarRefTable,
+  resolveActivityEventDate,
+} from "@/lib/calendar-activity";
 
 type CalendarEvent = {
   id: string;
@@ -53,7 +58,7 @@ function FinancialCalendarPage() {
   // Add Modal State
   const [addOpen, setAddOpen] = useState(false);
   const [eventTitle, setEventTitle] = useState("");
-  const [eventDate, setEventDate] = useState(new Date().toISOString().split("T")[0]);
+  const [eventDate, setEventDate] = useState(() => format(new Date(), "yyyy-MM-dd"));
   const [eventAmount, setEventAmount] = useState("");
   const [eventKind, setEventKind] = useState<any>("tax");
   const [eventSubtitle, setEventSubtitle] = useState("");
@@ -161,13 +166,13 @@ function FinancialCalendarPage() {
       });
 
       (activityEvents ?? []).forEach((a: any) => {
-        if (a.kind === "tax" || a.kind === "subscription" || a.kind === "custom" || a.kind === "reminder") {
-          const dt = String(a.created_at || new Date().toISOString()).split("T")[0];
+        const { isCalendarEvent } = extractScheduledActivityDate(a);
+        if (isCalendarEvent) {
           allEvents.push({
             id: `act_${a.id}`,
             rawId: a.id,
             title: a.title,
-            date: dt,
+            date: resolveActivityEventDate(a),
             kind: (a.kind as any) || "custom",
             subtitle: a.subtitle || "Custom Scheduled Deadline",
           });
@@ -181,16 +186,28 @@ function FinancialCalendarPage() {
   // Post custom event mutation
   const createCustomEventMutation = useMutation({
     mutationFn: async () => {
-      if (!eventTitle) throw new Error("Title is required");
+      if (!eventTitle.trim()) throw new Error("Title is required");
+      if (!eventDate) throw new Error("Date is required");
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("User not authenticated");
+
+      const parsedAmount = eventAmount ? parseFloat(eventAmount) : NaN;
+      const hasValidAmount = Number.isFinite(parsedAmount) && parsedAmount > 0;
+      const formattedSubtitle = eventSubtitle.trim()
+        ? hasValidAmount
+          ? `${eventSubtitle.trim()} (${formatMoney(parsedAmount, currency)})`
+          : eventSubtitle.trim()
+        : hasValidAmount
+          ? formatMoney(parsedAmount, currency)
+          : null;
 
       const { error } = await supabase.from("activity_events").insert({
         planner_id: plannerId,
         user_id: user.id,
         kind: eventKind,
-        title: eventTitle,
-        subtitle: eventSubtitle ? `${eventSubtitle} (${eventAmount ? formatMoney(parseFloat(eventAmount), currency) : ""})` : null,
+        title: eventTitle.trim(),
+        subtitle: formattedSubtitle,
+        ref_table: formatCalendarRefTable(eventDate),
       });
 
       if (error) throw error;
@@ -203,6 +220,7 @@ function FinancialCalendarPage() {
       setEventSubtitle("");
       qc.invalidateQueries({ queryKey: ["financial_calendar_events", plannerId] });
       qc.invalidateQueries({ queryKey: ["calendar_notifications", plannerId] });
+      qc.invalidateQueries({ queryKey: ["urgent_calendar_reminders_count", plannerId] });
     },
     onError: (err: any) => toast.error(err.message),
   });
@@ -211,12 +229,16 @@ function FinancialCalendarPage() {
   const updateEventMutation = useMutation({
     mutationFn: async () => {
       if (!editingId) return;
+      if (!editTitle.trim()) throw new Error("Title is required");
+      if (!editDate) throw new Error("Date is required");
+
       const { error } = await supabase
         .from("activity_events")
         .update({
-          title: editTitle,
+          title: editTitle.trim(),
           kind: editKind,
-          subtitle: editSubtitle ? `${editSubtitle} (${editAmount ? formatMoney(parseFloat(editAmount), currency) : ""})` : null,
+          subtitle: editSubtitle.trim() || null,
+          ref_table: formatCalendarRefTable(editDate),
         })
         .eq("id", editingId);
 
@@ -227,6 +249,7 @@ function FinancialCalendarPage() {
       setEditOpen(false);
       qc.invalidateQueries({ queryKey: ["financial_calendar_events", plannerId] });
       qc.invalidateQueries({ queryKey: ["calendar_notifications", plannerId] });
+      qc.invalidateQueries({ queryKey: ["urgent_calendar_reminders_count", plannerId] });
     },
     onError: (err: any) => toast.error(err.message),
   });
@@ -242,6 +265,7 @@ function FinancialCalendarPage() {
       setEditOpen(false);
       qc.invalidateQueries({ queryKey: ["financial_calendar_events", plannerId] });
       qc.invalidateQueries({ queryKey: ["calendar_notifications", plannerId] });
+      qc.invalidateQueries({ queryKey: ["urgent_calendar_reminders_count", plannerId] });
     },
     onError: (err: any) => toast.error(err.message),
   });
@@ -303,8 +327,11 @@ function FinancialCalendarPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <CalendarIcon className="h-6 w-6 sm:h-7 sm:w-7 text-[#3DDC97]" /> Financial Calendar
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+              <CalendarIcon className="h-4.5 w-4.5 text-[#3DDC97]" />
+            </span>
+            Financial Calendar
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-sans">
             Paydays, Bills, Tax Deadlines, Invoices & Loan payments.
@@ -321,7 +348,14 @@ function FinancialCalendarPage() {
             <Download className="h-3.5 w-3.5 text-[#3DDC97]" /> Export
           </Button>
 
-          <Button size="sm" onClick={() => setAddOpen(true)} className="glow-emerald bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-semibold gap-1.5 font-sans h-8 px-2.5 text-xs">
+          <Button
+            size="sm"
+            onClick={() => {
+              setEventDate(format(selectedDate, "yyyy-MM-dd"));
+              setAddOpen(true);
+            }}
+            className="glow-emerald bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-black font-semibold gap-1.5 font-sans h-8 px-2.5 text-xs"
+          >
             <Plus className="h-3.5 w-3.5" /> Add Event
           </Button>
         </div>
@@ -641,21 +675,36 @@ function FinancialCalendarPage() {
                   </SelectTrigger>
                   <SelectContent className="bg-[#0c100e] border-white/10 text-white font-sans rounded-xl">
                     <SelectItem value="tax">Tax Deadline</SelectItem>
+                    <SelectItem value="expense">Bill Due</SelectItem>
+                    <SelectItem value="income">Payday / Income</SelectItem>
+                    <SelectItem value="loan">Loan Payment</SelectItem>
+                    <SelectItem value="invoice">Invoice Due</SelectItem>
                     <SelectItem value="subscription">Subscription Renewal</SelectItem>
+                    <SelectItem value="goal">Goal Milestone</SelectItem>
                     <SelectItem value="custom">Custom Reminder</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs text-muted-foreground font-medium font-sans">Notes / Details</label>
+                <label className="text-xs text-muted-foreground font-medium font-sans">Date</label>
                 <Input
-                  placeholder="Notes"
-                  value={editSubtitle}
-                  onChange={(e) => setEditSubtitle(e.target.value)}
+                  type="date"
+                  value={editDate}
+                  onChange={(e) => setEditDate(e.target.value)}
                   className="bg-white/5 border-white/10 font-sans text-xs rounded-xl"
                 />
               </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs text-muted-foreground font-medium font-sans">Notes / Details</label>
+              <Input
+                placeholder="Notes"
+                value={editSubtitle}
+                onChange={(e) => setEditSubtitle(e.target.value)}
+                className="bg-white/5 border-white/10 font-sans text-xs rounded-xl"
+              />
             </div>
           </div>
 

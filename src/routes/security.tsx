@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MarketingNavbar } from "@/components/MarketingNavbar";
 import { ShieldCheck, Lock, Server, Key, ArrowRight } from "lucide-react";
-import PixelCard from "@/components/magic/PixelCard";
 import { Button } from "@/components/ui/button";
 import { MarketingFooter } from "@/components/MarketingFooter";
 
@@ -9,112 +8,235 @@ export const Route = createFileRoute("/security")({
   component: SecurityPage,
 });
 
+function AuroraWaveCard({
+  icon: Icon,
+  title,
+  description,
+  className = "",
+}: {
+  icon: React.ElementType;
+  title: string;
+  description: string;
+  className?: string;
+}) {
+  return (
+    <div className={`relative group transition-transform duration-500 hover:-translate-y-2 ${className}`}>
+      {/* Ambient emerald halo glow behind and underneath the card */}
+      <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[85%] h-36 bg-[#3DDC97]/25 blur-[60px] rounded-full pointer-events-none opacity-80 group-hover:opacity-100 group-hover:bg-[#3DDC97]/35 transition-all duration-500" />
+
+      {/* Outer Card Shell with enhanced curvature */}
+      <div className="relative w-full h-full rounded-[38px] md:rounded-[40px] p-[1px] overflow-hidden shadow-2xl bg-gradient-to-b from-white/15 via-white/5 to-transparent">
+        {/* Inner Card Surface */}
+        <div className="relative w-full h-full bg-[#080b09] rounded-[37px] md:rounded-[39px] p-8 lg:p-10 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_2px_rgba(255,255,255,0.08)] min-h-[380px]">
+          
+          {/* Solid Emerald Aurora Wave Layer with High Gaussian Blur and Fluid Wave Animation */}
+          <div className="absolute bottom-0 inset-x-0 h-[68%] pointer-events-none overflow-hidden rounded-b-[37px] md:rounded-b-[39px] z-0">
+            <style>{`
+              @keyframes aurora-wave-1 {
+                0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                50% { transform: translate3d(-25px, 12px, 0) scale(1.05, 0.95); }
+              }
+              @keyframes aurora-wave-2 {
+                0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                50% { transform: translate3d(30px, -15px, 0) scale(0.95, 1.06); }
+              }
+              @keyframes aurora-wave-3 {
+                0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                50% { transform: translate3d(-18px, -12px, 0) scale(1.04, 0.96); }
+              }
+              @keyframes aurora-wave-4 {
+                0%, 100% { transform: translate3d(0, 0, 0) scale(1, 1); }
+                50% { transform: translate3d(20px, 8px, 0) scale(0.96, 1.04); }
+              }
+              .aurora-anim-1 { animation: aurora-wave-1 9s ease-in-out infinite; transform-origin: center bottom; }
+              .aurora-anim-2 { animation: aurora-wave-2 12s ease-in-out infinite 0.5s; transform-origin: center bottom; }
+              .aurora-anim-3 { animation: aurora-wave-3 10s ease-in-out infinite 1s; transform-origin: center bottom; }
+              .aurora-anim-4 { animation: aurora-wave-4 8s ease-in-out infinite 1.5s; transform-origin: center bottom; }
+            `}</style>
+            
+            <div className="absolute -bottom-6 inset-x-[-15%] h-[95%] opacity-95 filter blur-[42px] transition-all duration-700 group-hover:scale-105 group-hover:opacity-100">
+              <svg
+                viewBox="0 0 500 300"
+                className="w-full h-full"
+                preserveAspectRatio="none"
+              >
+                {/* 1. Deep Forest Emerald Wave */}
+                <g className="aurora-anim-1">
+                  <path
+                    d="M 0,90 Q 130,30 260,105 T 500,65 L 500,300 L 0,300 Z"
+                    fill="#047857"
+                  />
+                </g>
+                
+                {/* 2. Vivid Capient Emerald Wave */}
+                <g className="aurora-anim-2">
+                  <path
+                    d="M 0,145 Q 140,70 290,145 T 500,115 L 500,300 L 0,300 Z"
+                    fill="#3DDC97"
+                  />
+                </g>
+
+                {/* 3. Luminous Mint-Emerald Highlight Wave */}
+                <g className="aurora-anim-3">
+                  <path
+                    d="M 0,185 Q 130,110 270,180 T 500,160 L 500,300 L 0,300 Z"
+                    fill="#6ee7b7"
+                  />
+                </g>
+
+                {/* 4. Glowing White Core Wave */}
+                <g className="aurora-anim-4">
+                  <path
+                    d="M 0,220 Q 120,150 250,220 T 430,225 L 430,300 L 0,300 Z"
+                    fill="#ffffff"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            {/* Smooth top-down dark fade mask to blend with card top */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#080b09] via-[#080b09]/50 to-transparent z-0" />
+          </div>
+
+          {/* Giant Bottom-Right Watermark Icon */}
+          <Icon className="absolute -bottom-8 -right-8 w-48 h-48 text-white/[0.04] z-0 pointer-events-none group-hover:scale-110 group-hover:rotate-6 transition-transform duration-700" />
+
+          {/* Card Content Top */}
+          <div className="relative z-10">
+            <div className="liquid-glass w-12 h-12 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+              <Icon className="w-5 h-5 text-white" />
+            </div>
+
+            <h3 className="text-xl sm:text-2xl font-display font-bold text-white mb-3 tracking-tight">
+              {title}
+            </h3>
+
+            <p className="text-white/60 text-xs sm:text-[13px] leading-relaxed font-light max-w-md">
+              {description}
+            </p>
+          </div>
+
+          {/* Card Content Bottom Link */}
+          <div className="relative z-10 pt-6 mt-auto">
+            <span className="text-xs sm:text-sm font-medium text-white underline underline-offset-4 decoration-white/30 group-hover:decoration-white transition-colors cursor-pointer inline-flex items-center gap-1.5">
+              Learn more <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-1 group-hover:opacity-100 transition-all" />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SecurityPage() {
   return (
     <div className="min-h-screen bg-[#0b0e0c] text-foreground font-sans relative overflow-x-hidden selection:bg-[#3DDC97]/30">
       <MarketingNavbar />
       
       {/* Background glow */}
-      <div className="fixed inset-0 pointer-events-none z-0 flex items-start justify-center">
+      <div className="absolute inset-0 pointer-events-none z-0 flex items-start justify-center overflow-hidden">
         <div className="w-[80vw] h-[50vh] bg-[#3DDC97]/10 blur-[120px] rounded-full mt-[-10vh]" />
         <div className="absolute top-[20%] left-[10%] w-[30vw] h-[30vh] bg-emerald-500/5 blur-[100px] rounded-full mix-blend-screen" />
         <div className="absolute top-[30%] right-[10%] w-[30vw] h-[40vh] bg-[#3DDC97]/5 blur-[120px] rounded-full mix-blend-screen" />
       </div>
 
       <main className="max-w-6xl mx-auto px-6 pt-40 pb-32 relative z-10">
-        <div className="text-center mb-24 relative">
-          <div className="inline-flex items-center justify-center p-4 rounded-full bg-white/5 border border-white/10 mb-8 backdrop-blur-md relative group">
+        <div className="text-center mb-20 relative">
+          <div className="liquid-glass press inline-flex items-center justify-center p-3.5 rounded-full mb-6 relative group">
             <div className="absolute inset-0 rounded-full bg-[#3DDC97]/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <ShieldCheck className="w-10 h-10 text-[#3DDC97] relative z-10" />
+            <ShieldCheck className="w-8 h-8 text-[#3DDC97] relative z-10" />
           </div>
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-white mb-6 tracking-tighter drop-shadow-2xl">
+          <h1 className="text-4xl md:text-6xl font-display font-bold text-white mb-4 tracking-tighter drop-shadow-2xl">
             Enterprise-Grade <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#3DDC97] to-emerald-400">Security</span>
           </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-light leading-relaxed">
+          <p className="text-sm md:text-base text-white/60 max-w-2xl mx-auto font-light leading-relaxed">
             Your financial data is your most sensitive asset. Capient is built from the ground up with military-grade encryption and strict privacy protocols to ensure your data remains yours, and only yours.
           </p>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8 mb-32">
+        <div className="grid md:grid-cols-2 gap-6 lg:gap-8 mb-20">
           {/* Bank-Level Encryption */}
-          <PixelCard variant="green" className="md:col-span-2 relative overflow-hidden rounded-[32px] p-8 lg:p-10 flex flex-col transition-all duration-500 bg-[#121212] border border-white/[0.08] hover:border-white/[0.2] hover:-translate-y-2 group">
-            <div className="absolute top-0 right-0 w-[70%] h-[200px] bg-[radial-gradient(ellipse_at_top_right,_rgba(61,220,151,0.15)_0%,_transparent_60%)] pointer-events-none z-0 transition-opacity duration-500 opacity-50 group-hover:opacity-100" />
-            <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 group-hover:bg-[#3DDC97]/10 transition-all duration-500">
-              <Lock className="w-7 h-7 text-[#3DDC97]" />
-            </div>
-            <h3 className="text-2xl font-display font-bold text-white mb-4 relative z-10 group-hover:text-[#3DDC97] transition-colors duration-300">Bank-Level Encryption</h3>
-            <p className="text-white/60 leading-relaxed relative z-10 font-light text-[15px]">
-              All data transmitted to and from Capient is encrypted in transit using industry-standard TLS 1.3. Once it reaches our servers, it is encrypted at rest using AES-256 encryption. We utilize advanced Row Level Security (RLS) to ensure that your data is mathematically isolated from other users at the database level.
-            </p>
-          </PixelCard>
+          <AuroraWaveCard
+            icon={Lock}
+            title="Bank-Level Encryption"
+            description="All data transmitted to and from Capient is encrypted in transit using industry-standard TLS 1.3. Once it reaches our servers, it is encrypted at rest using AES-256 encryption. We utilize advanced Row Level Security (RLS) to ensure that your data is mathematically isolated from other users at the database level."
+          />
           
           {/* Authentication & Identity */}
-          <PixelCard variant="green" className="md:col-span-1 relative overflow-hidden rounded-[32px] p-8 lg:p-10 flex flex-col transition-all duration-500 bg-[#121212] border border-white/[0.08] hover:border-white/[0.2] hover:-translate-y-2 group">
-            <div className="absolute top-0 left-0 w-[70%] h-[200px] bg-[radial-gradient(ellipse_at_top_left,_rgba(61,220,151,0.15)_0%,_transparent_60%)] pointer-events-none z-0 transition-opacity duration-500 opacity-50 group-hover:opacity-100" />
-            <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 group-hover:bg-[#3DDC97]/10 transition-all duration-500">
-              <Key className="w-7 h-7 text-[#3DDC97]" />
-            </div>
-            <h3 className="text-2xl font-display font-bold text-white mb-4 relative z-10 group-hover:text-[#3DDC97] transition-colors duration-300">Authentication & Identity</h3>
-            <p className="text-white/60 leading-relaxed relative z-10 font-light text-[15px]">
-              We employ secure, token-based authentication for all accounts. Your passwords are cryptographically hashed using bcrypt before being stored, meaning even we cannot see your password. We also support advanced session management to ensure you can securely revoke access to any device.
-            </p>
-          </PixelCard>
+          <AuroraWaveCard
+            icon={Key}
+            title="Authentication & Identity"
+            description="We employ secure, token-based authentication for all accounts. Your passwords are cryptographically hashed using bcrypt before being stored, meaning even we cannot see your password. We also support advanced session management to ensure you can securely revoke access to any device."
+          />
           
           {/* Secure Infrastructure */}
-          <PixelCard variant="green" className="md:col-span-1 relative overflow-hidden rounded-[32px] p-8 lg:p-10 flex flex-col transition-all duration-500 bg-[#121212] border border-white/[0.08] hover:border-white/[0.2] hover:-translate-y-2 group">
-            <div className="absolute bottom-0 right-0 w-[70%] h-[200px] bg-[radial-gradient(ellipse_at_bottom_right,_rgba(61,220,151,0.15)_0%,_transparent_60%)] pointer-events-none z-0 transition-opacity duration-500 opacity-50 group-hover:opacity-100" />
-            <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 group-hover:bg-[#3DDC97]/10 transition-all duration-500">
-              <Server className="w-7 h-7 text-[#3DDC97]" />
-            </div>
-            <h3 className="text-2xl font-display font-bold text-white mb-4 relative z-10 group-hover:text-[#3DDC97] transition-colors duration-300">Secure Infrastructure</h3>
-            <p className="text-white/60 leading-relaxed relative z-10 font-light text-[15px]">
-              Our servers are hosted in highly secure, SOC 2 Type II compliant data centers. We employ automated threat detection, continuous security monitoring, and regular vulnerability scanning to proactively protect against emerging threats.
-            </p>
-          </PixelCard>
+          <AuroraWaveCard
+            icon={Server}
+            title="Secure Infrastructure"
+            description="Our servers are hosted in highly secure, SOC 2 Type II compliant data centers. We employ automated threat detection, continuous security monitoring, and regular vulnerability scanning to proactively protect against emerging threats."
+          />
           
           {/* Data Privacy Guarantee */}
-          <PixelCard variant="green" className="md:col-span-2 relative overflow-hidden rounded-[32px] p-8 lg:p-10 flex flex-col transition-all duration-500 bg-[#121212] border border-white/[0.08] hover:border-white/[0.2] hover:-translate-y-2 group">
-            <div className="absolute bottom-0 left-0 w-[70%] h-[200px] bg-[radial-gradient(ellipse_at_bottom_left,_rgba(61,220,151,0.15)_0%,_transparent_60%)] pointer-events-none z-0 transition-opacity duration-500 opacity-50 group-hover:opacity-100" />
-            <div className="w-14 h-14 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 group-hover:bg-[#3DDC97]/10 transition-all duration-500">
-              <ShieldCheck className="w-7 h-7 text-[#3DDC97]" />
-            </div>
-            <h3 className="text-2xl font-display font-bold text-white mb-4 relative z-10 group-hover:text-[#3DDC97] transition-colors duration-300">Data Privacy Guarantee</h3>
-            <p className="text-white/60 leading-relaxed relative z-10 font-light text-[15px]">
-              We do not, and will never, sell your data to third parties, advertisers, or aggregators. We only use your data to provide the Capient service to you. You maintain full ownership of your data and can export or delete your entire account at any time.
-            </p>
-          </PixelCard>
+          <AuroraWaveCard
+            icon={ShieldCheck}
+            title="Data Privacy Guarantee"
+            description="We do not, and will never, sell your data to third parties, advertisers, or aggregators. We only use your data to provide the Capient service to you. You maintain full ownership of your data and can export or delete your entire account at any time."
+          />
         </div>
 
-        {/* Call to Action */}
-        <div className="relative overflow-hidden rounded-[32px] p-10 md:p-16 text-center bg-[#0d1311] border border-[#3DDC97]/20 shadow-[0_0_50px_rgba(61,220,151,0.05)]">
-          <div className="absolute inset-x-0 bottom-0 h-[80%] pointer-events-none [mask-image:radial-gradient(ellipse_80%_100%_at_50%_100%,black_10%,transparent_100%)]">
-            {/* Base faint grid */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#3DDC9715_1px,transparent_1px),linear-gradient(to_bottom,#3DDC9715_1px,transparent_1px)] bg-[size:24px_24px]" />
+        {/* Security CTA Card with Aurora Wave Gradient */}
+        <div className="relative w-full rounded-[38px] md:rounded-[40px] p-[1px] overflow-hidden shadow-2xl group transition-all duration-700 bg-gradient-to-b from-white/15 via-white/5 to-transparent">
+          {/* Ambient Emerald Halo Glow */}
+          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 w-[90%] h-36 bg-[#3DDC97]/25 blur-[60px] rounded-full pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+
+          {/* Inner Card Container */}
+          <div className="relative w-full bg-[#080b09] rounded-[37px] md:rounded-[39px] p-8 sm:p-12 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 overflow-hidden shadow-[inset_0_1px_2px_rgba(255,255,255,0.08)]">
             
-            {/* Specific brighter grid lines (Vertical) */}
-            <div className="absolute top-0 bottom-0 left-[120px] w-[1px] bg-[#3DDC97]/40 shadow-[0_0_12px_rgba(61,220,151,0.6)]" />
-            <div className="absolute top-0 bottom-0 right-[240px] w-[1px] bg-[#3DDC97]/30 shadow-[0_0_8px_rgba(61,220,151,0.5)]" />
-            
-            {/* Specific brighter grid lines (Horizontal) */}
-            <div className="absolute left-0 right-0 top-[72px] h-[1px] bg-[#3DDC97]/40 shadow-[0_0_12px_rgba(61,220,151,0.6)]" />
-            <div className="absolute left-0 right-0 bottom-[96px] h-[1px] bg-[#3DDC97]/50 shadow-[0_0_12px_rgba(61,220,151,0.8)]" />
-          </div>
-          
-          {/* Ambient center glow */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-[#3DDC97]/10 blur-[80px] rounded-full pointer-events-none" />
-          
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-white mb-6 relative z-10">Have specific security questions?</h2>
-          <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto font-light relative z-10">
-            Our security team is ready to answer any questions about our infrastructure, compliance, or data policies. We take your security seriously.
-          </p>
-          <Link to="/contact" className="relative z-10 inline-block">
-            <Button className="h-14 rounded-2xl bg-[#3DDC97] px-10 text-[15px] font-bold text-black transition-all hover:bg-[#3DDC97]/90 shadow-[0_0_30px_rgba(61,220,151,0.3)] hover:shadow-[0_0_40px_rgba(61,220,151,0.4)] hover:-translate-y-0.5 group/btn flex items-center gap-3">
-              Contact Security Team
-              <div className="w-6 h-6 rounded-full bg-black/10 flex items-center justify-center transition-transform group-hover/btn:translate-x-1">
-                <ArrowRight className="w-3.5 h-3.5" />
+            {/* Aurora Wave Gradient Layer on the Right/Bottom */}
+            <div className="absolute bottom-0 right-0 w-full md:w-[60%] h-[75%] md:h-full pointer-events-none overflow-hidden rounded-b-[37px] md:rounded-r-[39px] md:rounded-bl-none z-0">
+              <div className="absolute -bottom-10 md:-bottom-20 -right-10 w-[120%] h-[120%] opacity-90 filter blur-[45px] transition-all duration-700 group-hover:scale-105 group-hover:opacity-100">
+                <svg viewBox="0 0 500 300" className="w-full h-full" preserveAspectRatio="none">
+                  <g className="aurora-anim-1">
+                    <path d="M 0,90 Q 130,30 260,105 T 500,65 L 500,300 L 0,300 Z" fill="#047857" />
+                  </g>
+                  <g className="aurora-anim-2">
+                    <path d="M 0,145 Q 140,70 290,145 T 500,115 L 500,300 L 0,300 Z" fill="#3DDC97" />
+                  </g>
+                  <g className="aurora-anim-3">
+                    <path d="M 0,185 Q 130,110 270,180 T 500,160 L 500,300 L 0,300 Z" fill="#6ee7b7" />
+                  </g>
+                  <g className="aurora-anim-4">
+                    <path d="M 0,220 Q 120,150 250,220 T 430,225 L 430,300 L 0,300 Z" fill="#ffffff" />
+                  </g>
+                </svg>
               </div>
-            </Button>
-          </Link>
+              <div className="absolute inset-0 bg-gradient-to-r from-[#080b09] via-[#080b09]/70 to-transparent z-0" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#080b09] via-transparent to-transparent z-0" />
+            </div>
+
+            {/* Left Content */}
+            <div className="relative z-10 text-center md:text-left flex-1 max-w-xl">
+              <div className="liquid-glass press inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-white/85 mb-4">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#3DDC97]" /> Security Operations
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight">
+                Have specific security questions?
+              </h2>
+              <p className="text-white/60 text-xs sm:text-sm font-light leading-relaxed mt-2.5">
+                Our security engineering team provides direct technical documentation, compliance reports, and architectural overviews.
+              </p>
+            </div>
+
+            {/* Right Action */}
+            <div className="relative z-10 w-full md:w-auto shrink-0 flex items-center justify-center">
+              <Link to="/contact" className="w-full md:w-auto">
+                <Button className="press w-full md:w-auto h-12 px-7 rounded-full bg-white text-black font-semibold text-sm hover:bg-[#3DDC97] hover:text-black transition-all duration-300 shadow-xl hover:scale-105 inline-flex items-center justify-center gap-2 group/btn cursor-pointer">
+                  Contact Security Team
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
+                </Button>
+              </Link>
+            </div>
+          </div>
         </div>
       </main>
 

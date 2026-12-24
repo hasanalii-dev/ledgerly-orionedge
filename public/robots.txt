@@ -3,4 +3,4 @@ Allow: /
 Disallow: /app/
 Disallow: /api/
 
-Sitemap: https://capientapp.com/sitemap.xml
+Sitemap: https://capientpro.com/sitemap.xml

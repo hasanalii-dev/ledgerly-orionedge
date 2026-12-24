@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { formatMoney } from "@/lib/format";
 import { Progress } from "@/components/ui/progress";
 import { usePlannerCurrency } from "@/hooks/use-planner-currency";
+import { Target } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/app/p/$plannerId/goals")({
   component: GoalsPage,
@@ -27,8 +28,13 @@ function GoalsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl">Goals</h1>
-        <p className="text-sm text-muted-foreground">Milestones for savings, revenue, or anything else.</p>
+        <h1 className="font-display text-3xl flex items-center gap-2.5">
+          <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+            <Target className="h-4.5 w-4.5 text-[#3DDC97]" />
+          </span>
+          Goals
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1">Milestones for savings, revenue, or anything else.</p>
       </div>
       {rows.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">

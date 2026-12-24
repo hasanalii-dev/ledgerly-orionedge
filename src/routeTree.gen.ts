@@ -24,6 +24,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedAppRouteImport } from './routes/_authenticated.app'
 import { Route as AuthenticatedAppProfileRouteImport } from './routes/_authenticated.app.profile'
 import { Route as AuthenticatedAppPreferencesRouteImport } from './routes/_authenticated.app.preferences'
+import { Route as AuthenticatedAppLumenRouteImport } from './routes/_authenticated.app.lumen'
 import { Route as AuthenticatedAppAdminRouteImport } from './routes/_authenticated.app.admin'
 import { Route as AuthenticatedAppPPlannerIdRouteImport } from './routes/_authenticated.app.p.$plannerId'
 import { Route as AuthenticatedAppPPlannerIdVaultRouteImport } from './routes/_authenticated.app.p.$plannerId.vault'
@@ -34,8 +35,10 @@ import { Route as AuthenticatedAppPPlannerIdProjectsRouteImport } from './routes
 import { Route as AuthenticatedAppPPlannerIdNotificationsRouteImport } from './routes/_authenticated.app.p.$plannerId.notifications'
 import { Route as AuthenticatedAppPPlannerIdNotesRouteImport } from './routes/_authenticated.app.p.$plannerId.notes'
 import { Route as AuthenticatedAppPPlannerIdMonthlyRouteImport } from './routes/_authenticated.app.p.$plannerId.monthly'
+import { Route as AuthenticatedAppPPlannerIdLumenRouteImport } from './routes/_authenticated.app.p.$plannerId.lumen'
 import { Route as AuthenticatedAppPPlannerIdLoansRouteImport } from './routes/_authenticated.app.p.$plannerId.loans'
 import { Route as AuthenticatedAppPPlannerIdInvoicesRouteImport } from './routes/_authenticated.app.p.$plannerId.invoices'
+import { Route as AuthenticatedAppPPlannerIdInvoiceStudioRouteImport } from './routes/_authenticated.app.p.$plannerId.invoice-studio'
 import { Route as AuthenticatedAppPPlannerIdInvestmentsRouteImport } from './routes/_authenticated.app.p.$plannerId.investments'
 import { Route as AuthenticatedAppPPlannerIdIncomeRouteImport } from './routes/_authenticated.app.p.$plannerId.income'
 import { Route as AuthenticatedAppPPlannerIdGoalsRouteImport } from './routes/_authenticated.app.p.$plannerId.goals'
@@ -43,6 +46,7 @@ import { Route as AuthenticatedAppPPlannerIdExpensesRouteImport } from './routes
 import { Route as AuthenticatedAppPPlannerIdDashboardRouteImport } from './routes/_authenticated.app.p.$plannerId.dashboard'
 import { Route as AuthenticatedAppPPlannerIdClientsRouteImport } from './routes/_authenticated.app.p.$plannerId.clients'
 import { Route as AuthenticatedAppPPlannerIdChartsRouteImport } from './routes/_authenticated.app.p.$plannerId.charts'
+import { Route as AuthenticatedAppPPlannerIdChangelogRouteImport } from './routes/_authenticated.app.p.$plannerId.changelog'
 import { Route as AuthenticatedAppPPlannerIdCashflowRouteImport } from './routes/_authenticated.app.p.$plannerId.cashflow'
 import { Route as AuthenticatedAppPPlannerIdCalendarRouteImport } from './routes/_authenticated.app.p.$plannerId.calendar'
 import { Route as AuthenticatedAppPPlannerIdCalculatorRouteImport } from './routes/_authenticated.app.p.$plannerId.calculator'
@@ -124,6 +128,11 @@ const AuthenticatedAppPreferencesRoute =
     path: '/preferences',
     getParentRoute: () => AuthenticatedAppRoute,
   } as any)
+const AuthenticatedAppLumenRoute = AuthenticatedAppLumenRouteImport.update({
+  id: '/lumen',
+  path: '/lumen',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
 const AuthenticatedAppAdminRoute = AuthenticatedAppAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -183,6 +192,12 @@ const AuthenticatedAppPPlannerIdMonthlyRoute =
     path: '/monthly',
     getParentRoute: () => AuthenticatedAppPPlannerIdRoute,
   } as any)
+const AuthenticatedAppPPlannerIdLumenRoute =
+  AuthenticatedAppPPlannerIdLumenRouteImport.update({
+    id: '/lumen',
+    path: '/lumen',
+    getParentRoute: () => AuthenticatedAppPPlannerIdRoute,
+  } as any)
 const AuthenticatedAppPPlannerIdLoansRoute =
   AuthenticatedAppPPlannerIdLoansRouteImport.update({
     id: '/loans',
@@ -193,6 +208,12 @@ const AuthenticatedAppPPlannerIdInvoicesRoute =
   AuthenticatedAppPPlannerIdInvoicesRouteImport.update({
     id: '/invoices',
     path: '/invoices',
+    getParentRoute: () => AuthenticatedAppPPlannerIdRoute,
+  } as any)
+const AuthenticatedAppPPlannerIdInvoiceStudioRoute =
+  AuthenticatedAppPPlannerIdInvoiceStudioRouteImport.update({
+    id: '/invoice-studio',
+    path: '/invoice-studio',
     getParentRoute: () => AuthenticatedAppPPlannerIdRoute,
   } as any)
 const AuthenticatedAppPPlannerIdInvestmentsRoute =
@@ -235,6 +256,12 @@ const AuthenticatedAppPPlannerIdChartsRoute =
   AuthenticatedAppPPlannerIdChartsRouteImport.update({
     id: '/charts',
     path: '/charts',
+    getParentRoute: () => AuthenticatedAppPPlannerIdRoute,
+  } as any)
+const AuthenticatedAppPPlannerIdChangelogRoute =
+  AuthenticatedAppPPlannerIdChangelogRouteImport.update({
+    id: '/changelog',
+    path: '/changelog',
     getParentRoute: () => AuthenticatedAppPPlannerIdRoute,
   } as any)
 const AuthenticatedAppPPlannerIdCashflowRoute =
@@ -282,6 +309,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/app/admin': typeof AuthenticatedAppAdminRoute
+  '/app/lumen': typeof AuthenticatedAppLumenRoute
   '/app/preferences': typeof AuthenticatedAppPreferencesRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/p/$plannerId': typeof AuthenticatedAppPPlannerIdRouteWithChildren
@@ -290,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/app/p/$plannerId/calculator': typeof AuthenticatedAppPPlannerIdCalculatorRoute
   '/app/p/$plannerId/calendar': typeof AuthenticatedAppPPlannerIdCalendarRoute
   '/app/p/$plannerId/cashflow': typeof AuthenticatedAppPPlannerIdCashflowRoute
+  '/app/p/$plannerId/changelog': typeof AuthenticatedAppPPlannerIdChangelogRoute
   '/app/p/$plannerId/charts': typeof AuthenticatedAppPPlannerIdChartsRoute
   '/app/p/$plannerId/clients': typeof AuthenticatedAppPPlannerIdClientsRoute
   '/app/p/$plannerId/dashboard': typeof AuthenticatedAppPPlannerIdDashboardRoute
@@ -297,8 +326,10 @@ export interface FileRoutesByFullPath {
   '/app/p/$plannerId/goals': typeof AuthenticatedAppPPlannerIdGoalsRoute
   '/app/p/$plannerId/income': typeof AuthenticatedAppPPlannerIdIncomeRoute
   '/app/p/$plannerId/investments': typeof AuthenticatedAppPPlannerIdInvestmentsRoute
+  '/app/p/$plannerId/invoice-studio': typeof AuthenticatedAppPPlannerIdInvoiceStudioRoute
   '/app/p/$plannerId/invoices': typeof AuthenticatedAppPPlannerIdInvoicesRoute
   '/app/p/$plannerId/loans': typeof AuthenticatedAppPPlannerIdLoansRoute
+  '/app/p/$plannerId/lumen': typeof AuthenticatedAppPPlannerIdLumenRoute
   '/app/p/$plannerId/monthly': typeof AuthenticatedAppPPlannerIdMonthlyRoute
   '/app/p/$plannerId/notes': typeof AuthenticatedAppPPlannerIdNotesRoute
   '/app/p/$plannerId/notifications': typeof AuthenticatedAppPPlannerIdNotificationsRoute
@@ -322,6 +353,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/app': typeof AuthenticatedAppRouteWithChildren
   '/app/admin': typeof AuthenticatedAppAdminRoute
+  '/app/lumen': typeof AuthenticatedAppLumenRoute
   '/app/preferences': typeof AuthenticatedAppPreferencesRoute
   '/app/profile': typeof AuthenticatedAppProfileRoute
   '/app/p/$plannerId': typeof AuthenticatedAppPPlannerIdRouteWithChildren
@@ -330,6 +362,7 @@ export interface FileRoutesByTo {
   '/app/p/$plannerId/calculator': typeof AuthenticatedAppPPlannerIdCalculatorRoute
   '/app/p/$plannerId/calendar': typeof AuthenticatedAppPPlannerIdCalendarRoute
   '/app/p/$plannerId/cashflow': typeof AuthenticatedAppPPlannerIdCashflowRoute
+  '/app/p/$plannerId/changelog': typeof AuthenticatedAppPPlannerIdChangelogRoute
   '/app/p/$plannerId/charts': typeof AuthenticatedAppPPlannerIdChartsRoute
   '/app/p/$plannerId/clients': typeof AuthenticatedAppPPlannerIdClientsRoute
   '/app/p/$plannerId/dashboard': typeof AuthenticatedAppPPlannerIdDashboardRoute
@@ -337,8 +370,10 @@ export interface FileRoutesByTo {
   '/app/p/$plannerId/goals': typeof AuthenticatedAppPPlannerIdGoalsRoute
   '/app/p/$plannerId/income': typeof AuthenticatedAppPPlannerIdIncomeRoute
   '/app/p/$plannerId/investments': typeof AuthenticatedAppPPlannerIdInvestmentsRoute
+  '/app/p/$plannerId/invoice-studio': typeof AuthenticatedAppPPlannerIdInvoiceStudioRoute
   '/app/p/$plannerId/invoices': typeof AuthenticatedAppPPlannerIdInvoicesRoute
   '/app/p/$plannerId/loans': typeof AuthenticatedAppPPlannerIdLoansRoute
+  '/app/p/$plannerId/lumen': typeof AuthenticatedAppPPlannerIdLumenRoute
   '/app/p/$plannerId/monthly': typeof AuthenticatedAppPPlannerIdMonthlyRoute
   '/app/p/$plannerId/notes': typeof AuthenticatedAppPPlannerIdNotesRoute
   '/app/p/$plannerId/notifications': typeof AuthenticatedAppPPlannerIdNotificationsRoute
@@ -364,6 +399,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/_authenticated/app': typeof AuthenticatedAppRouteWithChildren
   '/_authenticated/app/admin': typeof AuthenticatedAppAdminRoute
+  '/_authenticated/app/lumen': typeof AuthenticatedAppLumenRoute
   '/_authenticated/app/preferences': typeof AuthenticatedAppPreferencesRoute
   '/_authenticated/app/profile': typeof AuthenticatedAppProfileRoute
   '/_authenticated/app/p/$plannerId': typeof AuthenticatedAppPPlannerIdRouteWithChildren
@@ -372,6 +408,7 @@ export interface FileRoutesById {
   '/_authenticated/app/p/$plannerId/calculator': typeof AuthenticatedAppPPlannerIdCalculatorRoute
   '/_authenticated/app/p/$plannerId/calendar': typeof AuthenticatedAppPPlannerIdCalendarRoute
   '/_authenticated/app/p/$plannerId/cashflow': typeof AuthenticatedAppPPlannerIdCashflowRoute
+  '/_authenticated/app/p/$plannerId/changelog': typeof AuthenticatedAppPPlannerIdChangelogRoute
   '/_authenticated/app/p/$plannerId/charts': typeof AuthenticatedAppPPlannerIdChartsRoute
   '/_authenticated/app/p/$plannerId/clients': typeof AuthenticatedAppPPlannerIdClientsRoute
   '/_authenticated/app/p/$plannerId/dashboard': typeof AuthenticatedAppPPlannerIdDashboardRoute
@@ -379,8 +416,10 @@ export interface FileRoutesById {
   '/_authenticated/app/p/$plannerId/goals': typeof AuthenticatedAppPPlannerIdGoalsRoute
   '/_authenticated/app/p/$plannerId/income': typeof AuthenticatedAppPPlannerIdIncomeRoute
   '/_authenticated/app/p/$plannerId/investments': typeof AuthenticatedAppPPlannerIdInvestmentsRoute
+  '/_authenticated/app/p/$plannerId/invoice-studio': typeof AuthenticatedAppPPlannerIdInvoiceStudioRoute
   '/_authenticated/app/p/$plannerId/invoices': typeof AuthenticatedAppPPlannerIdInvoicesRoute
   '/_authenticated/app/p/$plannerId/loans': typeof AuthenticatedAppPPlannerIdLoansRoute
+  '/_authenticated/app/p/$plannerId/lumen': typeof AuthenticatedAppPPlannerIdLumenRoute
   '/_authenticated/app/p/$plannerId/monthly': typeof AuthenticatedAppPPlannerIdMonthlyRoute
   '/_authenticated/app/p/$plannerId/notes': typeof AuthenticatedAppPPlannerIdNotesRoute
   '/_authenticated/app/p/$plannerId/notifications': typeof AuthenticatedAppPPlannerIdNotificationsRoute
@@ -406,6 +445,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/app'
     | '/app/admin'
+    | '/app/lumen'
     | '/app/preferences'
     | '/app/profile'
     | '/app/p/$plannerId'
@@ -414,6 +454,7 @@ export interface FileRouteTypes {
     | '/app/p/$plannerId/calculator'
     | '/app/p/$plannerId/calendar'
     | '/app/p/$plannerId/cashflow'
+    | '/app/p/$plannerId/changelog'
     | '/app/p/$plannerId/charts'
     | '/app/p/$plannerId/clients'
     | '/app/p/$plannerId/dashboard'
@@ -421,8 +462,10 @@ export interface FileRouteTypes {
     | '/app/p/$plannerId/goals'
     | '/app/p/$plannerId/income'
     | '/app/p/$plannerId/investments'
+    | '/app/p/$plannerId/invoice-studio'
     | '/app/p/$plannerId/invoices'
     | '/app/p/$plannerId/loans'
+    | '/app/p/$plannerId/lumen'
     | '/app/p/$plannerId/monthly'
     | '/app/p/$plannerId/notes'
     | '/app/p/$plannerId/notifications'
@@ -446,6 +489,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/app'
     | '/app/admin'
+    | '/app/lumen'
     | '/app/preferences'
     | '/app/profile'
     | '/app/p/$plannerId'
@@ -454,6 +498,7 @@ export interface FileRouteTypes {
     | '/app/p/$plannerId/calculator'
     | '/app/p/$plannerId/calendar'
     | '/app/p/$plannerId/cashflow'
+    | '/app/p/$plannerId/changelog'
     | '/app/p/$plannerId/charts'
     | '/app/p/$plannerId/clients'
     | '/app/p/$plannerId/dashboard'
@@ -461,8 +506,10 @@ export interface FileRouteTypes {
     | '/app/p/$plannerId/goals'
     | '/app/p/$plannerId/income'
     | '/app/p/$plannerId/investments'
+    | '/app/p/$plannerId/invoice-studio'
     | '/app/p/$plannerId/invoices'
     | '/app/p/$plannerId/loans'
+    | '/app/p/$plannerId/lumen'
     | '/app/p/$plannerId/monthly'
     | '/app/p/$plannerId/notes'
     | '/app/p/$plannerId/notifications'
@@ -487,6 +534,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/_authenticated/app'
     | '/_authenticated/app/admin'
+    | '/_authenticated/app/lumen'
     | '/_authenticated/app/preferences'
     | '/_authenticated/app/profile'
     | '/_authenticated/app/p/$plannerId'
@@ -495,6 +543,7 @@ export interface FileRouteTypes {
     | '/_authenticated/app/p/$plannerId/calculator'
     | '/_authenticated/app/p/$plannerId/calendar'
     | '/_authenticated/app/p/$plannerId/cashflow'
+    | '/_authenticated/app/p/$plannerId/changelog'
     | '/_authenticated/app/p/$plannerId/charts'
     | '/_authenticated/app/p/$plannerId/clients'
     | '/_authenticated/app/p/$plannerId/dashboard'
@@ -502,8 +551,10 @@ export interface FileRouteTypes {
     | '/_authenticated/app/p/$plannerId/goals'
     | '/_authenticated/app/p/$plannerId/income'
     | '/_authenticated/app/p/$plannerId/investments'
+    | '/_authenticated/app/p/$plannerId/invoice-studio'
     | '/_authenticated/app/p/$plannerId/invoices'
     | '/_authenticated/app/p/$plannerId/loans'
+    | '/_authenticated/app/p/$plannerId/lumen'
     | '/_authenticated/app/p/$plannerId/monthly'
     | '/_authenticated/app/p/$plannerId/notes'
     | '/_authenticated/app/p/$plannerId/notifications'
@@ -636,6 +687,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppPreferencesRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/lumen': {
+      id: '/_authenticated/app/lumen'
+      path: '/lumen'
+      fullPath: '/app/lumen'
+      preLoaderRoute: typeof AuthenticatedAppLumenRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/admin': {
       id: '/_authenticated/app/admin'
       path: '/admin'
@@ -706,6 +764,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppPPlannerIdMonthlyRouteImport
       parentRoute: typeof AuthenticatedAppPPlannerIdRoute
     }
+    '/_authenticated/app/p/$plannerId/lumen': {
+      id: '/_authenticated/app/p/$plannerId/lumen'
+      path: '/lumen'
+      fullPath: '/app/p/$plannerId/lumen'
+      preLoaderRoute: typeof AuthenticatedAppPPlannerIdLumenRouteImport
+      parentRoute: typeof AuthenticatedAppPPlannerIdRoute
+    }
     '/_authenticated/app/p/$plannerId/loans': {
       id: '/_authenticated/app/p/$plannerId/loans'
       path: '/loans'
@@ -718,6 +783,13 @@ declare module '@tanstack/react-router' {
       path: '/invoices'
       fullPath: '/app/p/$plannerId/invoices'
       preLoaderRoute: typeof AuthenticatedAppPPlannerIdInvoicesRouteImport
+      parentRoute: typeof AuthenticatedAppPPlannerIdRoute
+    }
+    '/_authenticated/app/p/$plannerId/invoice-studio': {
+      id: '/_authenticated/app/p/$plannerId/invoice-studio'
+      path: '/invoice-studio'
+      fullPath: '/app/p/$plannerId/invoice-studio'
+      preLoaderRoute: typeof AuthenticatedAppPPlannerIdInvoiceStudioRouteImport
       parentRoute: typeof AuthenticatedAppPPlannerIdRoute
     }
     '/_authenticated/app/p/$plannerId/investments': {
@@ -769,6 +841,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppPPlannerIdChartsRouteImport
       parentRoute: typeof AuthenticatedAppPPlannerIdRoute
     }
+    '/_authenticated/app/p/$plannerId/changelog': {
+      id: '/_authenticated/app/p/$plannerId/changelog'
+      path: '/changelog'
+      fullPath: '/app/p/$plannerId/changelog'
+      preLoaderRoute: typeof AuthenticatedAppPPlannerIdChangelogRouteImport
+      parentRoute: typeof AuthenticatedAppPPlannerIdRoute
+    }
     '/_authenticated/app/p/$plannerId/cashflow': {
       id: '/_authenticated/app/p/$plannerId/cashflow'
       path: '/cashflow'
@@ -813,6 +892,7 @@ interface AuthenticatedAppPPlannerIdRouteChildren {
   AuthenticatedAppPPlannerIdCalculatorRoute: typeof AuthenticatedAppPPlannerIdCalculatorRoute
   AuthenticatedAppPPlannerIdCalendarRoute: typeof AuthenticatedAppPPlannerIdCalendarRoute
   AuthenticatedAppPPlannerIdCashflowRoute: typeof AuthenticatedAppPPlannerIdCashflowRoute
+  AuthenticatedAppPPlannerIdChangelogRoute: typeof AuthenticatedAppPPlannerIdChangelogRoute
   AuthenticatedAppPPlannerIdChartsRoute: typeof AuthenticatedAppPPlannerIdChartsRoute
   AuthenticatedAppPPlannerIdClientsRoute: typeof AuthenticatedAppPPlannerIdClientsRoute
   AuthenticatedAppPPlannerIdDashboardRoute: typeof AuthenticatedAppPPlannerIdDashboardRoute
@@ -820,8 +900,10 @@ interface AuthenticatedAppPPlannerIdRouteChildren {
   AuthenticatedAppPPlannerIdGoalsRoute: typeof AuthenticatedAppPPlannerIdGoalsRoute
   AuthenticatedAppPPlannerIdIncomeRoute: typeof AuthenticatedAppPPlannerIdIncomeRoute
   AuthenticatedAppPPlannerIdInvestmentsRoute: typeof AuthenticatedAppPPlannerIdInvestmentsRoute
+  AuthenticatedAppPPlannerIdInvoiceStudioRoute: typeof AuthenticatedAppPPlannerIdInvoiceStudioRoute
   AuthenticatedAppPPlannerIdInvoicesRoute: typeof AuthenticatedAppPPlannerIdInvoicesRoute
   AuthenticatedAppPPlannerIdLoansRoute: typeof AuthenticatedAppPPlannerIdLoansRoute
+  AuthenticatedAppPPlannerIdLumenRoute: typeof AuthenticatedAppPPlannerIdLumenRoute
   AuthenticatedAppPPlannerIdMonthlyRoute: typeof AuthenticatedAppPPlannerIdMonthlyRoute
   AuthenticatedAppPPlannerIdNotesRoute: typeof AuthenticatedAppPPlannerIdNotesRoute
   AuthenticatedAppPPlannerIdNotificationsRoute: typeof AuthenticatedAppPPlannerIdNotificationsRoute
@@ -844,6 +926,8 @@ const AuthenticatedAppPPlannerIdRouteChildren: AuthenticatedAppPPlannerIdRouteCh
       AuthenticatedAppPPlannerIdCalendarRoute,
     AuthenticatedAppPPlannerIdCashflowRoute:
       AuthenticatedAppPPlannerIdCashflowRoute,
+    AuthenticatedAppPPlannerIdChangelogRoute:
+      AuthenticatedAppPPlannerIdChangelogRoute,
     AuthenticatedAppPPlannerIdChartsRoute:
       AuthenticatedAppPPlannerIdChartsRoute,
     AuthenticatedAppPPlannerIdClientsRoute:
@@ -857,9 +941,12 @@ const AuthenticatedAppPPlannerIdRouteChildren: AuthenticatedAppPPlannerIdRouteCh
       AuthenticatedAppPPlannerIdIncomeRoute,
     AuthenticatedAppPPlannerIdInvestmentsRoute:
       AuthenticatedAppPPlannerIdInvestmentsRoute,
+    AuthenticatedAppPPlannerIdInvoiceStudioRoute:
+      AuthenticatedAppPPlannerIdInvoiceStudioRoute,
     AuthenticatedAppPPlannerIdInvoicesRoute:
       AuthenticatedAppPPlannerIdInvoicesRoute,
     AuthenticatedAppPPlannerIdLoansRoute: AuthenticatedAppPPlannerIdLoansRoute,
+    AuthenticatedAppPPlannerIdLumenRoute: AuthenticatedAppPPlannerIdLumenRoute,
     AuthenticatedAppPPlannerIdMonthlyRoute:
       AuthenticatedAppPPlannerIdMonthlyRoute,
     AuthenticatedAppPPlannerIdNotesRoute: AuthenticatedAppPPlannerIdNotesRoute,
@@ -882,6 +969,7 @@ const AuthenticatedAppPPlannerIdRouteWithChildren =
 
 interface AuthenticatedAppRouteChildren {
   AuthenticatedAppAdminRoute: typeof AuthenticatedAppAdminRoute
+  AuthenticatedAppLumenRoute: typeof AuthenticatedAppLumenRoute
   AuthenticatedAppPreferencesRoute: typeof AuthenticatedAppPreferencesRoute
   AuthenticatedAppProfileRoute: typeof AuthenticatedAppProfileRoute
   AuthenticatedAppPPlannerIdRoute: typeof AuthenticatedAppPPlannerIdRouteWithChildren
@@ -889,6 +977,7 @@ interface AuthenticatedAppRouteChildren {
 
 const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppAdminRoute: AuthenticatedAppAdminRoute,
+  AuthenticatedAppLumenRoute: AuthenticatedAppLumenRoute,
   AuthenticatedAppPreferencesRoute: AuthenticatedAppPreferencesRoute,
   AuthenticatedAppProfileRoute: AuthenticatedAppProfileRoute,
   AuthenticatedAppPPlannerIdRoute: AuthenticatedAppPPlannerIdRouteWithChildren,
@@ -926,13 +1015,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}

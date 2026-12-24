@@ -1,8 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { EditableTable, CellInput, CellSelect } from "@/components/editable-table";
-import { InvoicePdfGenerator } from "@/components/invoice-pdf-generator";
 import { INVOICE_STATUSES } from "@/lib/format";
 import { useEffect, useState } from "react";
 import { usePlannerCurrency } from "@/hooks/use-planner-currency";
@@ -44,17 +43,20 @@ function InvoicesPage() {
     <div className="space-y-6 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-            <FileText className="h-7 w-7 text-purple-400" /> Invoices
+          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+            <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+              <FileText className="h-4.5 w-4.5 text-[#3DDC97]" />
+            </span>
+            Invoices
           </h1>
           <p className="text-sm text-muted-foreground mt-1 font-sans">Track what's been billed and what's been paid.</p>
         </div>
         <Button
-          variant="outline"
+          variant="ghost"
           onClick={handleExport}
-          className="bg-white/5 border-white/10 hover:bg-white/10 text-white font-sans text-xs gap-2 self-start sm:self-auto"
+          className="liquid-glass press text-white hover:text-white font-sans text-xs gap-2 rounded-full px-4 self-start sm:self-auto transition-all"
         >
-          <Download className="h-4 w-4 text-purple-400" /> Export Excel
+          <Download className="h-4 w-4 text-[#3DDC97]" /> Export Excel
         </Button>
       </div>
 
@@ -82,7 +84,20 @@ function InvoicesPage() {
             width: "120px",
             render: (r) => (
               <div className="flex justify-center py-1">
-                <InvoicePdfGenerator invoice={r} clientName={clients.find((c) => c.id === r.client_id)?.name || ""} projectName={projects.find((p) => p.id === r.project_id)?.name} />
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="liquid-glass press gap-1.5 text-white hover:text-[#3DDC97] transition-all text-xs font-sans rounded-full h-8 px-3 border-0 cursor-pointer"
+                >
+                  <Link
+                    to="/app/p/$plannerId/invoice-studio"
+                    params={{ plannerId }}
+                    search={{ invoiceId: r.id }}
+                  >
+                    <FileText className="h-3.5 w-3.5 text-[#3DDC97]" /> PDF Studio
+                  </Link>
+                </Button>
               </div>
             ),
           },

@@ -1,0 +1,735 @@
+/* =========================================================
+   CLEAN, SLEEK NEUTRAL GREY & WHITE FROSTED SCROLLBARS
+   (100% Neutral, zero colored tints, pure macOS dark glass)
+   ========================================================= */
+
+/* Global Scrollbars */
+::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  background-clip: padding-box !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Sidebar & Specific Containers */
+[data-sidebar="content"]::-webkit-scrollbar,
+[data-sidebar="sidebar"]::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px !important;
+  height: 4px !important;
+}
+
+[data-sidebar="content"]::-webkit-scrollbar-track,
+[data-sidebar="sidebar"]::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+[data-sidebar="content"]::-webkit-scrollbar-thumb,
+[data-sidebar="sidebar"]::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  background-clip: padding-box !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease !important;
+}
+
+[data-sidebar="content"]::-webkit-scrollbar-thumb:hover,
+[data-sidebar="sidebar"]::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Standards / Firefox */
+* {
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+/* Utility to completely suppress scrollbars across custom carousels */
+.no-scrollbar {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* =========================================================
+   NATIVE iOS FEEL & TOUCH PHYSICS FOR MOBILE
+   ========================================================= */
+
+/* Eliminate grey tap highlights across iOS Safari / Android Chrome */
+button,
+a,
+[role="button"],
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent !important;
+  touch-action: manipulation;
+}
+
+/* Disable context menus and callouts on dock and gesture controls */
+.select-none,
+[data-dock],
+nav {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+/* iOS Momentum Scrolling */
+body,
+[data-sidebar="content"],
+main,
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Liquid Glass Specular Shimmer Keyframe */
+@keyframes liquidGlassSheen {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translateX(200%) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+.animate-liquid-sheen {
+  animation: liquidGlassSheen 6s ease-in-out infinite;
+}
+
+/* =========================================================
+   SAMSUNG ONE UI 9.5 LIQUID GLASS CONCEPT DESIGN SYSTEM
+   (Physical refraction, specular edge highlights, fluid blur,
+   organic ambient aurora color bleeds, and squircle physics)
+   ========================================================= */
+
+.oneui-liquid-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(10, 16, 14, 0.45) 100%);
+  backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+  -webkit-backdrop-filter: blur(28px) saturate(190%) brightness(1.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
+  box-shadow:
+    0 24px 60px -12px rgba(0, 0, 0, 0.75),
+    0 8px 24px -6px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.45);
+}
+
+.oneui-liquid-card {
+  position: relative;
+  border-radius: 28px;
+  background: #131516;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 16px 40px -10px rgba(0, 0, 0, 0.7),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.oneui-liquid-card:hover {
+  border-top-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 24px 50px -10px rgba(0, 0, 0, 0.85),
+    inset 0 1px 1.5px 0 rgba(255, 255, 255, 0.2);
+}
+
+.oneui-liquid-pill {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s ease;
+}
+
+.oneui-liquid-pill:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.oneui-liquid-active-pill {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.12) 100%);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.45),
+    0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Organic Ambient Aurora Glow Mesh for Liquid Glass Refraction */
+@keyframes oneuiAuroraPulse {
+
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: scale(1.08) translate3d(15px, -10px, 0);
+    opacity: 0.9;
+  }
+}
+
+.oneui-aurora-mesh {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(80px);
+  will-change: transform, opacity;
+  animation: oneuiAuroraPulse 14s ease-in-out infinite alternate;
+}
+
+
+
+
+/* =========================================================
+   RADIX / SHADCN STATE TRANSITION TIMING
+   ========================================================= */
+
+:root {
+  --ink: oklch(0 0 0);
+  --ink-foreground: oklch(0.94 0.005 155);
+}
+
+.light {
+  --ink: oklch(0 0 0);
+  --ink-foreground: oklch(0.18 0.008 155);
+}
+
+/* Smooth SwiftUI-style open & close animations for Radix Modals, Popovers & Menus */
+@keyframes iosOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes iosOverlayOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes iosModalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.9);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes iosModalOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.92);
+    filter: blur(6px);
+  }
+}
+
+@keyframes iosPopIn {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale3d(0.42, 0.34, 1) translate3d(0, -8px, 0);
+  }
+
+  62% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1.026, 1.032, 1) translate3d(0, 1px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosPopOut {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale3d(0.46, 0.38, 1) translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes iosPopUpIn {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: scale3d(0.42, 0.34, 1) translate3d(0, 8px, 0);
+  }
+
+  62% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1.026, 1.032, 1) translate3d(0, -1px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosPopUpOut {
+  0% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale3d(0.46, 0.38, 1) translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes iosSheetLeftIn {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosSheetLeftOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 0.4;
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes iosSheetRightIn {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(100%, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosSheetRightOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 0.4;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+@keyframes iosSheetTopIn {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(0, -100%, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosSheetTopOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 0.4;
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+@keyframes iosSheetBottomIn {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(0, 100%, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes iosSheetBottomOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    opacity: 0.4;
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+[data-dialog-overlay][data-state="open"],
+[data-sheet-overlay][data-state="open"] {
+  animation: iosOverlayIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[data-dialog-overlay][data-state="closed"],
+[data-sheet-overlay][data-state="closed"] {
+  animation: iosOverlayOut 190ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[role="dialog"]:not([data-sheet-side])[data-state="open"],
+[role="alertdialog"][data-state="open"] {
+  animation: iosModalIn 300ms cubic-bezier(0.22, 1.18, 0.36, 1) both !important;
+}
+
+[role="dialog"]:not([data-sheet-side])[data-state="closed"],
+[role="alertdialog"][data-state="closed"] {
+  animation: iosModalOut 210ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="left"][data-state="open"] {
+  animation: iosSheetLeftIn 340ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="left"][data-state="closed"] {
+  animation: iosSheetLeftOut 240ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="right"][data-state="open"] {
+  animation: iosSheetRightIn 340ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="right"][data-state="closed"] {
+  animation: iosSheetRightOut 240ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="top"][data-state="open"] {
+  animation: iosSheetTopIn 320ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="top"][data-state="closed"] {
+  animation: iosSheetTopOut 220ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="bottom"][data-state="open"] {
+  animation: iosSheetBottomIn 340ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-sheet-side="bottom"][data-state="closed"] {
+  animation: iosSheetBottomOut 240ms cubic-bezier(0.32, 0.72, 0, 1) both !important;
+}
+
+[data-radix-popper-content-wrapper]>[data-state="open"],
+[data-radix-menu-content][data-state="open"],
+[data-radix-select-content][data-state="open"],
+[data-radix-popover-content][data-state="open"],
+[role="listbox"][data-state="open"],
+[role="menu"][data-state="open"] {
+  will-change: transform, opacity, filter;
+  animation: iosPopIn 360ms cubic-bezier(0.22, 1.24, 0.36, 1) both !important;
+}
+
+[data-radix-popper-content-wrapper]>[data-state="closed"],
+[data-radix-menu-content][data-state="closed"],
+[data-radix-select-content][data-state="closed"],
+[data-radix-popover-content][data-state="closed"],
+[role="listbox"][data-state="closed"],
+[role="menu"][data-state="closed"] {
+  will-change: transform, opacity, filter;
+  animation: iosPopOut 170ms cubic-bezier(0.4, 0, 0.2, 1) both !important;
+}
+
+[data-radix-popper-content-wrapper]>[data-side="top"][data-state="open"],
+[role="menu"][data-side="top"][data-state="open"],
+[role="listbox"][data-side="top"][data-state="open"] {
+  animation: iosPopUpIn 360ms cubic-bezier(0.22, 1.24, 0.36, 1) both !important;
+}
+
+[data-radix-popper-content-wrapper]>[data-side="top"][data-state="closed"],
+[role="menu"][data-side="top"][data-state="closed"],
+[role="listbox"][data-side="top"][data-state="closed"] {
+  animation: iosPopUpOut 170ms cubic-bezier(0.4, 0, 0.2, 1) both !important;
+}
+
+/* =========================================================
+   TAB OPEN CHOREOGRAPHY (STAGGERED TEXT BLUR FADE-IN)
+   ========================================================= */
+
+@keyframes iosTextBlurIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: none;
+  }
+}
+
+@keyframes iosSectionRiseIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 1. Text elements blur-fade in separately with progressive delays */
+.tab-stagger h1:not([role="dialog"] *) {
+  animation: iosTextBlurIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 0ms backwards;
+}
+
+.tab-stagger h1+p:not([role="dialog"] *),
+.tab-stagger div:has(> h1)>p:not([role="dialog"] *) {
+  animation: iosTextBlurIn 440ms cubic-bezier(0.22, 1, 0.36, 1) 75ms backwards;
+}
+
+.tab-stagger h2:not([role="dialog"] *):not(table *) {
+  animation: iosTextBlurIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 115ms backwards;
+}
+
+.tab-stagger h3:not([role="dialog"] *):not(table *) {
+  animation: iosTextBlurIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 155ms backwards;
+}
+
+.tab-stagger p:not(h1 + p):not(div:has(> h1) > p):not([role="dialog"] *):not(table *) {
+  animation: iosTextBlurIn 430ms cubic-bezier(0.22, 1, 0.36, 1) 195ms backwards;
+}
+
+.tab-stagger [class*="font-display"]:not(h1):not([role="dialog"] *):not(table *) {
+  animation: iosTextBlurIn 440ms cubic-bezier(0.22, 1, 0.36, 1) 225ms backwards;
+}
+
+/* 2. Page sections stagger in smoothly without breaking glass backdrop-filter */
+.tab-stagger>div>*:nth-child(1),
+.tab-stagger>section:nth-of-type(1) {
+  animation: iosSectionRiseIn 360ms cubic-bezier(0.22, 1, 0.36, 1) 0ms backwards;
+}
+
+.tab-stagger>div>*:nth-child(2),
+.tab-stagger>section:nth-of-type(2) {
+  animation: iosSectionRiseIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 70ms backwards;
+}
+
+.tab-stagger>div>*:nth-child(3),
+.tab-stagger>section:nth-of-type(3) {
+  animation: iosSectionRiseIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 130ms backwards;
+}
+
+.tab-stagger>div>*:nth-child(4),
+.tab-stagger>section:nth-of-type(4) {
+  animation: iosSectionRiseIn 430ms cubic-bezier(0.22, 1, 0.36, 1) 185ms backwards;
+}
+
+.tab-stagger>div>*:nth-child(5),
+.tab-stagger>section:nth-of-type(5) {
+  animation: iosSectionRiseIn 440ms cubic-bezier(0.22, 1, 0.36, 1) 240ms backwards;
+}
+
+.tab-stagger>div>*:nth-child(n+6) {
+  animation: iosSectionRiseIn 450ms cubic-bezier(0.22, 1, 0.36, 1) 290ms backwards;
+}
+
+/* 3. Grid cards inside any tab cascade individually */
+.tab-stagger .grid>*:nth-child(1) {
+  animation: iosSectionRiseIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
+}
+
+.tab-stagger .grid>*:nth-child(2) {
+  animation: iosSectionRiseIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 130ms backwards;
+}
+
+.tab-stagger .grid>*:nth-child(3) {
+  animation: iosSectionRiseIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 180ms backwards;
+}
+
+.tab-stagger .grid>*:nth-child(4) {
+  animation: iosSectionRiseIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 230ms backwards;
+}
+
+.tab-stagger .grid>*:nth-child(5) {
+  animation: iosSectionRiseIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 280ms backwards;
+}
+
+.tab-stagger .grid>*:nth-child(n+6) {
+  animation: iosSectionRiseIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 330ms backwards;
+}
+
+/* Extra progressive text delay inside staggered grid cards so titles/metrics blur in sequentially */
+.tab-stagger .grid>*:nth-child(2) h2,
+.tab-stagger .grid>*:nth-child(2) h3,
+.tab-stagger .grid>*:nth-child(2) p,
+.tab-stagger .grid>*:nth-child(2) [class*="font-display"] {
+  animation-delay: 195ms;
+}
+
+.tab-stagger .grid>*:nth-child(3) h2,
+.tab-stagger .grid>*:nth-child(3) h3,
+.tab-stagger .grid>*:nth-child(3) p,
+.tab-stagger .grid>*:nth-child(3) [class*="font-display"] {
+  animation-delay: 250ms;
+}
+
+.tab-stagger .grid>*:nth-child(4) h2,
+.tab-stagger .grid>*:nth-child(4) h3,
+.tab-stagger .grid>*:nth-child(4) p,
+.tab-stagger .grid>*:nth-child(4) [class*="font-display"] {
+  animation-delay: 305ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-stagger * {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   NEW PLANNER FIRST-TIME DASHBOARD CARD SWIPER INTRO
+   ========================================================= */
+
+@keyframes dashboardCardBlurReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dashboardCardShimmerSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-160%) skewX(-22deg);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+.tab-stagger .dashboard-intro-card,
+.dashboard-intro-card {
+  will-change: transform, opacity;
+  animation: dashboardCardBlurReveal 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--card-delay, 0ms) backwards !important;
+}
+
+.dashboard-card-shimmer-beam {
+  will-change: transform, opacity;
+  animation: dashboardCardShimmerSweep 1050ms cubic-bezier(0.22, 1, 0.36, 1) var(--shimmer-delay, 0ms) both;
+}
+
+@keyframes diagonalShimmer {
+  0% {
+    transform: translate3d(-115%, -115%, 0);
+  }
+
+  100% {
+    transform: translate3d(115%, 115%, 0);
+  }
+}

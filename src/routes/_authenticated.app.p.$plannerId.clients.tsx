@@ -68,12 +68,14 @@ function ClientsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
-          {isSociety ? (
-            <Ticket className="h-7 w-7 text-[#3DDC97]" />
-          ) : (
-            <Users className="h-7 w-7 text-[#3DDC97]" />
-          )}
+        <h1 className="font-display text-3xl font-bold tracking-tight text-foreground flex items-center gap-2.5">
+          <span className="liquid-glass h-9 w-9 rounded-2xl inline-flex items-center justify-center shrink-0">
+            {isSociety ? (
+              <Ticket className="h-4.5 w-4.5 text-[#3DDC97]" />
+            ) : (
+              <Users className="h-4.5 w-4.5 text-[#3DDC97]" />
+            )}
+          </span>
           {pageTitle}
         </h1>
         <p className="text-sm text-muted-foreground mt-1">{pageSubtitle}</p>

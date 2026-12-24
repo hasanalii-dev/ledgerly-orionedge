@@ -43,9 +43,9 @@ function OnboardingWizard() {
   const { data: existingPlanners, isLoading: plannersLoading } = useQuery({
     queryKey: ["planners_check_onboarding"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("planners").select("id").limit(1);
+      const { data, error } = await supabase.from("planners").select("id");
       if (error) throw error;
-      return data;
+      return data || [];
     }
   });
 
@@ -71,28 +71,23 @@ function OnboardingWizard() {
   });
 
   useEffect(() => {
-    // If user already has a last_planner_id or existing planners, redirect to dashboard
-    if (profile?.last_planner_id) {
-      router.navigate({ to: `/app/p/${profile.last_planner_id}/dashboard` as any, replace: true });
-      return;
-    }
-    if (existingPlanners && existingPlanners.length > 0) {
-      router.navigate({ to: `/app/p/${existingPlanners[0].id}/dashboard` as any, replace: true });
-      return;
-    }
-  }, [existingPlanners, profile, router]);
+    // Wait until loading is finished
+    if (plannersLoading || onboardingCheckLoading) return;
 
-  const isCheckingAccount = plannersLoading || onboardingCheckLoading;
-  const hasExistingPlanners = (existingPlanners && existingPlanners.length > 0) || !!profile?.last_planner_id;
-
-  if (isCheckingAccount || hasExistingPlanners) {
-    return (
-      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#020505] text-white p-4 font-['Questrial',_sans-serif]">
-        <Loader2 className="w-8 h-8 animate-spin text-[#3DDC97] mb-3" />
-        <p className="text-sm text-muted-foreground font-medium">Loading your workspace...</p>
-      </div>
-    );
-  }
+    // Only auto-redirect if they have actually completed the onboarding wizard AND have planners
+    if (onboardingRecord && existingPlanners) {
+      const hasLastPlanner = profile?.last_planner_id && existingPlanners.some(p => p.id === profile.last_planner_id);
+      
+      if (hasLastPlanner) {
+        router.navigate({ to: `/app/p/${profile.last_planner_id}/dashboard` as any, replace: true });
+        return;
+      }
+      if (existingPlanners.length > 0) {
+        router.navigate({ to: `/app/p/${existingPlanners[0].id}/dashboard` as any, replace: true });
+        return;
+      }
+    }
+  }, [existingPlanners, profile, router, onboardingRecord, plannersLoading, onboardingCheckLoading]);
 
   // Onboarding Form States
   const [displayName, setDisplayName] = useState("");
@@ -135,6 +130,20 @@ function OnboardingWizard() {
       setPlannerName(`${safeName}'s ${typeObj.title}`);
     }
   }, [workspaceType, displayName]);
+
+  const isCheckingAccount = plannersLoading || onboardingCheckLoading;
+  // We only consider onboarding complete if they have an onboarding record AND they have at least one planner.
+  // If they deleted all planners, they should see the wizard again to create a new one.
+  const hasCompletedOnboarding = !!onboardingRecord && !!existingPlanners && existingPlanners.length > 0;
+
+  if (isCheckingAccount || hasCompletedOnboarding) {
+    return (
+      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-[#020505] text-white p-4 font-['Questrial',_sans-serif]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#3DDC97] mb-3" />
+        <p className="text-sm text-muted-foreground font-medium">Loading your workspace...</p>
+      </div>
+    );
+  }
 
   const toggleGoal = (goalId: string) => {
     if (primaryGoals.includes(goalId)) {
@@ -248,6 +257,11 @@ function OnboardingWizard() {
 
       toast.success("Workspace initialized!");
       if (newPlanner?.id) {
+        try {
+          localStorage.setItem("capient_fresh_planner_intro", JSON.stringify({ id: newPlanner.id, ts: Date.now() }));
+        } catch {
+          // ignore storage errors
+        }
         router.navigate({ to: `/app/p/${newPlanner.id}/dashboard` as any, replace: true });
       } else {
         await router.invalidate();

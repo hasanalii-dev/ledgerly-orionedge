@@ -6,19 +6,22 @@ import {
   useRouter,
   useLocation,
   useRouterState,
-  HeadContent,
-  Scripts,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import appCss from "../styles.css?url";
+import { useEffect, useState, startTransition } from "react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
+import "@/styles.css";
+import "@/theme-overrides.css";
 import { supabase } from "@/integrations/supabase/client";
 import { Toaster } from "@/components/ui/sonner";
 import { ReactLenis } from 'lenis/react';
-import { WifiOff } from "lucide-react";
+import { WifiOff, RefreshCw, X } from "lucide-react";
+
+declare const __APP_BUILD_ID__: string;
 import { initOfflineSync } from "@/lib/offline-sync";
 import { persistQueryClient } from '@tanstack/react-query-persist-client';
 import { queryPersister } from '@/lib/query-persister';
+import { LiquidLens } from "@/components/landing/LiquidLens";
+import { ShimmerLogo } from "@/components/ui/loading-spinner";
 
 // Global log buffer for bug reporting
 declare global {
@@ -113,79 +116,11 @@ function ErrorComponent({ error }: { error: any }) {
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient;
 }>()({
-  head: () => {
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Capient",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Web",
-      "url": "https://capientapp.com",
-      "description": "A premium financial operating system for entrepreneurs, freelancers, and agencies. Track income, expenses, invoices, clients, and cash flow in beautiful spreadsheet-style planners.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Capient",
-        "url": "https://capientapp.com",
-        "logo": "https://capientapp.com/logo.png"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    };
-
-    return {
-      meta: [
-        { charSet: "utf-8" },
-        { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "Capient | Premium Personal & Business Finance Planner App" },
-        { name: "description", content: "Capient is a premium financial operating system for entrepreneurs, freelancers, and agencies. Replace disconnected spreadsheets with the ultimate ledger app to track income, expenses, invoices, and clients." },
-        { name: "keywords", content: "finance app, personal finance app, business ledger, ledger apps, freelance invoicing software, multi-planner workspace, cash flow tracker, financial operating system, capient, CapientApp, expense tracker, budget app, agency finance tool" },
-        { name: "robots", content: "index, follow" },
-        { name: "theme-color", content: "#0B0F0D" },
-        { name: "author", content: "Capient" },
-        { property: "og:site_name", content: "Capient" },
-        { property: "og:url", content: "https://capientapp.com/" },
-        { property: "og:title", content: "Capient | Premium Personal & Business Finance Planner App" },
-        { property: "og:description", content: "Replace disconnected spreadsheets with the ultimate ledger app to track income, expenses, invoices, and clients." },
-        { property: "og:type", content: "website" },
-        { property: "og:image", content: "https://capientapp.com/og-image.png" },
-        { property: "og:image:width", content: "1200" },
-        { property: "og:image:height", content: "630" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:site", content: "@capientapp" },
-        { name: "twitter:title", content: "Capient | Premium Finance Planner App" },
-        { name: "twitter:description", content: "Replace disconnected spreadsheets with the ultimate ledger app to track income, expenses, invoices, and clients." },
-        { name: "twitter:image", content: "https://capientapp.com/og-image.png" },
-      ],
-      links: [
-        { rel: "canonical", href: "https://capientapp.com/" },
-        { rel: "stylesheet", href: appCss },
-        { rel: "apple-touch-icon", href: "/favicon.png", sizes: "180x180" },
-        { rel: "manifest", href: "/manifest.webmanifest" },
-        { rel: "icon", href: "/favicon.png", type: "image/png" },
-        { rel: "apple-touch-icon", href: "/favicon.png" },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Questrial&display=swap",
-        },
-      ],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify(structuredData),
-        }
-      ]
-    };
-  },
-  shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
+
 
 function PageLoader() {
   const isPending = useRouterState({ select: (s) => s.status === "pending" });
@@ -249,7 +184,7 @@ function InitialSplash() {
                  transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                  className="absolute inset-0 bg-emerald-500/20 blur-xl rounded-full"
               />
-              <img src="/logowg.png" alt="Capient" className="relative h-14 w-auto object-contain" />
+              <ShimmerLogo src="/logowg.png" alt="Capient" className="relative h-14 w-14" />
             </div>
             
             <div className="flex flex-col items-center w-full">
@@ -278,25 +213,14 @@ function InitialSplash() {
   );
 }
 
-function RootShell({ children }: { children: ReactNode }) {
-  return (
-    <html lang="en" className="dark">
-      <head>
-        <HeadContent />
-      </head>
-      <body className="antialiased min-h-screen bg-background text-foreground">
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  );
-}
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
   const location = useLocation();
   const [isOffline, setIsOffline] = useState(false);
+  const [updateAvailable, setUpdateAvailable] = useState(false);
+  const [updateDismissed, setUpdateDismissed] = useState(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined' && queryPersister) {
@@ -312,7 +236,47 @@ function RootComponent() {
     const handleOffline = () => setIsOffline(true);
     window.addEventListener('online', handleOnline);
     window.addEventListener('offline', handleOffline);
+
+    // Check for deployed updates via /version.json & Service Worker controller changes
+    const currentBuildId = typeof __APP_BUILD_ID__ !== "undefined" ? __APP_BUILD_ID__ : "";
+    const checkForUpdates = async () => {
+      if (import.meta.env.DEV || !navigator.onLine) return;
+      try {
+        const res = await fetch(`/version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data?.buildId && currentBuildId && data.buildId !== currentBuildId) {
+          setUpdateAvailable(true);
+        }
+      } catch {
+        // Ignore transient offline/network errors
+      }
+    };
+
+    const onVisibilityOrFocus = () => {
+      if (document.visibilityState === "visible") {
+        void checkForUpdates();
+      }
+    };
+
+    const initialTimer = window.setTimeout(() => void checkForUpdates(), 3500);
+    const pollInterval = window.setInterval(() => void checkForUpdates(), 2 * 60 * 1000);
+    window.addEventListener("focus", onVisibilityOrFocus);
+    document.addEventListener("visibilitychange", onVisibilityOrFocus);
+
+    const onControllerChange = () => setUpdateAvailable(true);
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("controllerchange", onControllerChange);
+    }
+
     return () => {
+      window.clearTimeout(initialTimer);
+      window.clearInterval(pollInterval);
+      window.removeEventListener("focus", onVisibilityOrFocus);
+      document.removeEventListener("visibilitychange", onVisibilityOrFocus);
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.removeEventListener("controllerchange", onControllerChange);
+      }
       window.removeEventListener('online', handleOnline);
       window.removeEventListener('offline', handleOffline);
     };
@@ -322,25 +286,31 @@ function RootComponent() {
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") {
         queryClient.clear();
-        setTimeout(() => router.navigate({ to: "/auth", replace: true }), 0);
+        startTransition(() => {
+          router.navigate({ to: "/auth", replace: true });
+        });
       } else if (event === "SIGNED_IN") {
         queryClient.invalidateQueries();
         if (location.pathname === "/auth" || location.pathname === "/") {
-           setTimeout(() => router.navigate({ to: "/app", replace: true }), 0);
+           startTransition(() => {
+             router.navigate({ to: "/app", replace: true });
+           });
         }
       } else if (event === "USER_UPDATED") {
-        setTimeout(() => router.invalidate(), 0);
+        startTransition(() => {
+          router.invalidate();
+        });
       }
     });
     return () => sub.subscription.unsubscribe();
   }, [router, queryClient, location.pathname]);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      supabase.from("site_analytics").insert({ 
-        event_type: "page_view", 
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      supabase.from("site_analytics").insert({
+        event_type: "page_view",
         page_path: location.pathname,
-        user_id: user?.id || null
+        user_id: session?.user?.id || null
       }).then();
     });
   }, [location.pathname]);
@@ -348,13 +318,47 @@ function RootComponent() {
   const isDashboard = location.pathname.startsWith('/app');
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <MotionConfig reducedMotion="user" transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.9 }}>
+      <QueryClientProvider client={queryClient}>
+        <LiquidLens />
       <InitialSplash />
       <PageLoader />
       {isOffline && (
         <div className="fixed top-0 left-0 right-0 bg-rose-500 text-white text-[11px] font-semibold py-1.5 px-4 z-[9999] flex items-center justify-center gap-2 shadow-md">
           <WifiOff className="w-3.5 h-3.5" />
           You are offline. Changes will be saved locally and synced when you reconnect.
+        </div>
+      )}
+      {!isOffline && updateAvailable && !updateDismissed && (
+        <div className="fixed top-0 left-0 right-0 bg-[#06291b]/95 border-b border-[#3DDC97]/35 backdrop-blur-md text-white text-[11px] font-semibold py-1.5 px-4 z-[9999] flex items-center justify-center gap-3 shadow-md">
+          <span className="inline-flex items-center gap-1.5">
+            <RefreshCw className="w-3.5 h-3.5 text-[#3DDC97]" />
+            A new version of Capient is available.
+          </span>
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                if ("serviceWorker" in navigator) {
+                  const regs = await navigator.serviceWorker.getRegistrations();
+                  await Promise.all(regs.map((r) => r.update().catch(() => {})));
+                }
+              } finally {
+                window.location.reload();
+              }
+            }}
+            className="bg-[#3DDC97] hover:bg-[#3DDC97]/90 text-[#03140c] font-bold px-3 py-0.5 rounded-full text-[11px] transition-colors cursor-pointer"
+          >
+            Reload Page
+          </button>
+          <button
+            type="button"
+            onClick={() => setUpdateDismissed(true)}
+            aria-label="Dismiss update banner"
+            className="text-white/60 hover:text-white p-0.5 rounded-full cursor-pointer"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
         </div>
       )}
       <ReactLenis root options={{ lerp: 0.1, duration: 1.5, smoothWheel: true }}>
@@ -399,18 +403,8 @@ function RootComponent() {
       <Toaster 
         theme="dark" 
         position="bottom-right"
-        toastOptions={{
-          classNames: {
-            toast: "bg-card/80 backdrop-blur-2xl border border-white/10 shadow-[0_8px_30px_rgb(0,0,0,0.5)] rounded-2xl",
-            title: "text-foreground font-medium font-display text-sm",
-            description: "text-muted-foreground text-xs",
-            actionButton: "bg-primary text-primary-foreground font-medium hover:bg-primary/90",
-            cancelButton: "bg-white/5 text-foreground hover:bg-white/10",
-            success: "text-emerald-400",
-            error: "text-rose-400",
-          }
-        }}
       />
     </QueryClientProvider>
+    </MotionConfig>
   );
 }
